@@ -314,13 +314,24 @@ function rememberLoginRole(admin){
  if(h)return;
  try{localStorage.setItem('liora-video-coach:last-login-role',admin?'admin':'customer');}catch{}
 }
+const FIXED_ADMIN_EMAIL = "elynagoes@outlook.com";
 function J(e=preferredLoginRole()){
  rememberLoginRole(e);
-let t=g.querySelector("form"),i=t.elements.namedItem("remember");if(!h&&i)try{const saved=localStorage.getItem(e?"liora-video-coach:admin-email":_);const remembered=W("localStorage",L);if(saved&&!t.elements.email.value)t.elements.email.value=saved;i.checked=localStorage.getItem(e?"liora-video-coach:remember-admin":"liora-video-coach:remember-customer")==="true"||!!(remembered&&remembered.admin===e);}catch{}t.id=e?"videocoach-admin-login":"videocoach-customer-login";t.setAttribute("autocomplete","on");g.querySelector("h1").textContent=e?"Administration":"Willkommen zur\xFCck",g.querySelector("[data-description]").
-textContent=e?"Adminzugang: Melde dich mit deiner Admin-E-Mail-Adresse und deinem separaten Admin-Passwort an.":"Kundenzugang: Gib deine freigegebene E-Mail-Adresse und das gemeinsame Kundenpasswort ein.";let r=g.querySelector(
+let t=g.querySelector("form"),i=t.elements.namedItem("remember");if(!h&&i)try{const saved=localStorage.getItem(e?"liora-video-coach:admin-email":_);const remembered=W("localStorage",L);if(saved&&!t.elements.email.value)t.elements.email.value=saved;i.checked=localStorage.getItem(e?"liora-video-coach:remember-admin":"liora-video-coach:remember-customer")==="true"||!!(remembered&&remembered.admin===e);}catch{}const emailInput=t.elements.namedItem("email");
+if(e){
+ if(emailInput.type!=="hidden")emailInput.dataset.customerEmail=emailInput.value;
+ emailInput.type="hidden";emailInput.required=false;emailInput.value=FIXED_ADMIN_EMAIL;
+ emailInput.closest("label").hidden=true;
+}else{
+ const wasAdmin=emailInput.type==="hidden";
+ emailInput.type="email";emailInput.required=true;emailInput.closest("label").hidden=false;
+ if(wasAdmin){emailInput.value=emailInput.dataset.customerEmail||"";delete emailInput.dataset.customerEmail;}
+}
+t.id=e?"videocoach-admin-login":"videocoach-customer-login";t.setAttribute("autocomplete","on");g.querySelector("h1").textContent=e?"Administration":"Willkommen zur\xFCck",g.querySelector("[data-description]").
+textContent=e?"Adminzugang: Gib dein separates Admin-Passwort ein.":"Kundenzugang: Gib deine freigegebene E-Mail-Adresse und das gemeinsame Kundenpasswort ein.";let r=g.querySelector(
 "[data-role]");r.hidden=h,r.textContent=e?"Zum Kundenzugang":"Zur Administration",r.onclick=()=>{t.reset();if(!h)history.replaceState(null,"",e?"#login":"#customer-admin");J(!e)};let a=g.querySelector("[role=status]");a.textContent=
 "",t.onsubmit=async o=>{o.preventDefault();let s=t.querySelector("button[type=submit]"),d=new FormData(t),l=d.has("remember");s.disabled=!0,r.disabled=!0,a.textContent=
-"";try{let c=await R(e?"/admin/login":"/login",{email:d.get("email"),password:d.get("password")});if(!e){billingCustomerEmail=String(d.get("email")||"").trim();syncBillingLinks();}if(!h)try{localStorage.setItem(e?"liora-video-coach:remember-admin":"liora-video-coach:remember-customer",String(l));if(e){l?localStorage.setItem("liora-video-coach:admin-email",String(d.get("email")||"").trim()):localStorage.removeItem("liora-video-coach:admin-email");}}catch{}if(b=c.token,!e&&!h){try{l?localStorage.setItem(_,d.get("email").
+"";try{let c=await R(e?"/admin/login":"/login",{email:e?FIXED_ADMIN_EMAIL:d.get("email"),password:d.get("password")});if(!e){billingCustomerEmail=String(d.get("email")||"").trim();syncBillingLinks();}if(!h)try{localStorage.setItem(e?"liora-video-coach:remember-admin":"liora-video-coach:remember-customer",String(l));if(e){l?localStorage.setItem("liora-video-coach:admin-email",String(d.get("email")||"").trim()):localStorage.removeItem("liora-video-coach:admin-email");}}catch{}if(b=c.token,!e&&!h){try{l?localStorage.setItem(_,d.get("email").
 trim()):localStorage.removeItem(_)}catch{}if(l&&window.PasswordCredential&&navigator.credentials)try{let m=new window.PasswordCredential({id:d.get("email").trim(),
 password:d.get("password")});navigator.credentials.store(m).catch(()=>{})}catch{}}e&&!h?await X():De(c),Oe(c,e,l),t.reset()}catch(c){O(),a.textContent=c.message;showBillingAccessError(c)}finally{
 s.disabled=!1,r.disabled=!1}}}function De(e){rememberLoginRole(false);billingCustomerEmail=e.email||billingCustomerEmail;syncBillingLinks();renderCustomerAccessInfo(e);document.body.dataset.accessScope=h?"admin-lab":e.draftScope,g.hidden=!0,ze.hidden=!1,loadFigures(),ye||(Se(async t=>{const chosen = selectedFigureProfiles(); const briefing = mergeFigureProfiles(t, chosen); let{prompt:i}=await R(
