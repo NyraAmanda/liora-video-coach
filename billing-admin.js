@@ -8,3 +8,9 @@ export function memberBillingState(member, now=Date.now()) {
   return {knownTentary,paid,expired,state:!member.enabled?'blocked':expired?'expired':'enabled',
     label:!member.enabled?'Gesperrt':member.unlimited?'Dauerzugang':paid?'Abo aktiv':free?'Gratiszugang':expired?'Zugang abgelaufen':'Freigegeben'};
 }
+
+// Login timestamps are evidence of sign-in, not of current online presence.
+export function memberLoginState(member) {
+  const timestamp = Date.parse(member.lastLoginAt);
+  return {signedIn: Number.isFinite(timestamp), timestamp: Number.isFinite(timestamp) ? timestamp : 0};
+}
