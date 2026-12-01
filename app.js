@@ -1,4 +1,4 @@
-import {memberBillingState} from './billing-admin.js?v=20261128-1';
+import {memberBillingState,memberLoginState} from './billing-admin.js?v=login-visibility-20261201';
 import {absurdEditGuidance} from './absurd-edit-guidance.js?v=20261127-1';
 import {initDemoAdmin} from './demo-admin.js?v=demo-dropdown-20261127';
 import { initAdminCommunity } from './community.js?v=20261125-1';
@@ -373,6 +373,26 @@ h?"/admin/prompt":"/prompt",briefing);return addFigureCheck(re(i,briefing), chos
     hint.textContent = "Die Kurszuordnung verwaltest du manuell. Sie verändert weder Abo noch Gratiszeit. „Nur App“ bedeutet: kein Kurs hinterlegt.";
     wrapper.after(hint);
   }
+  let loginSummary = panel.querySelector('[data-login-summary]');
+  if (!loginSummary) {
+    loginSummary = document.createElement('p');
+    loginSummary.dataset.loginSummary = '';
+    loginSummary.className = 'notice';
+    panel.querySelector('.admin-controls').before(loginSummary);
+  }
+  let loginFilter = panel.querySelector('[data-login-filter]');
+  if (!loginFilter) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'admin-control';
+    const label = document.createElement('label');
+    label.textContent = 'Anmeldungen';
+    loginFilter = document.createElement('select');
+    loginFilter.dataset.loginFilter = '';
+    for (const [value,text] of [['all','Alle Anmeldestatus'],['signedIn','Bereits angemeldet'],['unrecorded','Noch keine Anmeldung erfasst']]) {
+      const option = document.createElement('option'); option.value=value; option.textContent=text; loginFilter.append(option);
+    }
+    label.append(loginFilter); wrapper.append(label); panel.querySelector('.admin-controls').append(wrapper);
+  }
   let billingSummary=panel.querySelector('[data-billing-sync]');
   if(!billingSummary){billingSummary=document.createElement('p');billingSummary.dataset.billingSync='';billingSummary.className='hint';billingSummary.setAttribute('role','status');panel.querySelector('.admin-controls').before(billingSummary);}
   const billingTime=billingSync?.checkedAt ? new Intl.DateTimeFormat('de-CH',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Zurich'}).format(new Date(billingSync.checkedAt)) : '';
@@ -404,12 +424,20 @@ h?"/admin/prompt":"/prompt",briefing);return addFigureCheck(re(i,briefing), chos
     list.hidden = isDemo;
     const groupHint = groupFilter.closest(".admin-control").nextElementSibling;
     if (groupHint?.classList.contains("hint")) groupHint.hidden = isDemo;
+    loginSummary.hidden = isDemo;
+    loginFilter.closest('.admin-control').hidden = isDemo;
     if (isDemo) return;
+    const signedInCount = members.filter(member => memberLoginState(member).signedIn).length;
+    const today = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Zurich',year:'numeric',month:'2-digit',day:'2-digit'});
+    const todayKey = today.format(new Date());
+    const todayCount = members.filter(member => memberLoginState(member).signedIn && today.format(new Date(member.lastLoginAt)) === todayKey).length;
+    loginSummary.textContent = `${signedInCount} von ${members.length} Personen bereits angemeldet · ${todayCount} mit letzter Anmeldung heute · ${members.length-signedInCount} ohne erfasste Anmeldung. Keine Live-Online-Anzeige.`;
     const query = search.value.trim().toLowerCase();
     const matches = members.filter(({ email, courseMember }) =>
       email.toLowerCase().includes(query) &&
       (groupFilter.value === "all" || (groupFilter.value === "course" ? courseMember === true : courseMember !== true))
-    );
+    ).filter(member => loginFilter.value === 'all' || (loginFilter.value === 'signedIn' ? memberLoginState(member).signedIn : !memberLoginState(member).signedIn))
+     .sort((a,b) => memberLoginState(b).timestamp-memberLoginState(a).timestamp);
     count.textContent = matches.length
       ? `${matches.length} von ${members.length} Personen`
       : members.length ? "Keine Personen für diese Auswahl gefunden." : "Noch keine Personen hinzugefügt.";
@@ -470,12 +498,15 @@ h?"/admin/prompt":"/prompt",briefing);return addFigureCheck(re(i,briefing), chos
           row.append(billing);
         }
       }
-      if (lastLoginAt) {
-        const login = document.createElement("small");
-        login.className = "admin-member-login";
-        login.textContent = `Letzter Login · ${formatDate.format(new Date(lastLoginAt))} (Schweizer Zeit)`;
-        row.append(login);
+      const login = document.createElement("small");
+      login.className = "admin-member-login";
+      if (memberLoginState(member).signedIn) {
+        login.textContent = `✓ Bereits angemeldet · Letzte Anmeldung: ${formatDate.format(new Date(lastLoginAt))} (Schweizer Zeit)`;
+        login.style.color = '#315e4c';
+      } else {
+        login.textContent = 'Noch keine Anmeldung erfasst';
       }
+      row.insertBefore(login, row.children[1] || null);
 
       const actions = document.createElement("div");
       actions.className = "admin-member-actions";
@@ -513,6 +544,7 @@ h?"/admin/prompt":"/prompt",briefing);return addFigureCheck(re(i,briefing), chos
   }
 
   search.oninput = render;
+  loginFilter.onchange = render;
   let refreshButton = panel.querySelector("[data-member-refresh]");
   if (!refreshButton) {
     refreshButton = document.createElement("button");
