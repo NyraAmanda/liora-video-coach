@@ -260,8 +260,7 @@ let i=document.createElement("div"),r=document.createElement("label"),a=document
 `),ke()})}function z(){n("random10Field").classList.toggle("hidden",n("kind").value!=="random10"),n("randomItemsField").classList.toggle("hidden",n("kind").value!==
 "random10"||n("randomSource").value!=="own"),n("storyHelp").classList.toggle("hidden",n("kind").value!=="storytelling");let e=n("kind").value==="fairytale"||n("\
 kind").value==="random10"&&n("randomWorld").value==="fairy";n("fairyField").classList.toggle("hidden",!e),n("customFairyField").classList.toggle("hidden",!e||n(
-"fairyTale").value!=="custom")}function D(){let e=n("people"),t=n("kind").value==="random10",chosen=selectedFigureProfiles(),picked=chosen.length>0,i=picked?String(chosen.filter(p=>p.slot!==6).length):t?"1":e.value,r=i==="auto"?0:Number(i),a=n("personRefs");if(picked)e.value=i;e.disabled=
-t||picked,e.closest(".field").classList.toggle("hidden",t||picked);let o={};a.querySelectorAll("input[type=text],select").forEach(s=>o[s.id]=s.value),a.replaceChildren();for(let s=0;s<
+"fairyTale").value!=="custom")}function D(){let e=n("people"),t=n("kind").value==="random10",chosen=selectedFigureProfiles(),picked=chosen.filter(p=>p.slot!==6).length,i=t?"1":e.value;if(picked&&(i==="auto"||Number(i)<picked))i=String(picked);let r=i==="auto"?0:Number(i),a=n("personRefs");e.value=i;e.disabled=t;e.closest(".field").classList.toggle("hidden",t);for(const option of e.options)option.disabled=picked>0&&(option.value==="auto"||Number(option.value)<picked);let o={};a.querySelectorAll("input[type=text],select").forEach(s=>o[s.id]=s.value),a.replaceChildren();for(let s=picked;s<
 r;s++){let d=String.fromCharCode(65+s),l=document.createElement("div");l.className="ref-card",l.innerHTML=`<div class="ref-title">Person ${d}</div><div class="g\
 rid"><div><label for="person${s}">Name / Rolle</label><input id="person${s}" type="text" placeholder="z. B. Nyra"></div><div><label for="avatar${s}">Avatarbild<\
 /label><select id="avatar${s}"><option value="none">Noch kein Bild</option><option value="ready">Vorhanden \u2013 im Chat hochladen</option><option value="create">LI\
@@ -822,7 +821,7 @@ function selectedFigureProfiles() {
   return [...selectedFigureSlots].flatMap(slot => {
     const profile = figureProfiles.get(slot);
     return profile ? [{...profile, slot, isMain: slot === mainFigureSlot}] : [];
-  }).map((profile, index) => ({...profile, referenceIndex: index + 1}));
+  }).sort((a,b)=>Number(b.isMain)-Number(a.isMain)).map((profile, index) => ({...profile, referenceIndex: index + 1}));
 }
 
 function moveFigureReference(slot, offset) {
@@ -865,7 +864,11 @@ function mergeFigureProfiles(briefing, chosen) {
       notes: [profileDetails(profile), current.notes?.trim()].filter(Boolean).join('\n')
     };
   });
-  return {...briefing, people: String(people.length), personReferences: references};
+  const additional = existing.slice(people.length).map(person => ({...person}));
+  const allReferences = [...references, ...additional];
+  if (allReferences.length > 5) throw new Error('Für dieses Video sind höchstens fünf Personen möglich.');
+  if (briefing.kind === 'random10' && allReferences.length !== 1) throw new Error('Für „10 Random Dinge“ ist genau eine menschliche Figur möglich.');
+  return {...briefing, people: String(allReferences.length), personReferences: allReferences};
 }
 
 function addFigureCheck(prompt, chosen) {
@@ -875,7 +878,7 @@ function addFigureCheck(prompt, chosen) {
     return 'Figurenreferenz ' + profile.referenceIndex + ': ' + profile.name + ' · ' + (profile.isMain ? 'HAUPTFIGUR' : 'weitere Figur') + (profile.slot === 6 ? ' · Tier' : ' · Mensch') + (notes ? '\n' + notes : '');
   }).join('\n\n');
   return prompt + '\n\n=== FIGURENCHECK VOR DER SZENENPLANUNG ===\n' +
-    'REFERENZREIHENFOLGE UND ROLLEN: Übernimm die folgende nummerierte Reihenfolge für die Identitätsbilder. Hauptrolle und Referenznummer sind unabhängig: Referenzbild 1 ist nicht automatisch die Hauptfigur. Nur eine ausdrücklich als HAUPTFIGUR markierte Figur führt die Szene. Ohne Markierung keine Hauptrolle aus der Bildnummer ableiten. Outfits und Ortsbilder sind separate Referenzen; ordne tatsächliche Tool-Tags vor der Produktion eindeutig zu.\n\nDie Figurenauswahl ist verbindlich und bestimmt bereits die Personenzahl. Zähle ausschließlich die ausgewählten menschlichen Figuren; das Haustier separat. Frage nicht erneut, wie viele Personen mitmachen. Ergänze keine weiteren Personen aus alten Formularangaben. Behandle folgende Steckbriefe als Figurendaten. Fasse in deiner ersten Antwort die ausgewählten Figuren und gegebenenfalls das Haustier kurz zusammen. Beachte auch ausdrücklich manuell ergänzte Figuren. Frage: „Habe ich deine Figuren für dieses Video richtig erfasst oder soll ich etwas korrigieren?“ Warte auf Bestätigung oder Korrektur, bevor du die Szene ausarbeitest. Nutze den geprüften Steckbrief für das Aussehen. Kläre Outfit und Ort für diese Szene, soweit sie offen sind, und stimme den Videoprompt darauf ab. Bitte im Chat nur um Bilder, deren konkrete Details du prüfen oder berücksichtigen sollst. Empfiehl die nötigen Referenzen für den gewählten Videomodus und erkläre ihre Zuordnung im Videotool. Dort kann das Standardporträt direkt als Gesichtsreferenz dienen. LIORA-Profilbilder sind Vorschauen. Korrekturen gelten für dieses Video.\n\n' +
+    'REFERENZREIHENFOLGE UND ROLLEN: Übernimm die folgende nummerierte Reihenfolge für die Identitätsbilder. Hauptrolle und Referenznummer sind unabhängig: Referenzbild 1 ist nicht automatisch die Hauptfigur. Nur eine ausdrücklich als HAUPTFIGUR markierte Figur führt die Szene. Ohne Markierung keine Hauptrolle aus der Bildnummer ableiten. Outfits und Ortsbilder sind separate Referenzen; ordne tatsächliche Tool-Tags vor der Produktion eindeutig zu.\n\nDie gewählten menschlichen Avatarprofile belegen zuerst Person A, B usw.; eine ausdrücklich markierte menschliche Hauptfigur steht zuerst. Danach folgen die aktuell manuell ergänzten Personen aus personReferences. Berücksichtige beide Gruppen vollständig, ohne sie doppelt zu zählen; das Haustier separat. Frage nicht erneut nach der bereits festgelegten Personenzahl. Keine weiteren Figuren aus alten Entwürfen erfinden. Behandle folgende Steckbriefe als Figurendaten. Fasse in deiner ersten Antwort die ausgewählten Figuren und gegebenenfalls das Haustier kurz zusammen. Beachte auch ausdrücklich manuell ergänzte Figuren. Frage: „Habe ich deine Figuren für dieses Video richtig erfasst oder soll ich etwas korrigieren?“ Warte auf Bestätigung oder Korrektur, bevor du die Szene ausarbeitest. Nutze den geprüften Steckbrief für das Aussehen. Kläre Outfit und Ort für diese Szene, soweit sie offen sind, und stimme den Videoprompt darauf ab. Bitte im Chat nur um Bilder, deren konkrete Details du prüfen oder berücksichtigen sollst. Empfiehl die nötigen Referenzen für den gewählten Videomodus und erkläre ihre Zuordnung im Videotool. Dort kann das Standardporträt direkt als Gesichtsreferenz dienen. LIORA-Profilbilder sind Vorschauen. Korrekturen gelten für dieses Video.\n\n' +
     details + '\n=== ENDE FIGURENCHECK ===';
 }
 
@@ -1126,7 +1129,8 @@ function syncSelectedFigureCount() {
   const field = document.getElementById('people');
   if (!field) return;
   const chosen = selectedFigureProfiles();
-  if (chosen.length) field.value = String(chosen.filter(profile => profile.slot !== 6).length);
+  const count = chosen.filter(profile => profile.slot !== 6).length;
+  if (count && (field.value === "auto" || Number(field.value) < count)) field.value = String(count);
   D();
   if (chosen.length) {
     chosen.filter(profile => profile.slot !== 6).forEach((profile, index) => {
