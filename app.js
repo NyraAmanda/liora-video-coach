@@ -1,3 +1,17 @@
+function downloadPromptTxt(){
+ const text=document.getElementById("prompt")?.value;
+ if(!text?.trim())return;
+ const blob=new Blob(["\uFEFF",text],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ link.href=url;
+ link.download="LIORA-VideoCoach-Prompt-"+new Date().toISOString().slice(0,10)+".txt";
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ document.getElementById("status").textContent="✓ TXT-Download gestartet.";
+}
 import {memberBillingState,memberLoginState} from './billing-admin.js?v=login-visibility-20261201';
 import {absurdEditGuidance} from './absurd-edit-guidance.js?v=20261127-1';
 import {initDemoAdmin} from './demo-admin.js?v=demo-dropdown-20261127';
@@ -295,7 +309,7 @@ k",()=>ge(!1)),n("scriptText").addEventListener("input",be),n("generate").addEve
 ItemInputs").querySelectorAll("input"));(s.find(d=>!d.value.trim())??s[0]).focus()}else n(o.field).focus();return}x(4,{focus:!1}),y(4);try{let s=e(r,o.randomObjects);
 typeof s=="string"?n("prompt").value=Z(s,r.model,a,r.platform):(n("generate").disabled=!0,n("status").textContent="Auftrag wird erstellt \u2026",n("prompt").value=Z(await s,r.model,a,r.platform))}catch{y(4,!0),n("status").textContent="Auftrag konnte nicht erstellt werden. Bitte erneut versuchen.";return}finally{n("generate").disabled=!1}n("ou\
 tputPanel").style.display="block",n("copy").classList.remove("hidden"),n("status").textContent="Auftrag erstellt. Jetzt kopieren und in ChatGPT einf\xFCgen.",C()}),
-n("copy").addEventListener("click",async()=>{if(!n("prompt").value)return;let r=await de(n("prompt").value);y(4),n("status").textContent=r?"\u2713 Auftrag kopiert. D\
+n("downloadTxt").addEventListener("click",downloadPromptTxt),n("copy").addEventListener("click",async()=>{if(!n("prompt").value)return;let r=await de(n("prompt").value);y(4),n("status").textContent=r?"\u2713 Auftrag kopiert. D\
 u kannst ihn jetzt in ChatGPT einf\xFCgen.":"Kopieren wurde blockiert. Der Text ist markiert \u2013 bitte manuell kopieren."}),n("fairySearch").addEventListener(
 "input",ve),n("fairySearch").addEventListener("search",ve),n("fairySearch").addEventListener("keydown",r=>{r.key==="Escape"&&N(),r.key==="Enter"&&!n("fairySearc\
 hResults").hidden&&(r.preventDefault(),n("fairySearchResults").querySelector("button").click())}),n("fairyTale").addEventListener("change",N),n("randomWorld").addEventListener(
