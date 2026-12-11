@@ -1,4 +1,4 @@
-import {isFlowOmni,applyFlowOmniGuidance} from "./flow-omni.js?v=flow-omni-ingredients-20261211";
+import {isFlowOmni,isFlowVisual,applyFlowOmniGuidance} from "./flow-omni.js?v=flow-elements-20261211b";
 function downloadPromptTxt(){
  const text=document.getElementById("prompt")?.value;
  if(!text?.trim())return;
@@ -77,7 +77,7 @@ ie Kurzfassung kommen. Passe Rastergr\xF6sse, Ortswechsel, Zwischenruf und Dialo
 const imageInputsByPlatform = {
   higgsfield: {magi:["references","frames"],kling:["references","frames"],seedance:["references","frames"]},
   openart: {kling:["references","frames"],seedance:["references","frames"]},
-  flow: {veo:["frames"],omni:["references","frames"]}
+  flow: {veo:["references","frames"],omni:["references","frames"]}
 };
 function availableImageInputs(platform, model) {
   return imageInputsByPlatform[platform]?.[model] ?? [];
@@ -93,11 +93,11 @@ createElement("strong");u.textContent=l,m.append(u," \u2013 ",c),t.append(m); re
 utton",m.textContent=c,m.addEventListener("click",()=>{o=l,d(),n("prompt").value="",n("copy").classList.add("hidden"),n("outputPanel").style.display="none"}),t.
 append(m," "),{value:l,button:m}});function d(){
   const modes=availableImageInputs(platform.value,e.value);
-  if(isFlowOmni(platform.value,e.value)&&!modes.includes(o))o="references";
-  s[0].button.textContent=isFlowOmni(platform.value,e.value)?"Bildelemente":"Referenzen";
-  explanations[0].querySelector("strong").textContent=isFlowOmni(platform.value,e.value)?"Bildelemente":"Referenzen";
-  r.textContent=isFlowOmni(platform.value,e.value)?"Google Flow · Omni Flash 1.2: Bildelemente sind vorausgewählt. Frames sind bei Bedarf separat wählbar.":"Wähle die Bildeingabe für deine Szene.";
-  const kf=n("keyframeRef");if(kf){const flowRefs=isFlowOmni(n("platform").value,e.value)&&o==="references";const card=kf.closest(".ref-card");const title=card?.querySelector(".ref-title"),label=card?.querySelector('label[for="keyframeRef"]');if(title)title.textContent=flowRefs?"Szenenbild / Bildelement":"Startframe / Keyframe";if(label)label.textContent=flowRefs?"Hast du bereits ein Szenenbild als Bildelement?":"Hast du bereits einen Startframe?";const opt=kf.querySelector('option[value="unsure"]');if(opt)opt.textContent=flowRefs?"LIORA soll entscheiden, ob eines nötig ist":"LIORA soll entscheiden, ob einer nötig ist";}
+  if(isFlowVisual(platform.value,e.value)&&!modes.includes(o))o="references";
+  s[0].button.textContent=isFlowVisual(platform.value,e.value)?"Bildelemente":"Referenzen";
+  explanations[0].querySelector("strong").textContent=isFlowVisual(platform.value,e.value)?"Bildelemente":"Referenzen";
+  r.textContent=isFlowVisual(platform.value,e.value)?"Google Flow: Bildelemente sind vorausgewählt. Avatar + Szenenbild + Produkt/FOOD als separate Referenzen, wenn passend. Frames für Start-/Endbild separat wählen.":"Wähle die Bildeingabe für deine Szene.";
+  const kf=n("keyframeRef");if(kf){const flowRefs=isFlowVisual(n("platform").value,e.value)&&o==="references";const card=kf.closest(".ref-card");const title=card?.querySelector(".ref-title"),label=card?.querySelector('label[for="keyframeRef"]');if(title)title.textContent=flowRefs?"Szenenbild / Bildelement":"Startframe / Keyframe";if(label)label.textContent=flowRefs?"Hast du bereits ein Szenenbild als Bildelement?":"Hast du bereits einen Startframe?";const opt=kf.querySelector('option[value="unsure"]');if(opt)opt.textContent=flowRefs?"LIORA soll entscheiden, ob eines nötig ist":"LIORA soll entscheiden, ob einer nötig ist";}
   t.hidden=modes.length!==2;
   document.body.dataset.figureImageInput = modes.length===1 ? modes[0] : modes.includes(o) ? o : "";
   document.dispatchEvent(new Event("figure-input-change"));
@@ -117,7 +117,7 @@ n("compat").before(t);
 queueMicrotask(d);
 return ()=>{
   const modes=availableImageInputs(platform.value,e.value);
-  return modes.length===1?modes[0]:modes.includes(o)?o:isFlowOmni(platform.value,e.value)?"references":"";
+  return modes.length===1?modes[0]:modes.includes(o)?o:isFlowVisual(platform.value,e.value)?"references":"";
 };
 }
 function spatialImageGuidance(){return "=== BILDPROMPTS: RÄUMLICHE FUNKTIONSGEOMETRIE BEI BEDARF ===\nDiese Ergänzung gilt für Nano-Banana-Pro-Bildprompts und andere Bildwerkzeuge, wenn die spätere Handlung von Sichtlinien, Fahrwegen, Reichweiten, tragenden Flächen oder Kontaktpunkten abhängt. Bei einfachen Porträts und unkritischen Szenen keine zusätzliche Geometrie-Abhandlung erzeugen. Nutzeridee, freigegebene Handlung und Begleitmodus erhalten; keine neuen Pflichtfragen oder Testrender einführen.\n\nVOR DEM BILDPROMPT: Aus der bereits geklärten Handlung die entscheidenden räumlichen Beziehungen ableiten. Kameraort und Kamerablick, Körperausrichtung und Blickziel jeder Figur, Ausrichtung benutzter Geräte, Bewegungsachse relativ zu festen Umgebungspunkten sowie Auflageflächen, Kontakte und freie Wege getrennt festlegen. Dafür wenige eindeutige Fixpunkte verwenden, zum Beispiel Figur, Gehegegrenze und freie Besucherseite. Nur bild- und handlungsrelevante Beziehungen in den fertigen Bildprompt übernehmen.\n\nFUNKTIONSBEZIEHUNGEN AUSDRÜCKLICH BESCHREIBEN: Die Anwesenheit von Schienen, Rollen, Plattform und Fernglas belegt noch keine funktionierende Anordnung. Beschreiben, worauf etwas aufliegt, wo Räder die Schienen berühren, wohin das benutzte Gerät tatsächlich zeigt und welcher Weg frei bleiben muss. Bei Fernglas und beobachtetem Tier die gemeinsame Sichtlinie festlegen. Bewegungsrichtungen an der realen Umgebung verankern; Bild-links und Bild-rechts beschreiben nur die Projektion aus der gewählten Kamera.\n\nRICHTUNGSWIDERSPRÜCHE VOR DER AUSGABE AUFLÖSEN: „Nach hinten“, „zum unteren linken Bildrand“ und „entgegen der Blickrichtung“ nur kombinieren, wenn sie in dieser Kameraposition dieselbe räumliche Richtung bezeichnen. Kamera-, Körper-, Blick- und Objektachsen gegeneinander prüfen. Eine seitliche Kamera darf eine Bewegungsachse anders im Bild zeigen als eine frontale Kamera. Nicht zugleich einander ausschließende Richtungen verlangen.\n\nREFERENZEN UND KORREKTUREN PRIORISIEREN: Identität, Outfit und Szenenkomposition den tatsächlich vorliegenden Referenzen eindeutig zuordnen. Verhindert die bisherige Komposition die Handlung, die notwendige Änderung konkret benennen und die handlungsfähige räumliche Anordnung vor dem Erhalt genau dieser Komposition priorisieren. Keine pauschale Aufforderung „alles unverändert lassen“ mit einer nötigen Neuorientierung verbinden. Bei Bildkorrekturen die entscheidenden Fehler und Zielbeziehungen präzise angeben, statt zusätzliche allgemeine Geometrie-Floskeln anzuhängen.\n\nEIN BILD, EIN ZUSTAND: Das Szenenbild zeigt einen einzigen Moment. Den späteren Bewegungsweg durch ausreichend freien Raum und plausible Startkontakte vorbereiten; keine zeitliche Handlungskette als gleichzeitig sichtbaren Zustand verlangen. Das Bildformat und die im gewählten Videomodus wirklich nutzbaren Eingaben beibehalten.\n\nPRÜFUNG NACH DER GENERIERUNG: Erst das tatsächlich hochgeladene Ergebnis auf diese Beziehungen prüfen. Bei verdeckten oder perspektivisch unklaren Kontakten die Unsicherheit benennen. Ein nicht sichtbares Detail nicht als bestätigt ausgeben. Keine Eignung zum Animieren ohne Bildsichtung behaupten. Wenn eine Beziehung noch falsch ist, gezielt diese Anordnung korrigieren. Die Regel ist eine Planungshilfe und keine Zusicherung korrekter Modellergebnisse.\n=== ENDE RÄUMLICHE FUNKTIONSGEOMETRIE ===\n\n";}
@@ -196,7 +196,7 @@ ta-go]").forEach(t=>{t.addEventListener("click",()=>x(Number(t.dataset.go)))}),M
 ["recommend","LIORA soll empfehlen"],["seedance","Seedance 2.5 \xB7 Deutsch eingeschr\xE4nkt"],["kling","Kling 4.0 \xB7 bei Deutsch"],["veo","Veo 3.1 \xB7 Deutsch \
 weniger zuverl\xE4ssig"],["omni","Gemini Omni 1.2 Flash \xB7 Deutsch Praxistest positiv"]],openart:[["recommend","LIORA soll empfehlen"],["seedance","Seedance 2\
 .5 \xB7 Deutsch eingeschr\xE4nkt"],["kling","Kling 4.0 \xB7 bei Deutsch"],["veo","Veo 3.1 \xB7 Deutsch weniger zuverl\xE4ssig"],["omni","Gemini Omni 1.2 Flash \xB7\
- Deutsch Praxistest positiv"]],flow:[["veo","Veo 3.1 \xB7 Modus pr\xFCfen"],["omni","Gemini Omni Flash 1.2 · Bildelemente"],["recommend","LIORA\
+ Deutsch Praxistest positiv"]],flow:[["veo","Veo 3.1 Lite · Bildelemente (8 s)"],["omni","Gemini Omni Flash 1.2 · Bildelemente"],["recommend","LIORA\
  soll pr\xFCfen"]],heygen:[["heygen","HeyGen \xB7 Avatar-Modus pr\xFCfen"]],other:[["magi","MAGI-2 · Testphase"],["recommend","LIORA soll empfehlen"],["seedance","Seedance 2.5 \xB7 Deutsch eing\
 eschr\xE4nkt"],["kling","Kling 4.0 \xB7 bei Deutsch"],["veo","Veo 3.1 \xB7 Deutsch weniger zuverl\xE4ssig"],["omni","Gemini Omni 1.2 Flash \xB7 Deutsch Praxistest \
 positiv"],["heygen","HeyGen \xB7 Modus pr\xFCfen"]]};var B=["ciAudience","ciGoal","ciTone","kind","fairyLead","fairyTale","customFairy","randomWorld","randomSource","randomItems","idea","scriptText","platform","mo\
@@ -250,7 +250,7 @@ sh als praxiserprobte Option bevorzugt pr\xFCfen; sonst Kling 4.0; Veo 3.1 f\xFC
 chekontrolle auf der gew\xE4hlten Plattform pr\xFCfen; keine pauschale Empfehlung \xE4lterer Kling-Versionen.":t==="heygen"&&(a="HeyGen ist ein separater Avatar\
 -/Sprachworkflow; deutsche Sprache und Lip-Sync im gew\xE4hlten Modus pr\xFCfen. Die Kling-/Seedance-Regel gilt nicht pauschal f\xFCr HeyGen.")),r==="Deutsch (S\
 chweizer Akzent)"&&(a+=" Sprechweise: Schweizer Hochdeutsch mit nat\xFCrlichem, dezentem Schweizer Akzent; kein Dialekt. Akzent kann je nach Engine abweichen."),
-(t==="magi"&&(a="MAGI-2 · Testphase: Positiver LIORA-Nutzertest mit viel Bewegung und glaubwürdigen Handlungen (Bärenfamilie, 20 s). Auch Deutsch funktionierte hier gut. Weitere Erfahrungswerte nötig; Sprache und Kontinuität sind noch nicht allgemein abgesichert.")),n("compat").textContent=(isFlowOmni(e,t)?"Google Flow · Omni Flash 1.2: Bildelemente/Referenzen für Video sind vorausgewählt. Avatar, Szene und Motiv getrennt referenzieren; verfügbare Plätze und Dauer im konkreten Modus prüfen. "+a:a)}function be(){let e=n("kind").value;if(e!=="talk"&&e!=="standup")return;let t=n("scriptText").value.trim(),i=t?t.split(/\s+/u).filter(
+(t==="magi"&&(a="MAGI-2 · Testphase: Positiver LIORA-Nutzertest mit viel Bewegung und glaubwürdigen Handlungen (Bärenfamilie, 20 s). Auch Deutsch funktionierte hier gut. Weitere Erfahrungswerte nötig; Sprache und Kontinuität sind noch nicht allgemein abgesichert.")),n("compat").textContent=(isFlowVisual(e,t)?"Google Flow: Bildelemente sind vorausgewählt. Avatar, Szene und Produkt getrennt referenzieren; Frames sind separat wählbar. "+(t==="omni"?"Omni Flash 1.2: je nach Abo 3–10 oder 3–15 s; Extend im Web mit Google AI Abo +3–10 s. ":"Veo 3.1 Lite: Bildelemente 8 Sekunden, kein Extend. ")+a:a)}function be(){let e=n("kind").value;if(e!=="talk"&&e!=="standup")return;let t=n("scriptText").value.trim(),i=t?t.split(/\s+/u).filter(
 Boolean).length:0,r=e==="standup"?45:55,a=e==="standup"?125:135,o=e==="standup"?7:4,s=i?Math.ceil(i*60/a+o):0,d=n("scriptBudget");if(!i){d.textContent="30-Sekun\
 den-Planung: Stand-up ca. 35\u201345 W\xF6rter, Talking Head ca. 45\u201355 W\xF6rter. Pausen, Lachen und nicht gleichzeitig sprechbare Bewegungen reduzieren das verf\xFCgbare Zei\
 tbudget.";return}let l=i>r||s>30;d.textContent=`${i} W\xF6rter \xB7 gesch\xE4tzt ${s} Sekunden inkl. ${o} s Pausen-/Reaktionsreserve \xB7 vorsichtiger Richtwert: b\
