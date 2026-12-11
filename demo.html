@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VideoCoach · Talking-Head-Demo</title><meta name="robots" content="noindex,nofollow">
+  <title>LIORA VideoCoach · Dynamic Cooking Demo</title><meta name="robots" content="noindex,nofollow">
   <link rel="stylesheet" href="./src/styles.css?v=card-crop-1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src https://*.supabase.co; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="./access.css"><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#24142d"><style>
 #customer-access {max-width:980px;background:#fffbf8;border-color:#ead9cf}
@@ -142,258 +142,134 @@
 #customer-studio .app-menu-items button:hover,#customer-studio .app-menu-items a:hover{background:#f2e9f8}
 #customer-studio .app-menu-items .app-menu-logout{border-top:1px solid #e9e0ed;border-radius:0;margin-top:6px}
 #customer-studio .app-menu summary:focus-visible,#customer-studio .app-menu-items :focus-visible{outline:3px solid #a7e7d2;outline-offset:2px}
-.billing-links{display:grid;gap:8px;margin-top:12px}.billing-links a{display:block;padding:11px 13px;border-radius:10px;background:#eee6f3;color:#4d2a64;text-decoration:none;font-size:14px;font-weight:600;line-height:1.4}.billing-links a:hover{background:#e1d3eb}.billing-links a:focus-visible{outline:3px solid #9dd9c5;outline-offset:2px}.billing-choice{margin:22px 0 8px;padding:16px;border:1px solid #e1d5e8;border-radius:14px;background:#fbf8fd}.billing-choice summary{cursor:pointer;font-weight:600;color:#4d2a64}.billing-choice p,.billing-note{font-size:13px;line-height:1.5}.billing-expired{padding:12px;border-radius:10px;background:#f2eafa;color:#4d2a64}.billing-links[hidden]{display:none!important}.feedback-notice{display:block;margin-top:16px;padding:14px 18px;border:1px solid #9dd9c5;border-radius:13px;background:#e5f7ee;color:#254e41;font-weight:700;text-decoration:none}.feedback-notice[hidden]{display:none}.login-contact-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 18px;border-radius:13px;background:linear-gradient(110deg,#a9ead3,#8ddac0);color:#254e41;text-decoration:none;font-weight:700}.login-contact-button:focus-visible{outline:3px solid #9470b3;outline-offset:3px}.admin-side-tab{position:absolute;inset-inline-end:max(12px,env(safe-area-inset-right));top:0;z-index:40}.admin-side-tab button.ghost{display:block;writing-mode:horizontal-tb;min-height:44px;margin:0;padding:10px 14px;border:1px solid #dacbe6;border-top:0;border-radius:0 0 10px 10px;background:#f2e9f8;color:#62447e;box-shadow:0 3px 10px #372b460c;font-size:11px;font-weight:500;letter-spacing:.2px;line-height:1.4;text-decoration:none;cursor:pointer}.admin-side-tab button.ghost:hover{background:#e8dcf2}.admin-side-tab button.ghost:focus-visible{outline:3px solid #8ddac0;outline-offset:2px}</style><link rel="stylesheet" href="./community.css"></head>
-<body data-access-scope="private-talking-demo-v2"><section id="demo-access" class="customer-panel" aria-labelledby="demo-access-title"><h1 id="demo-access-title" tabindex="-1">Deine VideoCoach-Demo</h1><p>Nutze die E-Mail-Adresse, mit der du die Demo geholt hast. Nyra schaltet deinen Demo-Zugang manuell frei. Deine drei Tage beginnen beim ersten erfolgreichen Login. Danach ist die Demo für diese E-Mail-Adresse abgelaufen.</p><form><label>E-Mail-Adresse<input name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required></label><label>Kundenpasswort<input name="password" type="password" autocomplete="current-password" required></label><button type="submit" class="primary">Demo starten / anmelden</button></form><p role="status" aria-live="polite"></p><p>Du erhältst das Kundenpasswort von Nyra bei der Freischaltung. <a href="https://www.instagram.com/nyra_amanda/" target="_blank" rel="noopener noreferrer">Kontakt zu Nyra</a></p><p><a href="./#login">Zur Vollversion und zum Abo →</a></p></section><div id="customer-studio" hidden><section class="customer-panel"><p id="demo-expiry" role="status"></p><button type="button" id="demo-logout" class="secondary">Demo abmelden</button></section>
-<dialog id="my-figures" class="feedback-dialog" aria-labelledby="my-figures-title">
-  <form>
-    <h2 id="my-figures-title">Meine Figuren</h2>
-    <p>Erzähl mir, was deine Figuren wiedererkennbar macht. Wähle danach im Briefing aus, wer in dieser Szene mitspielt.</p>
-    <p class="small"><strong>Wichtig:</strong> Profilbilder und Bubbles dienen nur zur Orientierung und Auswahl in der App. Sie werden nicht automatisch an ChatGPT oder ein Videotool übertragen. Wenn das Bild für die Planung, Prüfung oder Bilderstellung benötigt wird, lade es zusätzlich direkt im Chat hoch. LIORA sagt dir, welche Referenzen für deine Szene gebraucht werden.</p>
-    <label>Profil auswählen
-      <select data-figure-slot>
-        <option value="0">Hauptavatar</option>
-        <option value="1">Nebenfigur 1</option><option value="2">Nebenfigur 2</option><option value="3">Nebenfigur 3</option>
-        <option value="4">Nebenfigur 4</option><option value="5">Nebenfigur 5</option>
-        <option value="6">Haustier</option>
-      </select>
-    </label>
-    <fieldset class="figure-fields">
-      <label>Name<input name="name" maxlength="80" required></label>
-      <label>Aussehen oder Tierart<textarea name="appearance" rows="2" maxlength="500" placeholder="Woran erkennt man die Figur?"></textarea></label>
-      <p class="small">Für ein möglichst konsistentes Aussehen empfehlen wir dir, deinen Avatar einmal anhand seines Standardporträts beschreiben zu lassen. Prüfe die Beschreibung und speichere sie hier. Der Steckbrief wird als Text in den Masterprompt übernommen; das Profilbild selbst wird nicht mitgeschickt. Outfit und Ort klärst du pro Szene im Chat. Lade benötigte Bilder dort zusätzlich hoch. Beim Rendern fügst du die passenden Referenzen auch im Videotool hinzu, sofern der gewählte Modus sie unterstützt.</p>
-      <details>
-        <summary>Aussehen aus einem Bild beschreiben lassen</summary>
-        <p class="small">Hänge das Bild in ChatGPT an, füge den folgenden Prompt ein und kopiere die Beschreibung zurück in das Feld „Aussehen oder Tierart“.</p>
-        <label>Prompt zum Kopieren<textarea readonly rows="4">Beschreibe das wiedererkennbare Aussehen meines Avatars, meiner Figur oder meines Haustiers anhand dieses Bildes auf Deutsch in maximal 450 Zeichen. Nenne sichtbare Merkmale von Gesicht, Augen, Haut und Haaren sowie Besonderheiten wie Sommersprossen. Nenne bei Tieren Tierart, Fellfarbe, Muster und besondere Abzeichen. Lass Outfit, Schmuck, Make-up, Pose, Licht, Hintergrund und unklare Details weg. Frage bei mehreren Figuren, welche gemeint ist. Gib sonst nur die Beschreibung aus.</textarea></label>
-        <p class="small">Persönlichkeit und Sprechweise ergänzt du selbst.</p>
-      </details>
-      <label>Persönlichkeit und typische Reaktionen<textarea name="personality" rows="2" maxlength="500" placeholder="Was macht die Figur aus? Wie reagiert sie?"></textarea></label>
-      <label><span data-figure-voice-label>Sprechweise</span><textarea name="voice" rows="2" maxlength="400" placeholder="Tempo, Tonfall, Eigenheiten"></textarea></label>
-      <label>Beziehung zur Hauptfigur<textarea name="relationship" rows="2" maxlength="300" placeholder="Zum Beispiel Freundin, Partner oder Familienkatze"></textarea></label>
-      <label>Profilbild (freiwillig)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
-      <p class="small">Nur als Vorschau in der App. Wenn ChatGPT dieses Bild berücksichtigen soll, lade es zusätzlich im Chat hoch – das Profilbild wird nicht automatisch übertragen.</p>
-      <img data-figure-preview class="figure-preview" alt="Gespeicherte Profilvorschau" hidden>
-      <div class="admin-member-actions">
-        <button type="submit" class="primary">Profil speichern</button>
-        <button type="button" class="secondary" data-figure-clear-photo>Bild entfernen</button>
-        <button type="button" class="secondary" data-figure-remove disabled>Profil löschen</button>
-      </div>
-    </fieldset>
-    <p role="status" aria-live="polite"></p>
-    <button type="button" class="secondary" data-figures-close>Schließen</button>
-  </form>
-</dialog>
-<dialog id="send-feedback" class="feedback-dialog" aria-labelledby="send-feedback-title">
-  <form>
-    <h2 id="send-feedback-title">Feedback zur App</h2>
-    <p>Was hilft dir, was fehlt dir oder wo hakt es? Deine Rückmeldung wird zusammen mit deiner Anmelde-E-Mail an Nyra übermittelt.</p>
-    <label>Deine Rückmeldung<textarea name="message" rows="6" maxlength="2000" required></textarea></label>
-    <p role="status"></p>
-    <div class="admin-member-actions">
-      <button type="submit" class="primary">Feedback senden</button>
-      <button type="button" class="secondary" data-feedback-close>Schließen</button>
-    </div>
-  </form>
-</dialog>
-<header class="masthead">
-  <div class="mast-inner">
-    <a href="./" class="wordmark" aria-label="LIORA Startseite"><span aria-hidden="true">✦</span> LIORA</a>
-    <details class="app-menu" id="app-menu">
-      <summary aria-label="Menü öffnen">☰</summary>
-      <nav class="app-menu-items" aria-label="VideoCoach-Menü">
-        <button type="button" data-figures-open>Meine Figuren</button>
-        <a href="./anleitung.html" target="_blank" rel="noopener">Kurzanleitung ↗</a>
-        <button type="button" data-feedback-open>Feedback geben</button>
-        <section class="app-menu-access" aria-label="Abo & Zugang" style="border-top:1px solid #e9e0ed;margin-top:6px;padding:12px 14px;color:#372b46">
-          <strong style="display:block;font-size:14px">Abo &amp; Zugang</strong>
-          <p data-access-summary role="status" aria-live="polite" style="margin:5px 0 0;font-size:13px;line-height:1.5;white-space:normal">Laufzeit wird geladen …</p><div class="billing-links"><a data-billing-link="monthly" href="https://buy.stripe.com/4gM8wP0inbitby88Iw7AI00" target="_blank" rel="noopener noreferrer">Monatlich · 9,90 €</a><a data-billing-link="annual" href="https://buy.stripe.com/cNifZh1mrcmx31C0c07AI01" target="_blank" rel="noopener noreferrer">Jährlich · 89 €</a><a data-billing-link="portal" href="https://billing.stripe.com/p/login/4gM8wP0inbitby88Iw7AI00" target="_blank" rel="noopener noreferrer">Bestehendes Abo verwalten ↗</a></div><p class="billing-note">Die Academy bleibt unabhängig vom App-Abo. Bereits ein Abo? Bitte verwalte es, statt ein zweites abzuschließen.</p>
-        </section>
-        <button type="button" class="app-menu-logout" data-logout>Abmelden</button>
-      </nav>
-    </details>
-    <span class="mast-context">VideoCoach</span>
-    <span id="logout-status" role="status"></span>
-  </div>
-</header>
-<main class="shell" id="app">
-  <header class="hero">
-    <div class="hero-photo" aria-hidden="true"><span class="photo-tile tile-7"></span></div>
-    <div class="hero-copy">
-      <p class="eyebrow">DEIN VIDEO-STUDIO</p>
-      <h1>Mach aus einer Idee<br> <em>eine Szene.</em></h1>
-      <p>Wähle ein Format, entwickle deine Idee und erstelle deinen Regieauftrag für ChatGPT.</p>
-    </div>
-  </header>
-
-  <section class="panel" aria-labelledby="demo-full-version">
-    <h2 id="demo-full-version">Mehr Möglichkeiten mit der Vollversion</h2>
-    <p>Du möchtest alle Videoformate nutzen? In der Vollversion kannst du dich anmelden oder zuerst dein App-Abo abschließen.</p>
-    <a class="login-contact-button" href="./#login">Zur Vollversion →</a>
-  </section>
-
-  <nav class="steps" aria-label="Schritte">
-    <button type="button" data-go="1" aria-current="step"><span>1</span> Format</button>
-    <button type="button" data-go="2"><span>2</span> Idee</button>
-    <button type="button" data-go="3"><span>3</span> Regie</button>
-    <button type="button" data-go="4"><span>4</span> Auftrag</button>
-  </nav>
-
-  <div class="workspace">
-    <div class="work-main">
-      <section class="panel work-step" data-step="1" aria-labelledby="step-1-title">
-        <h2 id="step-1-title" tabindex="-1">Wähle dein Videoformat</h2>
-        <p class="step-intro">Entscheide, welche Art von Szene du entwickeln möchtest.</p>
-        <select id="kind" hidden aria-label="Videoformat"><option value="talk">Talking Head</option><option value="signature">Absurd Reality · Deadpan Comedy</option><option value="standup">Stand-up Comedy</option><option value="couple">Couple Content · Love, Romance & Comedy</option><option value="fairytale">Märchenstunde · Humor 🐸</option><option value="storytelling">Storytelling · Kleine Momente, grosse Geschichten ✨</option><option value="random10">10 Random Dinge · Challenge 🎲</option><option value="trends">VideoRemix</option></select>
-        <div class="format-grid" role="group" aria-label="Videoformate">
-        <button type="button" class="format-card" data-format="talk" aria-pressed="false">
+.billing-links{display:grid;gap:8px;margin-top:12px}.billing-links a{display:block;padding:11px 13px;border-radius:10px;background:#eee6f3;color:#4d2a64;text-decoration:none;font-size:14px;font-weight:600;line-height:1.4}.billing-links a:hover{background:#e1d3eb}.billing-links a:focus-visible{outline:3px solid #9dd9c5;outline-offset:2px}.billing-choice{margin:22px 0 8px;padding:16px;border:1px solid #e1d5e8;border-radius:14px;background:#fbf8fd}.billing-choice summary{cursor:pointer;font-weight:600;color:#4d2a64}.billing-choice p,.billing-note{font-size:13px;line-height:1.5}.billing-expired{padding:12px;border-radius:10px;background:#f2eafa;color:#4d2a64}.billing-links[hidden]{display:none!important}.feedback-notice{display:block;margin-top:16px;padding:14px 18px;border:1px solid #9dd9c5;border-radius:13px;background:#e5f7ee;color:#254e41;font-weight:700;text-decoration:none}.feedback-notice[hidden]{display:none}.login-contact-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:12px 18px;border-radius:13px;background:linear-gradient(110deg,#a9ead3,#8ddac0);color:#254e41;text-decoration:none;font-weight:700}.login-contact-button:focus-visible{outline:3px solid #9470b3;outline-offset:3px}.admin-side-tab{position:absolute;inset-inline-end:max(12px,env(safe-area-inset-right));top:0;z-index:40}.admin-side-tab button.ghost{display:block;writing-mode:horizontal-tb;min-height:44px;margin:0;padding:10px 14px;border:1px solid #dacbe6;border-top:0;border-radius:0 0 10px 10px;background:#f2e9f8;color:#62447e;box-shadow:0 3px 10px #372b460c;font-size:11px;font-weight:500;letter-spacing:.2px;line-height:1.4;text-decoration:none;cursor:pointer}.admin-side-tab button.ghost:hover{background:#e8dcf2}.admin-side-tab button.ghost:focus-visible{outline:3px solid #8ddac0;outline-offset:2px}</style><link rel="stylesheet" href="./community.css">
+<style>
+html {background:#fbf7f4;}
+body{margin:0;color:#302737}
+.demo-shell{max-width:1050px;margin:22px auto 36px;padding:0 18px}
+.demo-access{margin-top:22px}
+.demo-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.demo-mark{font-weight:750;color:#65447f;letter-spacing:.17em}
+.demo-top p{margin:0;font-size:.88rem}
+.demo-hero{background:#f2e6ef;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch;min-height:280px}
+.demo-hero-copy{padding:clamp(22px,4vw,44px);display:flex;flex-direction:column;justify-content:center}
+.demo-hero .demo-eyebrow,.demo-eyebrow{font-size:.75rem;color:#714d86;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+.demo-hero h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.03;margin:12px 0;color:#392c42}
+.demo-hero h1 em{font-family:Georgia,serif;font-weight:400;color:#79508d}
+.demo-hero p{line-height:1.55;margin:0 0 12px}
+.demo-hero img{width:100%;height:100%;max-height:340px;object-fit:cover;object-position:center 23%}
+.demo-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.demo-badges span{background:#e1f5ec;border:1px solid #b7dccc;padding:7px 12px;border-radius:30px;font-size:.78rem;font-weight:650;color:#355a4e}
+.demo-card{background:white;border:1px solid #e7dce8;border-radius:18px;padding:clamp(17px,3vw,28px);margin:18px 0;box-shadow:0 8px 20px rgba(64,38,70,.045)}
+.demo-card h2{margin:3px 0 6px;font-family:Georgia,serif;font-weight:500;color:#43314c;font-size:1.6rem}
+.demo-card label{display:block;font-weight:650;color:#403347;margin:15px 0 8px}
+.demo-card textarea,.demo-card input[type=text],.demo-card input[type=email],.demo-card input[type=password]{width:100%;box-sizing:border-box;border:1px solid #cbb6d4;background:#fdfafc;padding:12px;border-radius:10px;font:inherit;resize:vertical}
+.demo-card textarea{min-height:85px}
+.demo-card input[type=file]{max-width:100%;display:block;font-size:.85rem}
+.demo-card .small{line-height:1.5;color:#62566c}
+.demo-preview{max-height:130px;max-width:120px;border-radius:10px;margin-top:8px;object-fit:cover}
+.demo-preset{background:#e8f6ee;padding:15px;border-radius:12px;color:#37604e;font-size:.88rem;line-height:1.55}
+.demo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.demo-grid details{border:1px solid #e2d8e6;border-radius:14px;background:#fcf9fc;overflow:hidden}
+.demo-grid summary{cursor:pointer;list-style:none;font-size:.87rem;font-weight:650;display:flex;flex-direction:column;gap:8px;padding:10px}
+.demo-grid summary::-webkit-details-marker{display:none}
+.demo-grid summary img{width:100%;height:102px;object-fit:cover;border-radius:8px}
+.demo-grid details p{padding:0 12px 12px;font-size:.84rem;line-height:1.45;color:#544859;margin:0}
+.demo-grid summary .tag{font-weight:400;font-size:.68rem;color:#765f84}
+.demo-btn{width:100%;display:block;margin:16px 0 0;padding:15px 18px;border:0;border-radius:12px;background:#765397;color:white;font-size:1.02rem;font-weight:700;cursor:pointer}
+.demo-btn:disabled{opacity:.55;cursor:wait}
+.demo-output textarea{min-height:160px}
+.demo-actions{display:flex;gap:10px;flex-wrap:wrap}
+.demo-actions button,.demo-actions a{font-size:.88rem}
+.demo-links a{color:#674682;text-decoration:underline}
+.demo-formstatus{margin:8px 0 0;min-height:1.25em;font-size:.9rem}
+.demo-muted{color:#6e6272;font-size:.83rem;line-height:1.5}
+.demo-footer{text-align:center;font-size:.8rem;color:#6e6272;margin:15px}
+@media(max-width:700px){.demo-shell{padding:0 12px;margin-top:14px}.demo-hero{grid-template-columns:1fr}.demo-hero img{max-height:200px;object-position:center 30%}.demo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-hero-copy{padding:22px}.demo-card{padding:18px}}
+</style>
+<style>
+.demo-locked{filter:grayscale(1);opacity:.62;cursor:pointer!important;}
+.demo-locked:hover,.demo-locked:focus-visible{opacity:.9;}
+.demo-expiry{font-size:12px;color:#6c537d;max-width:220px;line-height:1.35}
+.demo-hero-photo{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+#example-preview p{margin:6px 0 0}
+#cooking-form{display:contents}
+#customer-studio [hidden]{display:none!important}
+@media(max-width:680px){.demo-expiry{max-width:160px;font-size:10px}.demo-hero-photo{max-height:180px}}
+</style></head>
+<body data-access-scope="private-cooking-demo-v1"><section id="demo-access" class="customer-panel demo-access" aria-labelledby="demo-access-title">
+<div class="demo-hero" style="margin-bottom:20px;">
+ <div class="demo-hero-copy"><span class="demo-eyebrow">LIORA · VIDEOCOACH DEMO</span>
+ <h1 id="demo-access-title" tabindex="-1">Dein erster <em>Dynamic Cooking Spot.</em></h1>
+ <p>Dein Avatar, dein Outfit und dein Wunschmenü. LIORA entwickelt daraus einen individuellen, dynamischen Produktionsauftrag mit Bild- und Videoprompts.</p>
+ <div class="demo-badges"><span>3 Tage kostenlos</span><span>15-Sekunden-Spot</span><span>Eine Figur</span></div>
+ </div><img src="./assets/format-cards/dynamic.webp" alt="VideoCoach im Kreativstudio"></div>
+<p>Nutze die E-Mail-Adresse, mit der du die Demo geholt hast. Nyra schaltet deinen Demo-Zugang manuell frei. Die 72 Stunden beginnen beim ersten erfolgreichen Login.</p>
+<form><label>E-Mail-Adresse<input name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" required></label><label>Kundenpasswort<input name="password" type="password" autocomplete="current-password" required></label><button type="submit" class="primary">Demo starten / anmelden</button></form>
+<p role="status" aria-live="polite"></p>
+<p class="demo-muted">Die App entwickelt den Produktionsauftrag. Bilder und Videos erzeugst du in deinem externen KI-Tool; dort können Credits anfallen.</p>
+<p>Du erhältst das Kundenpasswort von Nyra bei der Freischaltung. <a href="https://www.instagram.com/nyra_amanda/" target="_blank" rel="noopener noreferrer">Kontakt zu Nyra</a></p>
+<p><a href="./#login">Zur Vollversion und zum Abo →</a></p></section><div id="customer-studio" hidden>
+<header class="masthead"><div class="mast-inner"><a href="./#login" class="wordmark" aria-label="LIORA Startseite"><span aria-hidden="true">✦</span> LIORA</a>
+<details class="app-menu" id="app-menu"><summary aria-label="Menü öffnen">☰</summary><nav class="app-menu-items" aria-label="VideoCoach-Menü"><button type="button" data-go="3">Mein Avatar</button><a href="./demo-anleitung.html" target="_blank" rel="noopener">Kurzanleitung ↗</a><a href="./#login">Zur Vollversion ↗</a><button type="button" id="demo-logout" class="app-menu-logout">Abmelden</button></nav></details>
+<span class="mast-context">VideoCoach · Demo</span><span id="demo-expiry" role="status" class="demo-expiry"></span></div></header>
+<main class="shell" id="app"><header class="hero"><div class="hero-photo" aria-hidden="true"><img src="./assets/format-cards/dynamic.webp" class="demo-hero-photo" alt=""></div><div class="hero-copy"><p class="eyebrow">DEIN VIDEO-STUDIO · 3-TAGE-DEMO</p><h1>Dein Menü.<br><em>Dein Werbespot.</em></h1><p>Mit Dynamic Commercial entwickelst du aus deinem Avatar, deinem Outfit und deinem eigenen Wunschmenü einen individuellen 15-Sekunden-Cooking-Spot.</p></div></header>
+<nav class="steps" aria-label="Schritte"><button type="button" data-go="1" aria-current="step"><span>1</span> Format</button><button type="button" data-go="2"><span>2</span> Idee</button><button type="button" data-go="3"><span>3</span> Regie</button><button type="button" data-go="4"><span>4</span> Auftrag</button></nav>
+<div class="workspace"><div class="work-main">
+<section class="panel work-step" data-step="1" aria-labelledby="step-1-title"><h2 id="step-1-title" tabindex="-1">Wähle dein Videoformat</h2><p class="step-intro">Dynamic Commercial ist bereits für dich ausgewählt. Die grauen Formate sind Vorschauen: Du kannst sie anklicken und lesen, aber nicht ändern oder erstellen.</p><div class="format-grid" role="group" aria-label="Videoformate">
+        <button type="button" class="format-card demo-locked" data-format="talk" aria-pressed="false" aria-label="Format als Vorschau ansehen">
           <span class="format-photo" aria-hidden="true"><img class="format-card-image" src="./assets/format-cards/talk.webp" alt="" loading="lazy" decoding="async" style="--photo-position:33%"></span>
           <span class="format-copy"><strong>Talking Head</strong><span>Eine Idee direkt in die Kamera erzählen.</span></span>
           <span class="format-check" aria-hidden="true">✓</span>
         </button>
-        <button type="button" class="format-card" data-format="standup" aria-pressed="false">
+        <button type="button" class="format-card demo-locked" data-format="standup" aria-pressed="false" aria-label="Format als Vorschau ansehen">
           <span class="format-photo" aria-hidden="true"><img class="format-card-image" src="./assets/format-cards/standup.webp" alt="" loading="lazy" decoding="async" style="--photo-position:29%"></span>
           <span class="format-copy"><strong>Stand-up Comedy</strong><span>Eine Pointe mit Timing und Präsenz inszenieren.</span></span>
           <span class="format-check" aria-hidden="true">✓</span>
         </button>
-        <button type="button" class="format-card" data-format="fairytale" aria-pressed="false">
+        <button type="button" class="format-card demo-locked" data-format="fairytale" aria-pressed="false" aria-label="Format als Vorschau ansehen">
           <span class="format-photo" aria-hidden="true"><img class="format-card-image" src="./assets/format-cards/fairytale.webp" alt="" loading="lazy" decoding="async" style="--photo-position:25%"></span>
           <span class="format-copy"><strong>Märchenstunde</strong><span>Bekannte Märchen mit einer neuen Pointe.</span></span>
           <span class="format-check" aria-hidden="true">✓</span>
         </button>
-        <button type="button" class="format-card" data-format="signature" aria-pressed="false">
+        <button type="button" class="format-card demo-locked" data-format="signature" aria-pressed="false" aria-label="Format als Vorschau ansehen">
           <span class="format-photo" aria-hidden="true"><img class="format-card-image" src="./assets/format-cards/signature.webp" alt="" loading="lazy" decoding="async" style="--photo-position:42%"></span>
           <span class="format-copy"><strong>Absurd Reality</strong><span>Unerwartete Wendungen mit trockenem Humor.</span></span>
           <span class="format-check" aria-hidden="true">✓</span>
         </button>
-        <button type="button" class="format-card" data-format="storytelling" aria-pressed="false">
+        <button type="button" class="format-card" data-format="dynamic" aria-pressed="true">
+          <span class="format-photo" aria-hidden="true"><img class="format-card-image" src="./assets/format-cards/dynamic.webp" alt="" loading="lazy" decoding="async" style="--photo-position:10%"></span>
+          <span class="format-copy"><strong>Dynamic Commercial / Dynamic Shots</strong><span>DEMO · Cooking · Dein eigenes Menü</span></span>
+          <span class="format-check" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="format-card demo-locked" data-format="storytelling" aria-pressed="false" aria-label="Format als Vorschau ansehen">
           <span class="format-photo" aria-hidden="true"><img class="format-card-image" src="./assets/format-cards/storytelling.webp" alt="" loading="lazy" decoding="async" style="--photo-position:57%"></span>
           <span class="format-copy"><strong>Storytelling</strong><span>Kleine Momente, die etwas verändern.</span></span>
           <span class="format-check" aria-hidden="true">✓</span>
         </button>
-        <button type="button" class="format-card" data-format="couple" aria-pressed="false">
+        <button type="button" class="format-card demo-locked" data-format="couple" aria-pressed="false" aria-label="Format als Vorschau ansehen">
           <span class="format-photo" aria-hidden="true"><img class="format-card-image" src="./assets/format-cards/couple.webp" alt="" loading="lazy" decoding="async" style="--photo-position:31%"></span>
           <span class="format-copy"><strong>Couple Content</strong><span>Nähe, Dynamik und Humor zu zweit.</span></span>
           <span class="format-check" aria-hidden="true">✓</span>
         </button>
-        <button type="button" class="format-card" data-format="random10" aria-pressed="false">
+        <button type="button" class="format-card demo-locked" data-format="random10" aria-pressed="false" aria-label="Format als Vorschau ansehen">
           <span class="format-photo" aria-hidden="true"><span class="photo-tile tile-6"></span></span>
           <span class="format-copy"><strong>10 Random Dinge</strong><span>Zehn Gegenstände, eine überraschende Story.</span></span>
           <span class="format-check" aria-hidden="true">✓</span>
         </button>
-        <button type="button" class="format-card" data-format="trends" aria-pressed="false">
+        <button type="button" class="format-card demo-locked" data-format="trends" aria-pressed="false" aria-label="Format als Vorschau ansehen">
           <span class="format-photo" aria-hidden="true"><img class="format-card-image" src="./assets/format-cards/videoremix.webp" alt="" loading="lazy" decoding="async"></span>
           <span class="format-copy"><strong>VideoRemix</strong><span>Die Idee aufgreifen. Das Konzept übernehmen. Dein eigenes Avatar-Video entwickeln.</span></span>
           <span class="format-check" aria-hidden="true">✓</span>
-        </button>
-        </div>
-        <div class="step-actions"><span></span><button type="button" class="primary" data-go="2">Weiter zur Idee <span aria-hidden="true">→</span></button></div>
-      </section>
-
-      <section class="panel work-step" data-step="2" aria-labelledby="step-2-title" hidden>
-        <h2 id="step-2-title" tabindex="-1">Entwickle deine Idee</h2>
-        <p class="step-intro">Du kannst mit einem eigenen Einfall, einem Vorschlag oder einer Referenz starten.</p>
-        <div data-status-slot></div>
-<div class="field" id="idea-start-options"><label>Wie möchtest du starten?</label><div class="choices"><label class="choice"><input type="radio" name="ideaMode" value="own" checked> Ich habe eine Idee</label><label class="choice"><input type="radio" name="ideaMode" value="inspire"> LIORA soll Ideen vorschlagen</label><label class="choice"><input type="radio" name="ideaMode" value="reference"> Ich habe ein Video als Inspiration</label></div></div>
-<div id="intelligencePanel" hidden style="display:none" aria-hidden="true">
-<input type="hidden" id="ciAudience" value="">
-<input type="hidden" id="ciGoal" value="comments">
-<input type="hidden" id="ciTone" value="authentic">
-</div>
-<div id="remix-approach-options" class="field hidden">
-<label for="remixApproach">Wie nah möchtest du an der Vorlage bleiben?</label>
-<select id="remixApproach">
-<option value="similar" selected>Ähnliche Umsetzung</option>
-<option value="principle">Neues aus dem Prinzip</option>
-</select>
-<p class="hint"><strong>Ähnliche Umsetzung:</strong> Grundidee, Thema und Humor bleiben erhalten; Figuren und Details werden angepasst.<br><strong>Neues aus dem Prinzip:</strong> Die Mechanik wird auf ein anderes Thema übertragen und daraus eine neue Geschichte entwickelt.</p>
-</div>
-<div id="trendHelp" class="notice hidden">VideoRemix übernimmt die Idee beziehungsweise das Konzept eines Videos und entwickelt daraus eine eigene Umsetzung mit deinem Avatar. Das Original wird nicht kopiert. Beschreibe kurz deine Videovorlage oder deinen Änderungswunsch. Lade den Clip oder die Bildschirmaufnahme nach dem Einfügen des Masterprompts direkt in ChatGPT hoch, sofern dein Konto den Upload unterstützt.</div>
-<div id="referenceHelp" class="notice hidden"><strong>🎬 Video als Inspiration</strong><br>Beschreibe, was im Video passiert und was du daran magst. Den Screenshot lädst du erst nach dem Einfügen des Auftrags direkt in ChatGPT hoch. LIORA analysiert das Bild und deinen beschriebenen Ablauf, empfiehlt danach eine passende Engine und entwickelt deine eigenständige Version.</div>
-<div id="random10Field" class="notice hidden"><strong>🎲 10 Random Dinge · Challenge</strong><p class="hint">Avatar und Outfit vorgeben, Ort optional. Für alle zehn Dinge plant LIORA rund 30 Sekunden und prüft zuerst Kling 4.0, wenn du eine Empfehlung möchtest. Bei kürzeren Modi kannst du alle zehn Dinge auf mehrere Clips verteilen oder eine kurze Fassung mit weniger Dingen wählen. Bei Gemini Omni sind 8 Sekunden pro Clip eingeplant.</p><div class="field"><label for="randomWorld">Welche Welt?</label><select id="randomWorld"><option value="fairy">Märchenwelt · Humor</option><option value="free">Freie Welt · Avatar / Alltag / Fantasie</option></select></div><div class="field"><label for="randomSource">Wer bestimmt die 10 Gegenstände?</label><select id="randomSource"><option value="liora">LIORA überrascht mich mit 10 kreativen Gegenständen</option><option value="own">Ich bestimme die 10 Dinge selbst</option></select></div><div class="field hidden" id="randomItemsField"><div id="randomItemInputs" class="grid" role="group" aria-label="Deine 10 Dinge"></div><textarea id="randomItems" hidden tabindex="-1" aria-hidden="true"></textarea><p class="hint" id="randomItemsCount" role="status">0 von 10 ausgefüllt</p></div><p class="hint">Bei Märchen dürfen Requisiten verschiedener Märchen und moderne Gegenstände gemischt werden. Die Märchenfigur kennt moderne Technik nicht automatisch.</p></div>
-<div id="storyHelp" class="notice hidden"><strong>✨ Storytelling</strong><br>Zeige in 15–30 Sekunden eine sichtbare Veränderung: verständlicher Kontrast am Anfang, eine freiwillige entscheidende Geste und ein Schlussbild, das dem Anfang eine neue Bedeutung gibt. Ein wiederkehrendes Detail kann die Szenen verbinden. Dialog ist optional.</div><div class="field hidden" id="fairyField"><label for="fairyTale">Welches Märchen?</label><input id="fairySearch" type="search" placeholder="🔎 Märchen suchen (z. B. Rapunzel)" autocomplete="off" aria-label="Märchen suchen"><div id="fairySearchStatus" class="hint" role="status"></div><ul id="fairySearchResults" class="fairy-search-results" aria-label="Passende Märchen" hidden></ul><select id="fairyTale"><option value="recommend">LIORA empfiehlt ein Märchen</option><optgroup label="👑 Weibliche Hauptfigur im Original"><option>Aschenputtel</option><option>Rapunzel</option><option>Schneewittchen</option><option>Rotkäppchen</option><option>Dornröschen</option><option>Frau Holle</option><option>Die Prinzessin auf der Erbse</option><option>Die kleine Meerjungfrau</option><option>Die Schneekönigin</option><option>Die Sterntaler</option><option>Die zertanzten Schuhe</option><option>Die Gänsemagd</option><option>Die sechs Schwäne</option><option>Allerleirauh</option><option>Brüderchen und Schwesterchen</option><option>Die kluge Bauerntochter</option><option>Die zwölf tanzenden Prinzessinnen</option><option>Die drei Spinnerinnen</option><option>Die wilden Schwäne</option><option>Die Schöne und das Biest</option><option>König Drosselbart</option><option>Die sieben Raben</option><option>Das Mädchen ohne Hände</option><option>Die kluge Else</option><option>Einäuglein, Zweiäuglein und Dreiäuglein</option><option>Die Gänsehirtin am Brunnen</option></optgroup><optgroup label="⚔️ Männliche Hauptfigur im Original"><option>Der Froschkönig</option><option>Rumpelstilzchen</option><option>Der gestiefelte Kater</option><option>Des Kaisers neue Kleider</option><option>Das tapfere Schneiderlein</option><option>Tischlein deck dich</option><option>Hans im Glück</option><option>Der goldene Vogel</option><option>Der Eisenhans</option><option>Der starke Hans</option><option>Der Teufel mit den drei goldenen Haaren</option><option>Der Bärenhäuter</option><option>Der arme Müllerbursch und das Kätzchen</option><option>Der Meisterdieb</option><option>Die drei Federn</option><option>Der Königssohn, der sich vor nichts fürchtet</option><option>Der junge Riese</option><option>Daumesdick</option><option>Von einem, der auszog, das Fürchten zu lernen</option><option>Der Gevatter Tod</option><option>Hans mein Igel</option><option>Das blaue Licht</option><option>Der gescheite Hans</option></optgroup><optgroup label="🎭 Mehrere Hauptfiguren / offen"><option>Hänsel und Gretel</option><option>Die Bremer Stadtmusikanten</option><option>Der Wolf und die sieben Geisslein</option><option>Das hässliche Entlein</option><option>Der Fischer und seine Frau</option><option>Die goldene Gans</option><option>Der süsse Brei</option><option>Der Hase und der Igel</option><option>Schneeweisschen und Rosenrot</option><option>Die zwei Brüder</option><option>Die drei Glückskinder</option><option>Jorinde und Joringel</option><option>Die Wichtelmänner</option><option>Die zwölf Brüder</option><option>Die Bienenkönigin</option><option>Der Frieder und das Katherlieschen</option></optgroup><option value="custom">Eigenes Märchen</option></select><div class="field" style="margin-top:12px"><label for="fairyLead">Wer übernimmt die Hauptrolle?</label><select id="fairyLead"><option value="female">Weibliche Hauptfigur</option><option value="male">Männliche Hauptfigur</option><option value="both">Beide Varianten im Chat zur Auswahl</option></select><p class="hint">Das Märchen bleibt dasselbe – LIORA passt Hauptrolle, Anrede, Kostüm und gegebenenfalls Rollenbezeichnungen an. Auch ursprünglich männliche oder weibliche Märchenrollen sind frei besetzbar.</p></div><div id="customFairyField" class="field hidden" style="margin-top:10px"><label for="customFairy">Titel des Märchens</label><input id="customFairy" placeholder="Märchentitel eingeben"></div><p class="hint">Erkennbare Märchenfiguren, eine eigenständige Handlung und eine überraschende, möglichst sichtbare Pointe. LIORA prüft neue Ideen auf Humor, Mimik und unerwartete Wendungen. Die bewährte Märchenregie bleibt erhalten.</p></div>
-<div class="field hidden" id="scriptField"><label for="scriptText">Sprechtext / Comedy-Skript <span class="pill">optional</span></label><textarea id="scriptText" maxlength="20000" placeholder="Hier deinen genauen Sprechtext einsetzen. LIORA bewahrt die Formulierungen und plant Betonung, Pausen, Mimik und Pointen-Timing."></textarea><p class="hint" id="scriptHint">Nur bei Talking Head oder Stand-up-Comedy sichtbar. Wenn leer, entwickelt LIORA den Text mit dir.</p><div id="scriptBudget" class="notice" style="margin-top:12px" aria-live="polite">Füge einen Text ein, um Wortzahl und geschätzte Sprechzeit zu prüfen.</div></div>
-<div class="field"><label id="ideaLabel" for="idea">Beschreibe deine Idee</label><textarea id="idea" maxlength="10000" placeholder="Was soll passieren? Wer macht oder sagt was? Was ist die Pointe?"></textarea><div class="dictation-bar"><button type="button" class="mic-btn" data-dictate="idea" aria-pressed="false">🎙️ Einsprechen</button><span class="char-count" id="ideaCount">0 / 10’000 Zeichen</span><span class="dictation-note" id="ideaMicStatus" role="status"></span></div><p class="hint">Du kannst auch einen fertigen Dialog eingeben. LIORA bewahrt deine Aussagen und Pointe.</p></div>
-        <div class="step-actions"><button type="button" class="ghost" data-go="1">← Format</button><button type="button" class="primary" data-go="3">Weiter zur Regie →</button></div>
-      </section>
-
-      <section class="panel work-step" data-step="3" aria-labelledby="step-3-title" hidden>
-        <h2 id="step-3-title" tabindex="-1">Plane die Regie</h2>
-        <p class="step-intro">Kläre Bild und Besetzung. Das Videomodell kann LIORA für dich empfehlen.</p>
-        <div class="grid">
-<div class="field"><label for="people">Wie viele Personen sind zu sehen?</label><select id="people"><option value="auto">LIORA entscheidet</option><option value="0">Keine</option><option value="1" selected>1 Person</option><option value="2">2 Personen</option><option value="3">3 Personen</option><option value="4">4 Personen</option><option value="5">5 Personen</option></select></div>
-        </div>
-<p class="small">Hier legst du fest, welche Referenzen du bereits hast. Vor der Bildproduktion fragt LIORA im Chat aktiv nach den Charakter- und Outfitbildern. Die Bilder lädst du dort hoch – nicht in diesem Formular.</p>
-<details id="refDetails"><summary>Avatar, Outfits und Ort vorbereiten</summary><div class="inside">
-<div id="personRefs"></div><section class="ref-card" aria-labelledby="saved-figures-title">
-  <div class="ref-title" id="saved-figures-title">Gespeicherte Figuren fürs Briefing</div>
-  <div data-figure-options class="figure-options"></div>
-</section><p class="small" style="margin:10px 0 16px;">Dir fehlt eine Idee für Outfit oder Drehort? Such dir auf Pinterest passende Anhaltspunkte für Farben, Material oder Stimmung. <a href="https://www.pinterest.com/search/pins/?q=outfit%20ideas" target="_blank" rel="noopener noreferrer">Outfit-Inspiration</a> · <a href="https://www.pinterest.com/search/pins/?q=interior%20moodboard" target="_blank" rel="noopener noreferrer">Orts-Inspiration</a></p>
-<p id="remix-location-note" class="notice hidden">Der Ort wird aus deinem Referenzvideo übernommen. Einen anderen Ort kannst du unter „Besondere Wünsche“ angeben.</p><div class="ref-card" id="location-options"><div class="ref-title">Umgebung / Ort</div><div class="grid"><div><label for="location">Wo spielt die Szene?</label><input id="location" placeholder="z. B. Küche, Café, Studio"></div><div><label for="locationRef">Ortsbild</label><select id="locationRef"><option value="none">Noch kein Bild</option><option value="ready">Bild vorhanden – im Chat hochladen</option><option value="create">LIORA soll ein Bildprompt erstellen</option></select></div></div></div>
-<div class="ref-card"><div class="ref-title">Startframe / Keyframe</div><label for="keyframeRef">Hast du bereits einen Startframe?</label><select id="keyframeRef"><option value="unsure">LIORA soll entscheiden, ob einer nötig ist</option><option value="ready">Ja – im Chat hochladen</option><option value="create">Nein – LIORA soll den Bildprompt erstellen</option></select></div>
-<p class="hint">Bildnummern wie Image 1 = Person A werden erst nach dem Hochladen im Chat anhand der tatsächlichen Upload-Reihenfolge festgelegt. Outfit- und Ortsbilder bekommen eigene Rollen.</p>
-</div></details>
-<details><summary>Besondere Wünsche</summary><div class="inside"><div class="field"><label for="extra">Was ist dir zusätzlich wichtig?</label><textarea id="extra" maxlength="10000" placeholder="z. B. trockener Humor, genaue Sätze, natürliche Bewegung, Loop, Kameraschwenk …"></textarea><div class="dictation-bar"><button type="button" class="mic-btn" data-dictate="extra" aria-pressed="false">🎙️ Einsprechen</button><span class="char-count" id="extraCount">0 / 10’000 Zeichen</span><span class="dictation-note" id="extraMicStatus" role="status"></span></div></div><div class="field"><label for="priority">Priorität</label><select id="priority"><option value="quality">Beste Qualität / gute Umsetzbarkeit</option><option value="credits">Möglichst wenig Test-Credits</option><option value="balanced">Ausgewogen</option></select></div></div></details>
-        <details class="technical"><summary>Plattform, Modell und Ton</summary><div class="inside">
-<div class="grid"><div class="field"><label for="platform">Wo generierst du das Video?</label><select id="platform"><option value="unsure">Bitte empfehlen</option><option value="higgsfield">Higgsfield</option><option value="openart">OpenArt</option><option value="flow">Google Flow</option><option value="heygen">HeyGen</option><option value="other">Andere Plattform</option></select></div>
-<div class="field"><label for="model">Videomodell</label><select id="model"></select><p class="hint" id="modelHint"></p></div></div>
-<div class="grid"><div class="field"><label for="ratio">Bildformat</label><select id="ratio"><option value="9:16">9:16 · Hochformat</option><option value="16:9">16:9 · Querformat</option><option value="1:1">1:1 · Quadrat</option><option value="auto">LIORA empfiehlt</option></select><p class="hint" id="ratioHint"></p></div>
-<div class="field"><label for="language">Sprache im Video</label><select id="language"><option value="Deutsch">Deutsch (Deutschland)</option><option value="Deutsch (Schweizer Akzent)">Deutsch (Schweizer Akzent)</option><option>Englisch</option><option>Ohne Sprache</option><option>Andere / bitte im Chat klären</option></select></div></div>
-<div class="field"><label for="music">Hintergrundmusik</label><select id="music"><option value="none">Keine Musik (Standard)</option><option value="generate">Passende Musik generieren (falls unterstützt)</option><option value="later">Musik später selbst hinzufügen</option></select><p class="hint">Ohne Musik bleibt die Stimme im Vordergrund. Natürliche Umgebungsgeräusche sind möglich.</p></div>
-<div id="compat" class="notice">LIORA prüft im Chat die tatsächlichen Funktionen deiner Plattform und Modellversion. Ungeprüfte Kombinationen werden nicht als garantiert kompatibel ausgegeben.</div>
-        </div></details>
-<details><summary>📚 Wissensbasis & Quellen ansehen <span class="pill">V108 · Modellwissen & Quellen</span></summary><div class="inside"><p class="small">Die Regeln sind im erzeugten LIORA-Auftrag enthalten. Offizielle Anleitungen, LIORA-Praxistests und Empfehlungen werden getrennt bewertet. Die Links sind Nachschlagequellen; diese Offline-Web-App aktualisiert sie nicht automatisch.</p><div class="ref-card"><strong>Kling 4.0</strong><p class="small">Für nativen deutschen Dialog bei Kling gezielt Version 4.0 wählen; Verfügbarkeit beim Anbieter prüfen. Offizielle Modellübersicht plus LIORA-Tests zu Dialog, Emotionen und Timing.</p><a href="https://kling.ai/de/quickstart" target="_blank" rel="noopener noreferrer">Offizieller Kling-Guide ↗</a></div><div class="ref-card"><strong>V108 · Voice Acting &amp; erzählte Dialoge</strong><p class="small">Bei nachgespielten Figuren bleibt die Stimmidentität erhalten. Gesprochene Sprecherhinweise vor Zitaten, eindeutige Adressaten, line-genaue Tonhöhe/Betonung/Mimik und Ein-Stimmen-Test. Nachahmung ist kein zweiter Sprecher. Einmaliger Dialogblock mit LINE_ID-Regie; Stimmvariation ist modellabhängig, Testclip empfohlen.</p></div><div class="ref-card"><strong>Living Keyframe · LIORA-Praxistest</strong><p class="small">Der Szenen-Keyframe zeigt die tatsächliche Anfangshandlung: natürliche Körperhaltung, eine sinnvolle Beschäftigung, richtige Requisiten und klare Positionen. Dialoge bekommen konkrete Reaktionen, Betonungen und Pausen statt monotoner Vorträge. Kein zusätzlicher Formularschritt.</p></div><div class="ref-card"><strong>Seedance 2.5</strong><p class="small">Deutsch: Aussprachekontrolle bei Umlauten, sch-Lauten, Vorsilben und zusammengesetzten Wörtern (LIORA-Praxisbeobachtung). LIORA-Praxistest: zwei Identitätsreferenzen + handlungsgenauer Szenen-Keyframe, Whip-Pan-Dialog, Requisiten- und Sprecherkontinuität. Modusabhängigkeit beachten.</p></div><div class="ref-card"><strong>Gemini Omni 1.2 Flash · Offizielle Quellen &amp; LIORA-Praxistest (18.11.2026)</strong><p class="small"><strong>Besonders geeignet:</strong> Deutschsprachige Talking Heads und Stand-up-Comedy. Im LIORA-Nutzertest funktionierte der deutsche Dialog hervorragend. Für Stand-up: lebendige Mimik, wechselnde Betonung, natürliche Gestik, Publikumsreaktionen und Lacherpausen explizit inszenieren; Lacher bei Bedarf in der Nachbearbeitung ergänzen. Kundenfeedback: 8-Sekunden-Szenen, Deutsch und Übergänge gut; Publikumslacher fehlten.</p><p class="small"><strong>Offiziell dokumentiert:</strong> Text-zu-Video, Bild-zu-Video, bis zu sechs Referenzbilder im entsprechenden Workflow, Start-/Endbild, Bearbeitung und Verlängerung von Clips, Sprache/Geräusche/Musik, verbesserte Lippen-Synchronität und mehrere Sprecher. Videodauer 3–15 Sekunden, bei Start-/Endbild 3–10 Sekunden; 9:16 oder 16:9. 360p/720p für Entwürfe; 1080p/4K können hochskaliert werden. Die tatsächlich verfügbaren Funktionen hängen von Plattform, Tarif und Modus ab. In der Gemini-App sind Video-Uploads zur Bearbeitung in der Schweiz derzeit eingeschränkt.</p><p class="small"><strong>Google-Quellen:</strong> <a href="https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/" target="_blank" rel="noopener noreferrer">Offizielle Modellankündigung ↗</a> · <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-1-2-flash" target="_blank" rel="noopener noreferrer">Funktionen &amp; technische Grenzen ↗</a> · <a href="https://colab.research.google.com/github/google-gemini/cookbook/blob/main/quickstarts/Get_started_Omni.ipynb" target="_blank" rel="noopener noreferrer">Google Cookbook / Referenz-Workflows ↗</a> · <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/edit-videos" target="_blank" rel="noopener noreferrer">Video-Bearbeitung ↗</a> · <a href="https://deepmind.google/models/model-cards/gemini-omni-1-2-flash/" target="_blank" rel="noopener noreferrer">Model Card &amp; Grenzen ↗</a> · <a href="https://support.google.com/gemini/answer/16126339?hl=en" target="_blank" rel="noopener noreferrer">Gemini-App-Verfügbarkeit ↗</a></p></div><div class="ref-card"><strong>Omni Flash 1.2 · Kundenfeedback &amp; Stand-up-Audio (18.11.2026)</strong><p class="small"><strong>Kunden-Praxistest:</strong> Deutsch funktionierte gut; mehrere aufgeteilte Szenen mit je etwa 8 Sekunden und sanfte Übergänge funktionierten gut. <strong>Beobachteter Fehler:</strong> Die gewünschten Publikumslacher fehlten. Das beweist nicht, dass das Modell grundsätzlich keine Lacher erzeugen kann.</p><p class="small"><strong>LIORA-Produktionsregel:</strong> Publikumslachen nach konkreter Pointe als separates Audio-Ereignis anfordern: Pointe vollständig sprechen → hörbares natürliches Publikumslachen aus dem Saal → Darstellerin reagiert mit Blick/Mimik und wartet → Lachen klingt ab → nächste Zeile. Keine Dauerschleife, keine Hintergrundmusik. Bei fehlenden Lachern funktionierende Bild- und Sprachclips erhalten; Lacher in der Nachbearbeitung auf die eingeplanten Pausen setzen. Für 8-Sekunden-Clips Sprechzeit, Reaktion und Lacherpause realistisch budgetieren. Mehrere Clips mit durchgängiger Stimme, Bühne, Outfit und natürlichem Anschluss.</p><p class="small"><strong>Quellen:</strong> <a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/omni-1-2-flash" target="_blank" rel="noopener noreferrer">Google Cloud: Ton, Dauer, Modellfähigkeiten ↗</a> · <a href="https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/" target="_blank" rel="noopener noreferrer">Google: Referenzen, Video-Editing, Cliplängen ↗</a>. Das Kundenfeedback ist eine eigene Praxisbeobachtung, keine Aussage von Google.</p></div><div class="ref-card"><strong>Skin Reality Director V107 · Nano Banana</strong><p class="small">Bei allen sieben Formaten automatisch: referenztreue Haut-Mikrostruktur, natuerliche Farbunterschiede, vorhandene Sommersprossen, feine Gesichtshaare, zur Szene passende gerichtete Beleuchtung und minimale Retusche. Kein pauschaler langer Negativprompt; Make-up bleibt moeglich. Die A–G-Struktur und adaptive Prompt-Tiefe bleiben erhalten. Als Hypothese im identischen Vorher/Nachher-Bildtest pruefen.</p></div><div class="ref-card"><strong>LIORA Creative Signature V106 · Talking Head &amp; Stand-up (18.11.2026)</strong><p class="small"><strong>Redaktionelle Leitlinie:</strong> Frech, schlagfertig, mutig, selbstironisch und überraschend. Keine weichgespülten Kalendersprüche oder austauschbaren 08/15-Beispiele. Talking Head ist ein Darstellungsformat, keine Tonalität. Humor aus Widersprüchen, konkreten Handlungen, eigener Doppelmoral, Eskalation und unerwarteter Pointe entwickeln. Gelegentlich natürliches Fluchen ist erlaubt. Erste gesprochene Zeile muss bereits Neugier wecken.</p><p class="small"><strong>LIORA-Nutzerfeedback:</strong> Frühere Vorschläge über Gästetassen, Handtücher, Handy suchen oder Essensentscheidungen wirkten zu brav und vorhersehbar. Deshalb Ideen vor der Freigabe auf Eigenständigkeit, Figur, Selbstentlarvung und Überraschung prüfen. Dies ist eine interne Kreativregel aus Feedback, keine externe wissenschaftliche Quelle.</p></div><div class="ref-card"><strong>Veo 3.1 / Google Flow</strong><p class="small">LIORA-Praxisbewertung: Deutsche Aussprache bei Veo 3.1 weniger zuverlässig. Für deutschsprachige Talking Heads und Stand-up bevorzugt Gemini Omni 1.2 Flash oder Kling 4.0 prüfen. Veo bei ausdrücklicher Wahl mit kurzem Sprachtest und ohne Erfolgsversprechen einsetzen. Offizielle Anleitung zu Bildgestaltung, Bewegung, Handlung und Dialog.</p><a href="https://deepmind.google/models/veo/prompt-guide/" target="_blank" rel="noopener noreferrer">Google Veo Prompt Guide ↗</a></div><div class="ref-card"><strong>HeyGen</strong><p class="small">Vorläufiges Modellprofil für Avatar-/Talking-Head-Workflows. Konkrete Modusregeln und Tests noch offen.</p></div><div class="ref-card"><strong>Runway (Vergleich)</strong><p class="small">Offizielle Anleitungen zu Image-to-Video, Motion-Prompting und zeitlicher Szenenführung.</p><a href="https://help.runwayml.com/hc/en-us/articles/39789879462419-Gen-4-Video-Prompting-Guide" target="_blank" rel="noopener noreferrer">Runway Gen-4 Guide ↗</a> · <a href="https://help.runwayml.com/hc/en-us/articles/42460036199443-Text-to-Video-Prompting-Guide" target="_blank" rel="noopener noreferrer">Runway Gen-4.5 Guide ↗</a></div></div></details>
-        <div class="step-actions"><button type="button" class="ghost" data-go="2">← Idee</button><button type="button" class="primary" data-go="4">Weiter zum Auftrag →</button></div>
-      </section>
-
-      <section class="panel work-step" data-step="4" aria-labelledby="step-4-title" hidden>
-        <h2 id="step-4-title" tabindex="-1">Dein Regieauftrag</h2>
-        <p class="step-intro">Erstelle den Auftrag, kopiere ihn und füge ihn in ChatGPT ein. Referenzbilder lädst du dort hoch.</p>
-        <div data-status-slot id="result-status">
-<p id="status" class="hint" role="status"></p>
-        </div>
-
-<div class="field">
-<label class="choice" style="display:flex;align-items:center;gap:12px"><input type="checkbox" id="guidedMode" checked style="width:20px;height:20px;flex:0 0 auto"> Schritt für Schritt begleiten</label>
-<details><summary>Was ist der Unterschied?</summary><div class="inside hint">
-<p><strong>Mit Häkchen:</strong> VideoCoach führt dich Schritt für Schritt durch die Umsetzung und wartet jeweils auf deine Antwort oder dein Ergebnis.</p>
-<p><strong>Ohne Häkchen:</strong> VideoCoach erstellt aus deinen Angaben direkt einen vollständigen Entwurf mit den passenden Prompts. Nur wenn etwas Entscheidendes fehlt, fragt VideoCoach nach.</p>
-</div></details>
-</div>
-<div class="actions"><button id="generate" class="primary">Video-Coach-Auftrag erstellen</button><button id="copy" class="secondary hidden">Prompt kopieren</button></div>
-<div id="outputPanel"><div class="field" style="margin-top:16px"><label for="prompt">Dein individueller VideoCoach-Auftrag</label><textarea id="prompt" readonly></textarea></div><div class="notice">Öffne ChatGPT, füge den kopierten Auftrag ein und lade dort deine Referenzbilder hoch. Dieser HTML-Prototyp übermittelt keine Bilder an ChatGPT.</div></div>
-<div class="reset-area">
-  <p class="small" style="margin:0 0 10px"><strong>Ein weiteres Video planen?</strong></p>
-  <div class="actions">
-    <button type="button" id="newVideo" class="secondary">↻ Neues Video · Avatar behalten</button>
-    <button type="button" id="fullReset" class="ghost">Komplett neu starten</button>
-  </div>
-  <p class="hint">«Neues Video» behält Personen, Avatar- und Outfitangaben, persönliche Merkmale, besondere Wünsche und deine bevorzugten Einstellungen. Die Videoidee, Szene und Keyframes werden zurückgesetzt. «Komplett neu starten» löscht auch diese Angaben und den lokal gespeicherten Entwurf. Bereits geöffnete ChatGPT-Chats oder hochgeladene Bilder werden nicht verändert.</p>
-</div>
-        <div class="step-actions"><button type="button" class="ghost" data-go="3">← Regie</button></div>
-      </section>
-    </div>
-
-    <aside class="studio-sidebar" aria-label="Format und Hilfe">
-      <section class="selection" aria-labelledby="selection-title">
-        <span class="selection-label">DEIN FORMAT</span>
-        <strong id="selection-title">Talking Head</strong>
-        <span id="selection-description">Eine Idee direkt in die Kamera erzählen.</span>
-      </section>
-      <details class="butler" id="butler" open>
-        <summary><span class="butler-icon" aria-hidden="true">✦</span><span>LIORA-Butler<small>Hilfe für diesen Schritt</small></span></summary>
-        <div class="inside">
-          <p id="butler-tip">Wähle die Karte, die am besten zu deiner Szene passt. Du kannst das Format später wechseln.</p>
-        </div>
-      </details>
-
-    </aside>
-  </div>
-<footer>LIORA V110 · Ein Video pro Durchlauf · Keine integrierte Video-Generierung · Modellfunktionen werden im Chat geprüft. Formularentwürfe werden nur lokal in diesem Browser gespeichert. Spracheingabe verwendet die Spracherkennung des Browsers und kann über dessen Anbieter verarbeitet werden.</footer>
-</main>
-</div>
-<footer aria-label="Rechtliche Informationen" style="display:flex;justify-content:center;gap:1.25rem;flex-wrap:wrap;padding:16px">
-  <a href="https://nyraimpressum.netlify.app/">Impressum</a>
-  <a href="https://nyradatenschutz.netlify.app/">Datenschutz</a>
-</footer>
-<script type="module" src="./demo-gate.js?v=admin-preview-20261127"></script></body></html>
-
+        </button></div><div class="notice" id="example-preview" role="status"><strong>Dynamic Commercial / Cooking</strong><p>Ein eigener Cooking-Spot in 15 Sekunden. Wähle dein Wunschmenü, deinen Avatar und Outfit; die Regie ist bereits passend voreingestellt.</p></div><div class="step-actions"><button class="primary" type="button" data-go="2">Weiter zur Idee →</button></div></section>
+<form id="cooking-form" novalidate><section class="panel work-step" data-step="2" hidden aria-labelledby="step-2-title"><h2 id="step-2-title" tabindex="-1">Deine Videoidee</h2><section class="demo-card"><span class="demo-eyebrow">03 · Dein eigenes Menü</span><h2>Was wird gekocht?</h2><p class="small">Hier gibt es keinen Menü-Katalog. Beschreibe dein Wunschgericht, Dessert oder Menü. LIORA entwickelt daraus die passende Handlung und hält die Zubereitung in der richtigen Reihenfolge.</p>
+ <label for="menuText">Dein Wunschmenü</label><textarea id="menuText" required maxlength="500" placeholder="Welches Gericht oder Dessert möchtest du in Szene setzen?"></textarea>
+ <p class="demo-links small">Inspiration für Food-Fotografie und Präsentation: <a href="https://www.pinterest.com/search/pins/?q=food%20photography" target="_blank" rel="noopener noreferrer">Pinterest · Essensbilder ↗</a></p>
+ </section><div class="step-actions"><button class="ghost" type="button" data-go="1">← Format</button><button class="primary" type="button" data-go="3">Weiter zur Regie →</button></div></section><section class="panel work-step" data-step="3" hidden aria-labelledby="step-3-title"><h2 id="step-3-title" tabindex="-1">Plane die Regie</h2><section class="demo-card"><span class="demo-eyebrow">01 · Dein Avatar</span><h2>Wer steht in deiner Küche?</h2>
+ <label for="avatarText">Avatar / Figurenbeschreibung</label><textarea id="avatarText" maxlength="600" placeholder="Name, Gesicht, Haare, Charakter – oder kurz auf dein Avatarbild verweisen."></textarea>
+ <label for="avatarFile">Avatarbild (optional, lokale Vorschau)</label><input id="avatarFile" type="file" accept="image/*"><img id="avatarPreview" class="demo-preview" alt="Dein Avatarbild" hidden>
+ <p class="demo-muted">Dein Bild wird hier nicht an LIORA gesendet. Lade es später als Identitätsreferenz in ChatGPT hoch.</p></section><section class="demo-card"><span class="demo-eyebrow">02 · Outfit</span><h2>Wie soll dein Avatar aussehen?</h2><label for="outfitText">Outfit beschreiben (optional)</label><textarea id="outfitText" maxlength="400" placeholder="z. B. dunkles Leinenhemd, helle Schürze"></textarea>
+ <label for="outfitFile">Outfitbild (optional, lokale Vorschau)</label><input id="outfitFile" type="file" accept="image/*"><img id="outfitPreview" class="demo-preview" alt="Deine Outfitreferenz" hidden>
+ <p class="demo-links small">Noch keine Idee? <a href="https://www.pinterest.com/search/pins/?q=outfit%20ideas" target="_blank" rel="noopener noreferrer">Pinterest · Outfit-Inspiration ↗</a></p></section><details><summary style="cursor:pointer;font-weight:650;margin:12px 0">Die festgelegte Regie ansehen ▾</summary><p class="demo-preset">Dynamic Commercial / Cooking · 15 Sekunden · 9:16 · eine Figur · fotorealistische Küche und Food-Detailshots · bis zu drei passende Bildreferenzen, je nach Tool · schnelle, motivierte Schnitte · visuelle Hook in den ersten zwei Sekunden · sinnvolle Zubereitungsfolge · Musik &amp; Geräusche. LIORA empfiehlt Seedance als Ausgangspunkt; im Chat werden Modell und Referenzmodus geprüft.</p></details><button type="submit" id="generateCooking" class="demo-btn">✦ Meinen Cooking-Spot entwickeln</button><p id="demo-status" class="demo-formstatus" role="status" aria-live="polite"></p><div class="step-actions"><button type="button" class="ghost" data-go="2">← Idee</button></div></section></form>
+<section class="panel work-step" data-step="4" hidden aria-labelledby="step-4-title"><h2 id="step-4-title" tabindex="-1">Dein VideoCoach-Auftrag</h2><p id="output-empty" class="small">Gib zuerst dein Wunschmenü, Avatar und Outfit an. Die restlichen Einstellungen übernimmt LIORA.</p><section id="demo-output" class="demo-card demo-output" hidden><span class="demo-eyebrow">Dein Produktionsauftrag</span><h2>Bereit für ChatGPT</h2><p class="small">Kopiere den vollständigen Auftrag in einen neuen Chat und lade deine Referenzbilder dort hoch. ChatGPT erstellt mit dir die passenden Bild- und Videoprompts. Du renderst in deinem externen Videotool.</p><label for="prompt">Masterprompt</label><textarea id="prompt" readonly></textarea><div class="demo-actions"><button type="button" class="primary" id="copyCooking">Auftrag kopieren</button><button type="button" class="secondary" id="downloadCooking">Als TXT herunterladen</button><a class="secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT öffnen ↗</a></div></section><div class="step-actions"><button class="ghost" type="button" data-go="3">← Regie</button></div></section>
+</div><aside class="studio-sidebar" aria-label="Format und Hilfe"><section class="selection" aria-labelledby="selection-title"><span class="selection-label">DEIN FORMAT</span><strong id="selection-title">Dynamic Commercial / Cooking</strong><span id="selection-description">15 Sekunden · 9:16 · ein Avatar · individuelle Cooking-Regie</span></section><details class="butler" open><summary><span class="butler-icon" aria-hidden="true">✦</span><span>LIORA-Butler<small>Hilfe für diesen Schritt</small></span></summary><div class="inside"><p id="butler-tip">Die Dynamic-Karte ist aktiv. Die anderen Formate sind zum Anschauen geöffnet.</p></div></details><section class="panel"><p class="small">Alle Formate und Einstellungen stehen in der Vollversion zur Verfügung.</p><a class="login-contact-button" href="./#login">Zur Vollversion →</a></section></aside></div><footer>LIORA VideoCoach · Dynamic Cooking Demo · 72 Stunden ab dem ersten Login · Keine automatische Verlängerung · Rendering in externen KI-Tools.</footer></main></div><footer aria-label="Rechtliche Informationen" style="display:flex;justify-content:center;gap:1.25rem;flex-wrap:wrap;padding:16px"><a href="https://liora-apps-rechtliches.pages.dev/impressum/">Impressum</a><a href="https://liora-apps-rechtliches.pages.dev/datenschutz/">Datenschutz</a></footer><script type="module" src="./demo-gate.js?v=cooking-20261211"></script></body></html>
