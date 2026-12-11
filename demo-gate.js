@@ -28,7 +28,7 @@ async function enter(access){
  const nextScope='demo-'+hash;
  if(started&&startedScope!==nextScope){location.reload();return;}
  document.body.dataset.accessScope=nextScope;
- if(!started){await import('./demo-app.js?v=cooking-20261211');started=true;startedScope=nextScope;}
+ if(!started){await import('./demo-app.js?v=cooking-selection-20261211');started=true;startedScope=nextScope;}
  document.getElementById('demo-expiry').textContent=adminPreview?'Admin-Vorschau · Für dich ohne Drei-Tage-Limit.':'Deine Demo läuft bis '+new Intl.DateTimeFormat('de-DE',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Zurich'}).format(new Date(expiry))+' Uhr.';
  login.hidden=true;studio.hidden=false;form.reset();
 }
