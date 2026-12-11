@@ -1,3 +1,4 @@
+import {isFlowOmni,applyFlowOmniGuidance} from "../flow-omni.js?v=flow-omni-ingredients-20261211";
 function ee(e){let t="Plane genau eine sichtbare menschliche Hauptfigur und nur eine Avatar-Identit\xE4t. Tiere und Fahrzeuge k\xF6nnen weiterhin zu den Dingen geh\xF6re\
 n.",i=e.randomWorld==="fairy"?"M\xE4rchenwelt: Die Figur kennt moderne Dinge nur aus ihrer eigenen Welt. Sie begutachtet Form, Ger\xE4usch oder Material, deutet die F\
 unktion auf ihre Weise und setzt das Ding f\xFCr ihr konkretes Ziel um. Zeige danach die unerwartete Folge. Beispiel f\xFCrs Prinzip: Dornr\xF6schen zieht eine Auto-Sonn\
@@ -31,7 +32,7 @@ mt, verwende das Raster bei der Bildvorbereitung und erstelle daraus bei Bedarf 
  Raster selbst geh\xF6rt nicht in den Startframe-Slot. Wenn der Upload scheitert und der Grund unklar ist, frage nach Modus, Dateidaten und genauer Fehlermeldung.":
 "";return["BESETZUNG UND WELT",t,i,r,a,o,s,d,l].filter(Boolean).join(`
 `)}var te="=== LIORA \xB7 10 RANDOM DINGE \xB7 EIN RASTER, EIN VIDEOPROMPT ===",ne="VOR DEM RASTER \xB7 LAUFZEIT UND MODUS KL\xC4REN";function re(e,t){if(t.kind!==
-"random10"||!e.startsWith(te)||e.includes(ne))return e;let i=t.model==="omni"?`F\xFCr den gew\xE4hlten Gemini-Omni-Modus rechne mit 8 Sekunden pro generiertem Clip. F\
+"random10"||!e.startsWith(te)||e.includes(ne))return e;let i=t.model==="omni"&&t.platform==="flow"?`Bei Google Flow · Omni Flash 1.2 im Bildelemente-Modus die tatsächlich verfügbare Cliplänge prüfen (laut Google 3–10 bzw. 3–15 Sekunden je nach Abo). Keine pauschale Acht-Sekunden-Grenze; bei rund 30 Sekunden passend aufteilen.\n`:t.model==="omni"?`F\xFCr den gew\xE4hlten Gemini-Omni-Modus rechne mit 8 Sekunden pro generiertem Clip. F\
 \xFCr rund 30 Sekunden plane vier Clips und k\xFCrze den letzten im Schnitt auf etwa 6 Sekunden, falls Omni nur 8-Sekunden-Clips ausgibt.
 `:"",r=`${ne}
 Diese Laufzeitwahl hat Vorrang vor sp\xE4teren Vorgaben zu einem einzigen Videoprompt, zehn Dingen und festen Zeitfenstern. Die Vollfassung ist eine zusammenh\xE4ngen\
@@ -47,7 +48,7 @@ ie Kurzfassung kommen. Passe Rastergr\xF6sse, Ortswechsel, Zwischenruf und Dialo
 
 `+(t.randomWorld==="fairy"?"M\xE4rchenwahl: "+(t.fairyTale==="custom"?t.customFairy:t.fairyTale)+`
 
-`:"")+r)}var n=e=>document.getElementById(e);var Le=[["references","Referenzen"],["frames","Frames"]],q=e=>e==="kling"||e==="seedance";function ie(){let e=n("model"),t=document.createElement("fieldset");t.
+`:"")+r)}var n=e=>document.getElementById(e);var Le=[["references","Referenzen"],["frames","Frames"]],q=e=>e==="kling"||e==="seedance"||isFlowOmni(n("platform").value,e);function ie(){let e=n("model"),t=document.createElement("fieldset");t.
 className="field";let i=document.createElement("legend");i.textContent="Bildeingabe f\xFCr das Videomodell";let r=document.createElement("p");r.className="hint",
 r.textContent="W\xE4hle den Modus, den Kling oder Seedance auf deiner Plattform tats\xE4chlich anbietet.",t.append(i,r);let a=[["Referenzen","So sollen Figur, O\
 utfit oder Dinge aussehen. Lade daf\xFCr zum Beispiel ein Avatarportr\xE4t oder ein Outfitfoto in ein Referenzfeld hoch. Das Modell nutzt es als Vorlage. Der Videopro\
@@ -56,10 +57,9 @@ mpt muss deshalb genauer beschreiben, wo die Szene beginnt, wer wo steht und was
 mpt beschreibt vor allem, wie die Szene von diesem Bild aus weitergeht."]];for(let[l,c]of a){let m=document.createElement("p");m.className="hint";let u=document.
 createElement("strong");u.textContent=l,m.append(u," \u2013 ",c),t.append(m)}let o="",s=Le.map(([l,c])=>{let m=document.createElement("button");return m.type="b\
 utton",m.textContent=c,m.addEventListener("click",()=>{o=l,d(),n("prompt").value="",n("copy").classList.add("hidden"),n("outputPanel").style.display="none"}),t.
-append(m," "),{value:l,button:m}});function d(){t.hidden=!q(e.value);for(let{value:l,button:c}of s)c.className=l===o?"primary":"secondary",c.setAttribute("aria-\
+append(m," "),{value:l,button:m}});function d(){const flow=isFlowOmni(n("platform").value,e.value);if(flow&&!o)o="references";s[0].button.textContent=flow?"Bildelemente":"Referenzen";r.textContent=flow?"Google Flow · Omni Flash 1.2: Bildelemente sind vorausgewählt. Frames sind bei Bedarf separat wählbar.":"Wähle den verfügbaren Eingabemodus.";const kf=n("keyframeRef");if(kf){const flowRefs=isFlowOmni(n("platform").value,e.value)&&o==="references";const card=kf.closest(".ref-card");const title=card?.querySelector(".ref-title"),label=card?.querySelector('label[for="keyframeRef"]');if(title)title.textContent=flowRefs?"Szenenbild / Bildelement":"Startframe / Keyframe";if(label)label.textContent=flowRefs?"Hast du bereits ein Szenenbild als Bildelement?":"Hast du bereits einen Startframe?";const opt=kf.querySelector('option[value="unsure"]');if(opt)opt.textContent=flowRefs?"LIORA soll entscheiden, ob eines nötig ist":"LIORA soll entscheiden, ob einer nötig ist";}t.hidden=!q(e.value);for(let{value:l,button:c}of s)c.className=l===o?"primary":"secondary",c.setAttribute("aria-\
 pressed",String(l===o))}for(let l of["model","platform","newVideo","fullReset"])n(l).addEventListener(l.endsWith("Reset")||l==="newVideo"?"click":"change",()=>{
-o="",queueMicrotask(d)});return n("compat").before(t),queueMicrotask(d),()=>q(e.value)?o:""}function Z(e,t,i){return!q(t)&&t!=="recommend"?e:[e,"=== VERBINDLICH\
-E BILDEINGABE F\xDCR KLING UND SEEDANCE ===",i==="references"?"Gew\xE4hlt: REFERENZEN. Verwende die Bilder als Motiv- und Identit\xE4tsvorlagen in best\xE4tigten Referen\
+o="",queueMicrotask(d)});return n("compat").before(t),queueMicrotask(d),()=>q(e.value)?(o||(isFlowOmni(n("platform").value,e.value)?"references":"")):""}function Z(e,t,i){return!q(t)&&t!=="recommend"?e:[e,"=== VERBINDLICHE BILDEINGABE FÜR DIE GEWÄHLTE PLATTFORM ===",i==="references"?"Gew\xE4hlt: REFERENZEN. Verwende die Bilder als Motiv- und Identit\xE4tsvorlagen in best\xE4tigten Referen\
 zfeldern. Behandle sie nicht als zeitliche Keyframes. Der Videoprompt muss den Ausgangszustand genauer festlegen als bei Frames: Ort, Licht, Kamera, Positionen,\
  Posen und Blickrichtungen. Beschreibe die entscheidenden Aktionen in Reihenfolge mit Ausl\xF6ser, Bewegungsrichtung, Kontakt und sichtbarem Ergebnis. Benenne bei \
 kritischen \xDCbergaben, welche Hand welches Objekt h\xE4lt und wo es nach der Aktion ist. Nenne an Schnitten die Zust\xE4nde, die f\xFCr den Anschluss wichtig sind. Wenn e\
@@ -87,7 +87,7 @@ ta-go]").forEach(t=>{t.addEventListener("click",()=>x(Number(t.dataset.go)))}),M
 ["recommend","LIORA soll empfehlen"],["seedance","Seedance 2.5 \xB7 Deutsch eingeschr\xE4nkt"],["kling","Kling 4.0 \xB7 bei Deutsch"],["veo","Veo 3.1 \xB7 Deutsch \
 weniger zuverl\xE4ssig"],["omni","Gemini Omni 1.2 Flash \xB7 Deutsch Praxistest positiv"]],openart:[["recommend","LIORA soll empfehlen"],["seedance","Seedance 2\
 .5 \xB7 Deutsch eingeschr\xE4nkt"],["kling","Kling 4.0 \xB7 bei Deutsch"],["veo","Veo 3.1 \xB7 Deutsch weniger zuverl\xE4ssig"],["omni","Gemini Omni 1.2 Flash \xB7\
- Deutsch Praxistest positiv"]],flow:[["veo","Veo 3.1 \xB7 Modus pr\xFCfen"],["omni","Gemini Omni 1.2 Flash \xB7 Verf\xFCgbarkeit pr\xFCfen"],["recommend","LIORA\
+ Deutsch Praxistest positiv"]],flow:[["veo","Veo 3.1 \xB7 Modus pr\xFCfen"],["omni","Gemini Omni Flash 1.2 · Bildelemente"],["recommend","LIORA\
  soll pr\xFCfen"]],heygen:[["heygen","HeyGen \xB7 Avatar-Modus pr\xFCfen"]],other:[["recommend","LIORA soll empfehlen"],["seedance","Seedance 2.5 \xB7 Deutsch eing\
 eschr\xE4nkt"],["kling","Kling 4.0 \xB7 bei Deutsch"],["veo","Veo 3.1 \xB7 Deutsch weniger zuverl\xE4ssig"],["omni","Gemini Omni 1.2 Flash \xB7 Deutsch Praxistest \
 positiv"],["heygen","HeyGen \xB7 Modus pr\xFCfen"]]};var B=["ciAudience","ciGoal","ciTone","kind","fairyLead","fairyTale","customFairy","randomWorld","randomSource","randomItems","idea","scriptText","platform","mo\
@@ -142,7 +142,7 @@ sh als praxiserprobte Option bevorzugt pr\xFCfen; sonst Kling 4.0; Veo 3.1 f\xFC
 chekontrolle auf der gew\xE4hlten Plattform pr\xFCfen; keine pauschale Empfehlung \xE4lterer Kling-Versionen.":t==="heygen"&&(a="HeyGen ist ein separater Avatar\
 -/Sprachworkflow; deutsche Sprache und Lip-Sync im gew\xE4hlten Modus pr\xFCfen. Die Kling-/Seedance-Regel gilt nicht pauschal f\xFCr HeyGen.")),r==="Deutsch (S\
 chweizer Akzent)"&&(a+=" Sprechweise: Schweizer Hochdeutsch mit nat\xFCrlichem, dezentem Schweizer Akzent; kein Dialekt. Akzent kann je nach Engine abweichen."),
-n("compat").textContent=a}function be(){let e=n("kind").value;if(e!=="talk"&&e!=="standup")return;let t=n("scriptText").value.trim(),i=t?t.split(/\s+/u).filter(
+n("compat").textContent=(isFlowOmni(e,t)?"Google Flow · Omni Flash 1.2: Bildelemente/Referenzen für Video sind vorausgewählt. "+a:a)}function be(){let e=n("kind").value;if(e!=="talk"&&e!=="standup")return;let t=n("scriptText").value.trim(),i=t?t.split(/\s+/u).filter(
 Boolean).length:0,r=e==="standup"?45:55,a=e==="standup"?125:135,o=e==="standup"?7:4,s=i?Math.ceil(i*60/a+o):0,d=n("scriptBudget");if(!i){d.textContent="30-Sekun\
 den-Planung: Stand-up ca. 35\u201345 W\xF6rter, Talking Head ca. 45\u201355 W\xF6rter. Pausen, Lachen und nicht gleichzeitig sprechbare Bewegungen reduzieren das verf\xFCgbare Zei\
 tbudget.";return}let l=i>r||s>30;d.textContent=`${i} W\xF6rter \xB7 gesch\xE4tzt ${s} Sekunden inkl. ${o} s Pausen-/Reaktionsreserve \xB7 vorsichtiger Richtwert: b\
@@ -205,8 +205,7 @@ ick",()=>{o.checked=!1,queueMicrotask(d)});queueMicrotask(d)}let i=ie();n("newVi
 k",()=>ge(!1)),n("scriptText").addEventListener("input",be),n("generate").addEventListener("click",async()=>{let r=oe(),a=i();n("cameraRoll")?.checked&&r.ratio===
 "9:16"&&(r.cameraRoll=!0);let o=he(r);if(o.error){if(x(2,{focus:!1}),y(2,!0),n("status").textContent=o.error,o.field==="randomItems"){let s=Array.from(n("random\
 ItemInputs").querySelectorAll("input"));(s.find(d=>!d.value.trim())??s[0]).focus()}else n(o.field).focus();return}x(4,{focus:!1}),y(4);try{let s=e(r,o.randomObjects);
-typeof s=="string"?n("prompt").value=Z(s,r.model,a):(n("generate").disabled=!0,n("status").textContent="Auftrag wird erstellt \u2026",n("prompt").value=Z(await s,
-r.model,a))}catch{y(4,!0),n("status").textContent="Auftrag konnte nicht erstellt werden. Bitte erneut versuchen.";return}finally{n("generate").disabled=!1}n("ou\
+typeof s=="string"?n("prompt").value=applyFlowOmniGuidance(Z(s,r.model,a),r.platform,r.model,a):(n("generate").disabled=!0,n("status").textContent="Auftrag wird erstellt \u2026",n("prompt").value=applyFlowOmniGuidance(Z(await s,r.model,a),r.platform,r.model,a))}catch{y(4,!0),n("status").textContent="Auftrag konnte nicht erstellt werden. Bitte erneut versuchen.";return}finally{n("generate").disabled=!1}n("ou\
 tputPanel").style.display="block",n("copy").classList.remove("hidden"),n("status").textContent="Auftrag erstellt. Jetzt kopieren und in ChatGPT einf\xFCgen.",C()}),
 n("copy").addEventListener("click",async()=>{if(!n("prompt").value)return;let r=await de(n("prompt").value);y(4),n("status").textContent=r?"\u2713 Auftrag kopiert. D\
 u kannst ihn jetzt in ChatGPT einf\xFCgen.":"Kopieren wurde blockiert. Der Text ist markiert \u2013 bitte manuell kopieren."}),n("fairySearch").addEventListener(
