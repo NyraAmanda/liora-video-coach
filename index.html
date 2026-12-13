@@ -274,7 +274,9 @@
       <details>
         <summary>Aussehen aus einem Bild beschreiben lassen</summary>
         <p class="small">Hänge das Bild in ChatGPT an, füge den folgenden Prompt ein und kopiere die Beschreibung zurück in das Feld „Aussehen oder Tierart“.</p>
-        <label>Prompt zum Kopieren<textarea readonly rows="4">Beschreibe das wiedererkennbare Aussehen meines Avatars, meiner Figur oder meines Haustiers anhand dieses Bildes auf Deutsch in maximal 450 Zeichen. Nenne sichtbare Merkmale von Gesicht, Augen, Haut und Haaren sowie Besonderheiten wie Sommersprossen. Nenne bei Tieren Tierart, Fellfarbe, Muster und besondere Abzeichen. Lass Outfit, Schmuck, Make-up, Pose, Licht, Hintergrund und unklare Details weg. Frage bei mehreren Figuren, welche gemeint ist. Gib sonst nur die Beschreibung aus.</textarea></label>
+        <button type="button" class="secondary" data-copy-figure-prompt aria-controls="figure-description-prompt" style="min-height:44px;margin-bottom:8px">Prompt kopieren</button>
+        <span id="figure-prompt-copy-status" class="small" aria-live="polite" aria-atomic="true"></span>
+        <label for="figure-description-prompt">Prompt-Vorschau<textarea id="figure-description-prompt" readonly rows="4">Beschreibe das wiedererkennbare Aussehen meines Avatars, meiner Figur oder meines Haustiers anhand dieses Bildes auf Deutsch in maximal 450 Zeichen. Nenne sichtbare Merkmale von Gesicht, Augen, Haut und Haaren sowie Besonderheiten wie Sommersprossen. Nenne bei Tieren Tierart, Fellfarbe, Muster und besondere Abzeichen. Lass Outfit, Schmuck, Make-up, Pose, Licht, Hintergrund und unklare Details weg. Frage bei mehreren Figuren, welche gemeint ist. Gib sonst nur die Beschreibung aus.</textarea></label>
         <p class="small">Persönlichkeit und Sprechweise ergänzt du selbst.</p>
       </details>
       <label>Persönlichkeit und typische Reaktionen<textarea name="personality" rows="2" maxlength="500" placeholder="Was macht die Figur aus? Wie reagiert sie?"></textarea></label>
@@ -520,4 +522,4 @@
   <a href="https://liora-apps-rechtliches.pages.dev/impressum/">Impressum</a>
   <a href="https://liora-apps-rechtliches.pages.dev/datenschutz/">Datenschutz</a>
 </footer>
-<script type="module" src="./app.js?v=flow-elements-20261211b"></script></body></html>
+<script type="module" src="./figure-prompt-copy.js?v=1"></script><script type="module" src="./app.js?v=flow-elements-20261211b"></script></body></html>
