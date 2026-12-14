@@ -76,10 +76,25 @@ ie Kurzfassung kommen. Passe Rastergr\xF6sse, Ortswechsel, Zwischenruf und Dialo
 
 `:"")+r)}var n=e=>document.getElementById(e);const imageInputLabels = {references:"Referenzen",frames:"Frames"};
 const imageInputsByPlatform = {
-  higgsfield: {magi:["references","frames"],kling:["references","frames"],seedance:["references","frames"]},
+  higgsfield: {happywan:["references","frames"],magi:["references","frames"],kling:["references","frames"],seedance:["references","frames"]},
   openart: {kling:["references","frames"],seedance:["references","frames"]},
   flow: {veo:["references","frames"],omni:["references","frames"]}
 };
+const happyWanKey="happywan",happyWanLabel="Happy Wan · Testphase";
+function happyWanOption(platform,kind){return platform==="higgsfield"&&kind==="storytelling";}
+function happyWanBrief(prompt,briefing,inputMode){
+ if(briefing.model!==happyWanKey||!happyWanOption(briefing.platform,briefing.kind))return prompt;
+ const format=briefing.ratio==="auto"?"passend zum Einsatz festlegen":briefing.ratio;
+ const input=inputMode==="references"?"References: tatsächlich vorhandene Referenzen zu Figur, Ort und Requisiten eindeutig zuordnen. Nur die Tags nutzen, die in Higgsfield tatsächlich vorhanden sind.":inputMode==="frames"?"Frames: vom sichtbaren Startbild ausgehen, Endbild nur einsetzen, wenn es vorhanden ist und der Modus es unterstützt.":"Modus: References für vorhandene Vorlagen oder Frames für einen vorgegebenen Start-/Endzustand. Nicht behaupten, dass Medien bereits vorliegen.";
+ return `=== FEST GEWÄHLT: HIGGSFIELD / HAPPY WAN · STORYTELLING · TESTPHASE ===
+Tool: Higgsfield / Happy Wan | Format: ${format} | Videolänge: vor jedem Videoprompt konkrete Sekunden angeben.
+Das Modell ist ausdrücklich gewählt. Keine automatische Modell-Empfehlung und keine Syntax eines anderen Modells übernehmen. Storytelling war in ersten Versuchen vielversprechend, aber diese Option ist noch im Test; keine Garantie für Dialog, Kontinuität oder Bildqualität.
+Higgsfield nennt für neue Clips 2–45 Sekunden; im gewählten Modus die tatsächliche Auswahl prüfen. Wenn keine Länge vorgegeben ist, als Test ca. 15 Sekunden vorschlagen, sofern die Handlung in dieser Zeit Platz hat. Wenn ein Einzelclip die Geschichte nicht sauber trägt, mehrere eigenständige Clips mit passenden Anschlüssen planen.
+${input} References und Frames nicht im selben Renderauftrag mischen.
+Erzähle einen konkreten Anfang, eine sichtbare Wendung und ein Ende mit Wirkung. Verteile Handlungen und nötige Pausen auf die gewählte Länge. Halte Figur, Outfit und Requisiten über Schnitte konsistent. Dialog und Audio nur nach Vorgabe; ausdrücklich gewünschte Stille, Soundeffekte oder keine Hintergrundmusik respektieren. Kein automatisches Rendern. Vor JEDEM finalen Videoprompt Tool, Format und Videolänge in Sekunden ausschreiben. Offizielle Modellinfo: https://higgsfield.ai/happy-wan
+
+`+prompt.replace(/^Modellwunsch: (?:undefined|LIORA empfiehlt)$/mu,"Modellwunsch: "+happyWanLabel);
+}
 function availableImageInputs(platform, model) {
   return imageInputsByPlatform[platform]?.[model] ?? [];
 }
@@ -235,9 +250,9 @@ addEventListener("input",()=>S(e)),t.addEventListener("paste",()=>setTimeout(()=
 ck",()=>xe(e))}),U||document.querySelectorAll("[data-dictate]").forEach(e=>{e.title="Spracherkennung ben\xF6tigt Chrome oder Edge."})}function he(e){let t=e.kind,i=["talk","standup"].includes(t)&&e.scriptText.trim(),r=["signature","couple","fairytale","storytelling","random10"].includes(t);if(e.
 mode==="own"&&!e.idea.trim()&&!r&&!i)return{field:"idea",error:"Bitte beschreibe zuerst kurz deine Idee."};let a=e.randomItems.split(/[\n;,]+/u).map(o=>o.trim()).
 filter(Boolean);return t==="random10"&&e.randomSource==="own"&&a.length!==10?{field:"randomItems",error:`Bitte genau 10 Gegenst\xE4nde eingeben (aktuell ${a.length}\
-).`}:{randomObjects:a}}function T(){let e=n("model").value,t=$[n("platform").value]||$.unsure;n("model").replaceChildren(),t.forEach(([i,r])=>{let a=document.createElement("option");a.
+).`}:{randomObjects:a}}function T(){let e=n("model").value,t=$[n("platform").value]||$.unsure;if(happyWanOption(n("platform").value,n("kind").value))t=[...t,[happyWanKey,happyWanLabel]];n("model").replaceChildren(),t.forEach(([i,r])=>{let a=document.createElement("option");a.
 value=i,a.textContent=r,n("model").append(a)}),t.some(([i])=>i===e)&&(n("model").value=e),n("modelHint").textContent="Vorauswahl, keine Live-Kompatibilit\xE4tspr\xFCf\
-ung.",A()}function A(){let e=n("platform").value,t=n("model").value,i=n("kind").value,r=n("language").value,a="Die genaue Modellversion, Referenzanzahl, Audiofu\
+ung.",A()}function A(){if(n("model").value===happyWanKey)n("modelHint").textContent="Experimentell für Storytelling. Erste Versuche sind vielversprechend; wir testen noch. Gerendert wird separat in Higgsfield.";else n("modelHint").textContent="Vorauswahl, keine Live-Kompatibilitätsprüfung.";let e=n("platform").value,t=n("model").value,i=n("kind").value,r=n("language").value,a="Die genaue Modellversion, Referenzanzahl, Audiofu\
 nktionen und erlaubten Clip-L\xE4ngen werden im Chat vor der Produktion gepr\xFCft.";e==="flow"&&t==="veo"&&(a="Google Flow: Gew\xE4hlter Veo-Modus, Seitenverh\xE4ltn\
 is, Audio und Referenzfunktionen m\xFCssen im tats\xE4chlichen Interface gepr\xFCft werden."),t==="omni"&&(a="Gemini Omni 1.2 Flash: Positiver LIORA-Praxistest \
 f\xFCr Talking Head und Stand-up-Comedy mit nat\xFCrlichem deutschem Dialog. Andere Formate, Referenzmodi und die Verf\xFCgbarkeit auf dieser Plattform gesondert pr\xFCfen."),
@@ -252,7 +267,7 @@ sh als praxiserprobte Option bevorzugt pr\xFCfen; sonst Kling 4.0; Veo 3.1 f\xFC
 chekontrolle auf der gew\xE4hlten Plattform pr\xFCfen; keine pauschale Empfehlung \xE4lterer Kling-Versionen.":t==="heygen"&&(a="HeyGen ist ein separater Avatar\
 -/Sprachworkflow; deutsche Sprache und Lip-Sync im gew\xE4hlten Modus pr\xFCfen. Die Kling-/Seedance-Regel gilt nicht pauschal f\xFCr HeyGen.")),r==="Deutsch (S\
 chweizer Akzent)"&&(a+=" Sprechweise: Schweizer Hochdeutsch mit nat\xFCrlichem, dezentem Schweizer Akzent; kein Dialekt. Akzent kann je nach Engine abweichen."),
-(t==="magi"&&(a="MAGI-2 · Testphase: Positiver LIORA-Nutzertest mit viel Bewegung und glaubwürdigen Handlungen (Bärenfamilie, 20 s). Auch Deutsch funktionierte hier gut. Weitere Erfahrungswerte nötig; Sprache und Kontinuität sind noch nicht allgemein abgesichert.")),n("compat").textContent=(isFlowVisual(e,t)?"Google Flow: Bildelemente sind vorausgewählt. Avatar, Szene und Produkt getrennt referenzieren; Frames sind separat wählbar. "+(t==="omni"?"Omni Flash 1.2: je nach Abo 3–10 oder 3–15 s; Extend im Web mit Google AI Abo +3–10 s. ":"Veo 3.1 Lite: Bildelemente 8 Sekunden, kein Extend. ")+a:a)}function be(){let e=n("kind").value;if(e!=="talk"&&e!=="standup")return;let t=n("scriptText").value.trim(),i=t?t.split(/\s+/u).filter(
+(t==="magi"&&(a="MAGI-2 · Testphase: Positiver LIORA-Nutzertest mit viel Bewegung und glaubwürdigen Handlungen (Bärenfamilie, 20 s). Auch Deutsch funktionierte hier gut. Weitere Erfahrungswerte nötig; Sprache und Kontinuität sind noch nicht allgemein abgesichert.")),t===happyWanKey&&(a="Happy Wan: Anfang, Wendung und Schluss mit einem klaren Zeitplan aufbauen. Länge und Referenzmodus in Higgsfield prüfen. Audio und Figurenkontinuität im Testclip kontrollieren."),n("compat").textContent=(isFlowVisual(e,t)?"Google Flow: Bildelemente sind vorausgewählt. Avatar, Szene und Produkt getrennt referenzieren; Frames sind separat wählbar. "+(t==="omni"?"Omni Flash 1.2: je nach Abo 3–10 oder 3–15 s; Extend im Web mit Google AI Abo +3–10 s. ":"Veo 3.1 Lite: Bildelemente 8 Sekunden, kein Extend. ")+a:a)}function be(){let e=n("kind").value;if(e!=="talk"&&e!=="standup")return;let t=n("scriptText").value.trim(),i=t?t.split(/\s+/u).filter(
 Boolean).length:0,r=e==="standup"?45:55,a=e==="standup"?125:135,o=e==="standup"?7:4,s=i?Math.ceil(i*60/a+o):0,d=n("scriptBudget");if(!i){d.textContent="30-Sekun\
 den-Planung: Stand-up ca. 35\u201345 W\xF6rter, Talking Head ca. 45\u201355 W\xF6rter. Pausen, Lachen und nicht gleichzeitig sprechbare Bewegungen reduzieren das verf\xFCgbare Zei\
 tbudget.";return}let l=i>r||s>30;d.textContent=`${i} W\xF6rter \xB7 gesch\xE4tzt ${s} Sekunden inkl. ${o} s Pausen-/Reaktionsreserve \xB7 vorsichtiger Richtwert: b\
@@ -360,7 +375,7 @@ if(r.kind==="dynamic"&&mode==="fashion"&&!fashionToolChosen(r.platform,r.model))
  x(3,{focus:false});syncFashion(true);n(r.platform==="unsure"?"platform":"model").focus();return;
 }
 const fashionToolLabel=[n("platform"),n("model")].map(el=>el.selectedOptions[0]?.textContent).filter(Boolean).join(" / ");
-const decorate=s=>fashionBrief(applyFlowOmniGuidance(Z(s,r.model,a,r.platform,r.kind),r.platform,r.model,a),{...r,dynamicContext:mode,fashionToolLabel,fashionStyle},a,count);
+const decorate=s=>happyWanBrief(fashionBrief(applyFlowOmniGuidance(Z(s,r.model,a,r.platform,r.kind),r.platform,r.model,a),{...r,dynamicContext:mode,fashionToolLabel,fashionStyle},a,count),r,a);
 if(r.kind==="dynamic"&&mode==="fashion"){r.dynamicContext="auto";if(r.mode==="own"&&!r.idea.trim())r.idea="Entwickle eine dynamische Fashion Show aus meinen Modebildern und dem Fashion-Show-Briefing.";}
 n("cameraRoll")?.checked&&r.ratio===
 "9:16"&&(r.cameraRoll=!0);let o=he(r);if(o.error){if(x(2,{focus:!1}),y(2,!0),n("status").textContent=o.error,o.field==="randomItems"){let s=Array.from(n("random\
@@ -1481,7 +1496,8 @@ function switchCategoryDraft(){
  const radio=document.querySelector('input[name=ideaMode][value="'+mode+'"]');
  if(radio)radio.checked=true;
  activeDraftCategory=next;
- Ce();fe();j();A();F();z();D();we();N();
+ const previousModel=n("model").value;T();Ce();fe();j();A();F();z();D();we();N();
+ if(previousModel!==n("model").value)queueMicrotask(()=>n("model").dispatchEvent(new Event("change")));
  ['idea','extra'].forEach(S);
  C();
 }
