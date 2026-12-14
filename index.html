@@ -469,6 +469,10 @@
 <div id="fashionOptions" class="ref-card hidden"><div class="ref-title">Fashion Show · Cliplänge und Bilder</div>
 <p class="small">Wähle oben zuerst die Plattform und das Videomodell. Danach legst du die Bildanzahl fest.</p><div class="grid"><div class="field"><label for="fashionCount">Wie viele Bilder insgesamt?</label><select id="fashionCount" aria-describedby="fashionHint"><option value="" hidden disabled selected>Automatisch</option><option value="1">1 Bild</option><option value="2">2 Bilder</option><option value="3">3 Bilder</option><option value="4">4 Bilder</option><option value="5">5 Bilder</option><option value="6">6 Bilder</option><option value="7">7 Bilder</option><option value="8">8 Bilder</option><option value="9">9 Bilder</option><option value="10">10 Bilder</option></select></div><div class="field"><label for="fashionDurationDisplay">Automatisch vorgeschlagene Cliplänge</label><input id="fashionDuration" type="hidden" value=""><output id="fashionDurationDisplay" for="fashionCount platform model" aria-live="polite">Noch kein Videotool gewählt.</output></div></div>
 <p class="hint" id="fashionHint" aria-live="polite"></p>
+<div class="field"><label for="fashionStyle">Editorial-Stil</label><select id="fashionStyle" aria-describedby="fashionStyleHint">
+<option value="commercial">Editorial Commercial · schnell und präzise</option>
+<option value="cinematic">Cinematic Editorial · mit ruhigem Finale</option>
+</select><p class="hint" id="fashionStyleHint" aria-live="polite"></p><p class="small">Der Stil gibt die Richtung vor. Der Videoprompt passt Szenen, Bewegungen und Schnitte an deine Bilder an.</p></div>
 <p class="small">Ein separat genutztes Avatarporträt mitzählen. Es dient der Identität, nicht als eigener Shot. Bilder fügst du erst in ChatGPT und im Videotool hinzu.</p></div>
 <div id="compat" class="notice">LIORA prüft im Chat die tatsächlichen Funktionen deiner Plattform und Modellversion. Ungeprüfte Kombinationen werden nicht als garantiert kompatibel ausgegeben.</div>
         </div></details>
@@ -526,4 +530,4 @@
   <a href="https://liora-apps-rechtliches.pages.dev/impressum/">Impressum</a>
   <a href="https://liora-apps-rechtliches.pages.dev/datenschutz/">Datenschutz</a>
 </footer>
-<script type="module" src="./figure-prompt-copy.js?v=1"></script><script type="module" src="./app.js?v=fashion-count-first-20261214"></script></body></html>
+<script type="module" src="./figure-prompt-copy.js?v=1"></script><script type="module" src="./app.js?v=fashion-editorial-styles-20261214"></script></body></html>
