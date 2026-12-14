@@ -81,19 +81,22 @@ const imageInputsByPlatform = {
   flow: {veo:["references","frames"],omni:["references","frames"]}
 };
 const happyWanKey="happywan",happyWanLabel="Happy Wan · Testphase";
-function happyWanOption(platform,kind){return platform==="higgsfield"&&kind==="storytelling";}
+function happyWanOption(platform,kind){return platform==="higgsfield"&&(kind==="storytelling"||kind==="fairytale");}
+function happyWanLabelForKind(kind){return kind==="fairytale"?"Happy Wan · Märchen erprobt":happyWanLabel;}
+const happyWanFairytaleTest="Praxistest «Hänsel und Gretel»: sehr gutes Bild und sehr gut verständliches Deutsch (Nutzerfeedback zu diesem Test).";
 function happyWanBrief(prompt,briefing,inputMode){
  if(briefing.model!==happyWanKey||!happyWanOption(briefing.platform,briefing.kind))return prompt;
+ const fairy=briefing.kind==="fairytale";
  const format=briefing.ratio==="auto"?"passend zum Einsatz festlegen":briefing.ratio;
  const input=inputMode==="references"?"References: tatsächlich vorhandene Referenzen zu Figur, Ort und Requisiten eindeutig zuordnen. Nur die Tags nutzen, die in Higgsfield tatsächlich vorhanden sind.":inputMode==="frames"?"Frames: vom sichtbaren Startbild ausgehen, Endbild nur einsetzen, wenn es vorhanden ist und der Modus es unterstützt.":"Modus: References für vorhandene Vorlagen oder Frames für einen vorgegebenen Start-/Endzustand. Nicht behaupten, dass Medien bereits vorliegen.";
- return `=== FEST GEWÄHLT: HIGGSFIELD / HAPPY WAN · STORYTELLING · TESTPHASE ===
+ return `=== FEST GEWÄHLT: HIGGSFIELD / HAPPY WAN · ${fairy?"MÄRCHEN · PRAXISTEST":"STORYTELLING · TESTPHASE"} ===
 Tool: Higgsfield / Happy Wan | Format: ${format} | Videolänge: vor jedem Videoprompt konkrete Sekunden angeben.
-Das Modell ist ausdrücklich gewählt. Keine automatische Modell-Empfehlung und keine Syntax eines anderen Modells übernehmen. Storytelling war in ersten Versuchen vielversprechend, aber diese Option ist noch im Test; keine Garantie für Dialog, Kontinuität oder Bildqualität.
+Das Modell ist ausdrücklich gewählt. Keine automatische Modell-Empfehlung und keine Syntax eines anderen Modells übernehmen. ${fairy?happyWanFairytaleTest+" Das ist ein positiver Einzeltest, keine Garantie für Dialog, Kontinuität oder Bildqualität. Deutsch und Lippenbewegungen für den konkreten Clip prüfen. Die gewählte Märchenhandlung, Figuren und bestätigten Details beibehalten.": "Storytelling war in ersten Versuchen vielversprechend, aber diese Option ist noch im Test; keine Garantie für Dialog, Kontinuität oder Bildqualität."}
 Higgsfield nennt für neue Clips 2–45 Sekunden; im gewählten Modus die tatsächliche Auswahl prüfen. Wenn keine Länge vorgegeben ist, als Test ca. 15 Sekunden vorschlagen, sofern die Handlung in dieser Zeit Platz hat. Wenn ein Einzelclip die Geschichte nicht sauber trägt, mehrere eigenständige Clips mit passenden Anschlüssen planen.
 ${input} References und Frames nicht im selben Renderauftrag mischen.
 Erzähle einen konkreten Anfang, eine sichtbare Wendung und ein Ende mit Wirkung. Verteile Handlungen und nötige Pausen auf die gewählte Länge. Halte Figur, Outfit und Requisiten über Schnitte konsistent. Dialog und Audio nur nach Vorgabe; ausdrücklich gewünschte Stille, Soundeffekte oder keine Hintergrundmusik respektieren. Kein automatisches Rendern. Vor JEDEM finalen Videoprompt Tool, Format und Videolänge in Sekunden ausschreiben. Offizielle Modellinfo: https://higgsfield.ai/happy-wan
 
-`+prompt.replace(/^Modellwunsch: (?:undefined|LIORA empfiehlt)$/mu,"Modellwunsch: "+happyWanLabel);
+`+prompt.replace(/^Modellwunsch: (?:undefined|LIORA empfiehlt)$/mu,"Modellwunsch: "+happyWanLabelForKind(briefing.kind));
 }
 function availableImageInputs(platform, model) {
   return imageInputsByPlatform[platform]?.[model] ?? [];
@@ -250,9 +253,9 @@ addEventListener("input",()=>S(e)),t.addEventListener("paste",()=>setTimeout(()=
 ck",()=>xe(e))}),U||document.querySelectorAll("[data-dictate]").forEach(e=>{e.title="Spracherkennung ben\xF6tigt Chrome oder Edge."})}function he(e){let t=e.kind,i=["talk","standup"].includes(t)&&e.scriptText.trim(),r=["signature","couple","fairytale","storytelling","random10"].includes(t);if(e.
 mode==="own"&&!e.idea.trim()&&!r&&!i)return{field:"idea",error:"Bitte beschreibe zuerst kurz deine Idee."};let a=e.randomItems.split(/[\n;,]+/u).map(o=>o.trim()).
 filter(Boolean);return t==="random10"&&e.randomSource==="own"&&a.length!==10?{field:"randomItems",error:`Bitte genau 10 Gegenst\xE4nde eingeben (aktuell ${a.length}\
-).`}:{randomObjects:a}}function T(){let e=n("model").value,t=$[n("platform").value]||$.unsure;if(happyWanOption(n("platform").value,n("kind").value))t=[...t,[happyWanKey,happyWanLabel]];n("model").replaceChildren(),t.forEach(([i,r])=>{let a=document.createElement("option");a.
+).`}:{randomObjects:a}}function T(){let e=n("model").value,t=$[n("platform").value]||$.unsure;if(happyWanOption(n("platform").value,n("kind").value))t=[...t,[happyWanKey,happyWanLabelForKind(n("kind").value)]];n("model").replaceChildren(),t.forEach(([i,r])=>{let a=document.createElement("option");a.
 value=i,a.textContent=r,n("model").append(a)}),t.some(([i])=>i===e)&&(n("model").value=e),n("modelHint").textContent="Vorauswahl, keine Live-Kompatibilit\xE4tspr\xFCf\
-ung.",A()}function A(){if(n("model").value===happyWanKey)n("modelHint").textContent="Experimentell für Storytelling. Erste Versuche sind vielversprechend; wir testen noch. Gerendert wird separat in Higgsfield.";else n("modelHint").textContent="Vorauswahl, keine Live-Kompatibilitätsprüfung.";let e=n("platform").value,t=n("model").value,i=n("kind").value,r=n("language").value,a="Die genaue Modellversion, Referenzanzahl, Audiofu\
+ung.",A()}function A(){if(n("model").value===happyWanKey)n("modelHint").textContent=n("kind").value==="fairytale"?happyWanFairytaleTest+" Gerendert wird separat in Higgsfield.":"Experimentell für Storytelling. Erste Versuche sind vielversprechend; wir testen noch. Gerendert wird separat in Higgsfield.";else n("modelHint").textContent="Vorauswahl, keine Live-Kompatibilitätsprüfung.";let e=n("platform").value,t=n("model").value,i=n("kind").value,r=n("language").value,a="Die genaue Modellversion, Referenzanzahl, Audiofu\
 nktionen und erlaubten Clip-L\xE4ngen werden im Chat vor der Produktion gepr\xFCft.";e==="flow"&&t==="veo"&&(a="Google Flow: Gew\xE4hlter Veo-Modus, Seitenverh\xE4ltn\
 is, Audio und Referenzfunktionen m\xFCssen im tats\xE4chlichen Interface gepr\xFCft werden."),t==="omni"&&(a="Gemini Omni 1.2 Flash: Positiver LIORA-Praxistest \
 f\xFCr Talking Head und Stand-up-Comedy mit nat\xFCrlichem deutschem Dialog. Andere Formate, Referenzmodi und die Verf\xFCgbarkeit auf dieser Plattform gesondert pr\xFCfen."),
