@@ -1,4 +1,4 @@
-import {fashionSettings,fashionBrief} from "./fashion-show.js?v=20261214";
+import {fashionSettings,fashionBrief,fashionToolChosen} from "./fashion-show.js?v=count-first-20261214";
 import {isFlowOmni,isFlowVisual,applyFlowOmniGuidance} from "./flow-omni.js?v=flow-elements-20261211b";
 function downloadPromptTxt(){
  const text=document.getElementById("prompt")?.value;
@@ -112,7 +112,6 @@ for(const id of ["model","platform","newVideo","fullReset"]){
   n(id).addEventListener(id==="model"||id==="platform"?"change":"click",()=>{
     o="";
     const retarget=(id==="model"||id==="platform")&&n("kind").value==="dynamic"&&n("dynamicContext").value==="fashion";
-    if(retarget){n("fashionDuration").value="";n("fashionCount").value="";}
     queueMicrotask(()=>{d();if(retarget){Ce();C();}});
   });
 }
@@ -203,7 +202,7 @@ weniger zuverl\xE4ssig"],["omni","Gemini Omni 1.2 Flash \xB7 Deutsch Praxistest 
  soll pr\xFCfen"]],heygen:[["heygen","HeyGen \xB7 Avatar-Modus pr\xFCfen"]],other:[["magi","MAGI-2 · Testphase"],["recommend","LIORA soll empfehlen"],["seedance","Seedance 2.5 \xB7 Deutsch eing\
 eschr\xE4nkt"],["kling","Kling 4.0 \xB7 bei Deutsch"],["veo","Veo 3.1 \xB7 Deutsch weniger zuverl\xE4ssig"],["omni","Gemini Omni 1.2 Flash \xB7 Deutsch Praxistest \
 positiv"],["heygen","HeyGen \xB7 Modus pr\xFCfen"]]};var B=["ciAudience","ciGoal","ciTone","kind","fairyLead","fairyTale","customFairy","randomWorld","randomSource","randomItems","idea","scriptText","platform","mo\
-del","ratio","language","music","people","location","locationRef","keyframeRef","extra","priority","dynamicContext","dynamicVoiceover","fashionDuration","fashionCount","photographyStyle","lightingStyle"];function I(){return n("kind").value==="trends"?"reference":document.querySelector('input[name=ideaMode]:checked').value}function oe(){let e=Object.fromEntries(B.map(r=>[r,n(r).value]));delete e.fashionDuration;delete e.fashionCount;e.ciAudience="";if(I()==="inspire"){e.idea="";e.scriptText="";if(e.kind==="talk")e.ciAudience="";}e.kind==="trends"&&(e.location=document.getElementById("remixApproach")?.value==="principle"?"Ort passend zur neuen Geschichte aus dem Prinzip entwickeln; ausdrückliche Ortswünsche unter extra beachten.":"Ort aus dem im Chat hochgeladenen Referenzvideo übernehmen; abweichende Wünsche unter extra beachten.",e.locationRef="none",e.idea=e.idea.trim()||"Ich lade mein Referenzvideo im Chat hoch. Entwickle daraus meine eigene Avatar-Version."),e.kind==="random10"&&!selectedFigureProfiles().length&&(e.people="1");let t=e.people==="auto"?0:Number(e.people),
+del","ratio","language","music","people","location","locationRef","keyframeRef","extra","priority","dynamicContext","dynamicVoiceover","fashionCount","photographyStyle","lightingStyle"];function I(){return n("kind").value==="trends"?"reference":document.querySelector('input[name=ideaMode]:checked').value}function oe(){let e=Object.fromEntries(B.map(r=>[r,n(r).value]));delete e.fashionCount;e.ciAudience="";if(I()==="inspire"){e.idea="";e.scriptText="";if(e.kind==="talk")e.ciAudience="";}e.kind==="trends"&&(e.location=document.getElementById("remixApproach")?.value==="principle"?"Ort passend zur neuen Geschichte aus dem Prinzip entwickeln; ausdrückliche Ortswünsche unter extra beachten.":"Ort aus dem im Chat hochgeladenen Referenzvideo übernehmen; abweichende Wünsche unter extra beachten.",e.locationRef="none",e.idea=e.idea.trim()||"Ich lade mein Referenzvideo im Chat hoch. Entwickle daraus meine eigene Avatar-Version."),e.kind==="random10"&&!selectedFigureProfiles().length&&(e.people="1");let t=e.people==="auto"?0:Number(e.people),
 i=[];for(let r=0;r<t;r++)i.push({name:n("person"+r)?.value,notes:n("notes"+r)?.value,avatar:n("avatar"+r)?.value,outfit:n("outfit"+r)?.value});return{...e,mode:I(),
 personReferences:i}}function P(){let e=document.body.dataset.accessScope;return e?"liora-lab-video-v34-draft:"+e:"liora-lab-video-v34-draft"}function C(){saveCategoryDrafts();try{let e={};B.forEach(t=>{
 n(t)&&(e[t]=n(t).value)}),e.savedFigureRows=Object.fromEntries([...n("personRefs").querySelectorAll("[data-saved-figure-slot]")].map(row=>{let idx=row.querySelector('input[id^="person"]').id.slice(6);return [row.dataset.savedFigureSlot,Object.fromEntries(["notes","avatar","outfit"].map(key=>[key,n(key+idx)?.value||""]))]}));e.guidedMode=document.getElementById("guidedMode")?.checked!==false;e.ideaMode=I();e.remixApproach=document.getElementById("remixApproach")?.value==="principle"?"principle":"similar";for(let t=0;t<5;t++)for(let i of["person","notes","avatar","outfit"]){let r=i+t;n(r)&&(e[r]=n(r).value)}localStorage.setItem(
@@ -304,12 +303,19 @@ let i=document.createElement("div"),r=document.createElement("label"),a=document
  n("fashionOptions").classList.toggle("hidden",!active);
  if(!active)return;
  if(open){const section=n("platform").closest("details");if(section)section.open=true;}
- const duration=n("fashionDuration"),count=n("fashionCount"),input=document.body.dataset.figureImageInput;
- const p=fashionSettings(n("platform").value,n("model").value,input,duration.value,count.value);
- for(const opt of duration.options)opt.disabled=opt.hidden=!p.durations.includes(Number(opt.value));
- for(const opt of count.options)opt.disabled=opt.hidden=Number(opt.value)>p.cap;
- duration.value=String(p.seconds);count.value=String(p.count);
- n("fashionHint").textContent=p.frames?"Frames: ein Startbild und optional ein Endbild, falls unterstützt. Für mehr Bilder auf Referenzen bzw. Bildelemente wechseln.":`Empfehlung bei ${p.seconds} Sekunden: ${p.low}–${p.high} Bilder. ${p.limit}`;
+ const duration=n("fashionDuration"), count=n("fashionCount"), output=n("fashionDurationDisplay"), input=document.body.dataset.figureImageInput;
+ const platform=n("platform").value,model=n("model").value,ready=fashionToolChosen(platform,model);
+ count.disabled=!ready;
+ if(!ready){
+   duration.value="";output.textContent="Noch kein Videotool gewählt.";
+   n("fashionHint").textContent="Wähle oben zuerst Plattform und Modell.";
+   return;
+ }
+ const p=fashionSettings(platform,model,input,count.value);
+ for(const opt of count.options)if(opt.value)opt.disabled=opt.hidden=Number(opt.value)>p.cap;
+ count.value=String(p.count);duration.value=String(p.seconds);
+ output.textContent=p.seconds+" Sekunden";
+ n("fashionHint").textContent=p.frames?"Frames: ein Startbild und optional ein Endbild, falls unterstützt. Für mehr Bilder auf Referenzen bzw. Bildelemente wechseln.":p.needsFlowPlan?"Für vier Bilder schlägt der VideoCoach 15 Sekunden vor. Dafür brauchst du ein passendes Google-AI-Abo und freie Bildplätze im Tool. Sonst wähle höchstens drei Bilder für 8 Sekunden.":p.limit;
 }
 function z(){syncFashion(true);n("dynamicOptions").classList.toggle("hidden",n("kind").value!=="dynamic");n("random10Field").classList.toggle("hidden",n("kind").value!=="random10"),n("randomItemsField").classList.toggle("hidden",n("kind").value!==
 "random10"||n("randomSource").value!=="own"),n("storyHelp").classList.toggle("hidden",n("kind").value!=="storytelling");let e=n("kind").value==="fairytale"||n("\
@@ -328,7 +334,7 @@ n("prompt").value="",n("outputPanel").style.display="none",n("copy").classList.a
 "Wirklich komplett neu starten? Alle Eingaben und der lokal gespeicherte Entwurf werden gel\xF6scht."))&&(e?(document.querySelector('input[name=ideaMode][value=\
 "own"]').checked=!0,n("idea").value="",n("randomItems").value="",n("scriptText").value="",n("location").value="",n("locationRef").value="\
 none",n("keyframeRef").value="none"):(localStorage.removeItem(P()),resetCategoryDrafts(),document.getElementById("guidedMode")&&(document.getElementById("guidedMode").checked=true),selectedFigureSlots.clear(),renderFigureOptions(),window._restoring=null,window._restoringSavedFigureRows=null,document.querySelector('input[name=ideaMode][value="own"]').checked=!0,
-["kind","platform","ratio","language","music","people","locationRef","keyframeRef","priority","dynamicContext","dynamicVoiceover","fashionDuration","fashionCount","photographyStyle","lightingStyle"].forEach(t=>{let i=n(t);i.selectedIndex=0}),["idea","scriptText","\
+["kind","platform","ratio","language","music","people","locationRef","keyframeRef","priority","dynamicContext","dynamicVoiceover","fashionCount","photographyStyle","lightingStyle"].forEach(t=>{let i=n(t);i.selectedIndex=0}),["idea","scriptText","\
 randomItems","location","extra","ciAudience"].forEach(t=>n(t).value=""),n("ciGoal").value="comments",n("ciTone").value="authentic",T(),D()),D(),F(),j(),A(),z(),
 we(),N(),Ce(),["idea","extra"].forEach(S),activeDraftCategory=n("kind").value,C(),n("status").textContent=e?"\u2713 Neues Video bereit. Deine Avatar- und pers\xF6nlichen Angaben bleiben erhalten. Bitte di\
 e Outfitangaben f\xFCr die neue Szene pr\xFCfen.":"\u2713 Alles zur\xFCckgesetzt. Du kannst ganz neu beginnen.",M(),x(2),y(2),n("idea").focus())}function pe(e){
@@ -345,11 +351,14 @@ let d=()=>{r.hidden=o.disabled=n("ratio").value!=="9:16"};n("ratio").addEventLis
 ick",()=>{o.checked=!1,queueMicrotask(d)});queueMicrotask(d)}let i=ie();n("newVideo").addEventListener("click",()=>{mainFigureSlot=null;ge(!0);renderFigureOptions()}),n("fullReset").addEventListener("clic\
 k",()=>ge(!1)),n("scriptText").addEventListener("input",be),
 n("dynamicContext").addEventListener("change",()=>{syncFashion(true);Ce()}),
-n("fashionDuration").addEventListener("change",()=>{syncFashion();Ce()}),
 n("fashionCount").addEventListener("change",()=>{syncFashion();Ce()}),
 document.addEventListener("figure-input-change",()=>syncFashion()),
-n("generate").addEventListener("click",async()=>{let r=oe(),a=i();const mode=r.dynamicContext,duration=n("fashionDuration").value,count=n("fashionCount").value;
-const decorate=s=>fashionBrief(applyFlowOmniGuidance(Z(s,r.model,a,r.platform,r.kind),r.platform,r.model,a),{...r,dynamicContext:mode},a,duration,count);
+n("generate").addEventListener("click",async()=>{let r=oe(),a=i();const mode=r.dynamicContext,count=n("fashionCount").value;
+if(r.kind==="dynamic"&&mode==="fashion"&&!fashionToolChosen(r.platform,r.model)){
+ x(3,{focus:false});syncFashion(true);n(r.platform==="unsure"?"platform":"model").focus();return;
+}
+const fashionToolLabel=[n("platform"),n("model")].map(el=>el.selectedOptions[0]?.textContent).filter(Boolean).join(" / ");
+const decorate=s=>fashionBrief(applyFlowOmniGuidance(Z(s,r.model,a,r.platform,r.kind),r.platform,r.model,a),{...r,dynamicContext:mode,fashionToolLabel},a,count);
 if(r.kind==="dynamic"&&mode==="fashion"){r.dynamicContext="auto";if(r.mode==="own"&&!r.idea.trim())r.idea="Entwickle eine dynamische Fashion Show aus meinen Modebildern und dem Fashion-Show-Briefing.";}
 n("cameraRoll")?.checked&&r.ratio===
 "9:16"&&(r.cameraRoll=!0);let o=he(r);if(o.error){if(x(2,{focus:!1}),y(2,!0),n("status").textContent=o.error,o.field==="randomItems"){let s=Array.from(n("random\
@@ -1443,7 +1452,7 @@ document.querySelector('#customer-access input[name="email"]')?.addEventListener
 });
 syncBillingLinks();
 
-const categoryDraftFields=['remixApproach','remixDialogue','ciAudience','ciGoal','ciTone','fairyLead','fairyTale','customFairy','randomWorld','randomSource','randomItems','idea','scriptText','location','locationRef','keyframeRef','extra','priority','dynamicContext','dynamicVoiceover','fashionDuration','fashionCount','photographyStyle','lightingStyle'];
+const categoryDraftFields=['remixApproach','remixDialogue','ciAudience','ciGoal','ciTone','fairyLead','fairyTale','customFairy','randomWorld','randomSource','randomItems','idea','scriptText','location','locationRef','keyframeRef','extra','priority','dynamicContext','dynamicVoiceover','fashionCount','photographyStyle','lightingStyle'];
 let activeDraftCategory=null, categoryDraftDefaults={}, categoryDrafts={};
 function captureCategoryDraft(){
  const draft={ideaMode:I()};

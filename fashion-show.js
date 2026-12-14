@@ -1,26 +1,32 @@
 const choices = {
-  magi: {durations:[8,10,15,20,25,30],initial:30,name:"Higgsfield / MAGI-2",limit:"Higgsfield erlaubt in MAGI-2 bis zu 10 Bildreferenzen."},
-  seedance: {durations:[8,10,15,20,25,30],initial:30,name:"Higgsfield / Seedance 2.5",limit:"Higgsfield erlaubt in Seedance 2.5 bis zu 30 Bildreferenzen. Für eine lesbare Fashion Show plant der VideoCoach maximal 10."},
-  omni: {durations:[6,8,10,15],initial:8,name:"Google Flow / Omni Flash 1.2",limit:"Die tatsächliche Anzahl der Bildelemente und die Cliplänge im Flow-Konto prüfen. 15 Sekunden nur mit passendem Google-AI-Abo und sofern verfügbar."},
-  veo: {durations:[8],initial:8,name:"Google Flow / Veo 3.1 Lite",limit:"8 Sekunden sind der VideoCoach-Plan für Bildelemente. Die tatsächliche Anzahl im Flow-Konto prüfen."},
-  unknown: {durations:[8,15],initial:8,name:null,limit:"Vorsichtige Planung. Modell, Cliplänge und Bildplätze vor dem Rendern im Tool bestätigen."}
+  magi: {name:"Higgsfield / MAGI-2",limit:"Higgsfield erlaubt in MAGI-2 bis zu 10 Bildreferenzen."},
+  seedance: {name:"Higgsfield / Seedance 2.5",limit:"Higgsfield erlaubt in Seedance 2.5 bis zu 30 Bildreferenzen. Für eine lesbare Fashion Show plant der VideoCoach maximal 10."},
+  omni: {name:"Google Flow / Omni Flash 1.2",limit:"Die tatsächliche Anzahl der Bildelemente und die Cliplänge im Flow-Konto prüfen. 15 Sekunden nur mit passendem Google-AI-Abo und sofern verfügbar."},
+  veo: {name:"Google Flow / Veo 3.1 Lite",limit:"8 Sekunden sind der VideoCoach-Plan für Bildelemente. Die tatsächliche Anzahl im Flow-Konto prüfen."},
+  unknown: {name:null,limit:"Vorsichtige Planung. Modell, Cliplänge und Bildplätze vor dem Rendern im Tool bestätigen."}
 };
 function profile(platform,model){
   if(platform==='higgsfield'&&(model==='magi'||model==='seedance')) return choices[model];
   if(platform==='flow'&&(model==='omni'||model==='veo')) return choices[model];
   return choices.unknown;
 }
-export function fashionSettings(platform,model,input,requestedDuration,requestedCount){
-  const p=profile(platform,model), seconds=p.durations.includes(+requestedDuration)?+requestedDuration:p.initial;
-  const long=p===choices.magi||p===choices.seedance, frames=input==='frames';
-  const [low,high,cap]=frames?[1,2,2]:long?(seconds>=25?[6,8,10]:seconds>=20?[5,7,8]:seconds>=15?[4,5,6]:[2,3,4]):p===choices.omni&&seconds===15?[3,4,4]:[2,3,3];
-  const count=Number(requestedCount);
-  return {durations:p.durations,seconds,count:Number.isInteger(count)&&count>=1&&count<=cap?count:high,low,high,cap,frames,name:p.name,limit:p.limit};
+export function fashionToolChosen(platform,model){
+  return Boolean(platform&&platform!=="unsure"&&model&&model!=="recommend");
 }
-export function fashionBrief(base, form, imageInput, duration, count){
+export function fashionSettings(platform,model,input,requestedCount){
+  const p=profile(platform,model);
+  const frames=input==="frames", long=p===choices.magi||p===choices.seedance;
+  const cap=frames?2:long?10:p===choices.omni?4:3;
+  const fallback=frames?1:long?5:3;
+  const value=Number(requestedCount);
+  const count=Number.isInteger(value)&&value>=1?Math.min(value,cap):fallback;
+  const seconds=frames?8:long?(count<=3?8:count<=5?15:count<=7?20:count===8?25:30):p===choices.omni&&count===4?15:8;
+  return {seconds,count,cap,frames,name:p.name,limit:p.limit,needsFlowPlan:p===choices.omni&&seconds===15};
+}
+export function fashionBrief(base, form, imageInput, count){
   if(form.kind!=="dynamic"||form.dynamicContext!=="fashion")return base;
-  const p=fashionSettings(form.platform,form.model,imageInput,duration,count);
-  const tool=p.name||"Vor dem finalen Prompt konkret auswählen und im Anbieter prüfen";
+  const p=fashionSettings(form.platform,form.model,imageInput,count);
+  const tool=p.name||form.fashionToolLabel||"Vor dem finalen Prompt konkret auswählen und im Anbieter prüfen";
   const format=form.ratio==="auto"?"Vor dem Prompt festlegen; 9:16 als Vorschlag für Reels":form.ratio;
   return `=== VIDEOCOACH · DYNAMIC COMMERCIAL SHOTS · FASHION SHOW ===
 Konkrete Szenariowahl. Wo allgemeine Dynamic-, Flow- oder Figurenbeispiele unten abweichen, gilt für Bildrollen, Zahl und Regie diese Fashion-Show-Vorgabe. Keine Koch-/Produkt-Dreierstruktur, keine feste 1-Bild- oder 3-Bild-Schablone.
