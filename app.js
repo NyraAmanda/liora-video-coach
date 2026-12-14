@@ -1,3 +1,4 @@
+import {fashionSettings,fashionBrief} from "./fashion-show.js?v=20261214";
 import {isFlowOmni,isFlowVisual,applyFlowOmniGuidance} from "./flow-omni.js?v=flow-elements-20261211b";
 function downloadPromptTxt(){
  const text=document.getElementById("prompt")?.value;
@@ -110,7 +111,9 @@ append(m," "),{value:l,button:m}});function d(){
 for(const id of ["model","platform","newVideo","fullReset"]){
   n(id).addEventListener(id==="model"||id==="platform"?"change":"click",()=>{
     o="";
-    queueMicrotask(d);
+    const retarget=(id==="model"||id==="platform")&&n("kind").value==="dynamic"&&n("dynamicContext").value==="fashion";
+    if(retarget){n("fashionDuration").value="";n("fashionCount").value="";}
+    queueMicrotask(()=>{d();if(retarget){Ce();C();}});
   });
 }
 n("compat").before(t);
@@ -200,7 +203,7 @@ weniger zuverl\xE4ssig"],["omni","Gemini Omni 1.2 Flash \xB7 Deutsch Praxistest 
  soll pr\xFCfen"]],heygen:[["heygen","HeyGen \xB7 Avatar-Modus pr\xFCfen"]],other:[["magi","MAGI-2 · Testphase"],["recommend","LIORA soll empfehlen"],["seedance","Seedance 2.5 \xB7 Deutsch eing\
 eschr\xE4nkt"],["kling","Kling 4.0 \xB7 bei Deutsch"],["veo","Veo 3.1 \xB7 Deutsch weniger zuverl\xE4ssig"],["omni","Gemini Omni 1.2 Flash \xB7 Deutsch Praxistest \
 positiv"],["heygen","HeyGen \xB7 Modus pr\xFCfen"]]};var B=["ciAudience","ciGoal","ciTone","kind","fairyLead","fairyTale","customFairy","randomWorld","randomSource","randomItems","idea","scriptText","platform","mo\
-del","ratio","language","music","people","location","locationRef","keyframeRef","extra","priority","dynamicContext","dynamicVoiceover","photographyStyle","lightingStyle"];function I(){return n("kind").value==="trends"?"reference":document.querySelector('input[name=ideaMode]:checked').value}function oe(){let e=Object.fromEntries(B.map(r=>[r,n(r).value]));e.ciAudience="";if(I()==="inspire"){e.idea="";e.scriptText="";if(e.kind==="talk")e.ciAudience="";}e.kind==="trends"&&(e.location=document.getElementById("remixApproach")?.value==="principle"?"Ort passend zur neuen Geschichte aus dem Prinzip entwickeln; ausdrückliche Ortswünsche unter extra beachten.":"Ort aus dem im Chat hochgeladenen Referenzvideo übernehmen; abweichende Wünsche unter extra beachten.",e.locationRef="none",e.idea=e.idea.trim()||"Ich lade mein Referenzvideo im Chat hoch. Entwickle daraus meine eigene Avatar-Version."),e.kind==="random10"&&!selectedFigureProfiles().length&&(e.people="1");let t=e.people==="auto"?0:Number(e.people),
+del","ratio","language","music","people","location","locationRef","keyframeRef","extra","priority","dynamicContext","dynamicVoiceover","fashionDuration","fashionCount","photographyStyle","lightingStyle"];function I(){return n("kind").value==="trends"?"reference":document.querySelector('input[name=ideaMode]:checked').value}function oe(){let e=Object.fromEntries(B.map(r=>[r,n(r).value]));delete e.fashionDuration;delete e.fashionCount;e.ciAudience="";if(I()==="inspire"){e.idea="";e.scriptText="";if(e.kind==="talk")e.ciAudience="";}e.kind==="trends"&&(e.location=document.getElementById("remixApproach")?.value==="principle"?"Ort passend zur neuen Geschichte aus dem Prinzip entwickeln; ausdrückliche Ortswünsche unter extra beachten.":"Ort aus dem im Chat hochgeladenen Referenzvideo übernehmen; abweichende Wünsche unter extra beachten.",e.locationRef="none",e.idea=e.idea.trim()||"Ich lade mein Referenzvideo im Chat hoch. Entwickle daraus meine eigene Avatar-Version."),e.kind==="random10"&&!selectedFigureProfiles().length&&(e.people="1");let t=e.people==="auto"?0:Number(e.people),
 i=[];for(let r=0;r<t;r++)i.push({name:n("person"+r)?.value,notes:n("notes"+r)?.value,avatar:n("avatar"+r)?.value,outfit:n("outfit"+r)?.value});return{...e,mode:I(),
 personReferences:i}}function P(){let e=document.body.dataset.accessScope;return e?"liora-lab-video-v34-draft:"+e:"liora-lab-video-v34-draft"}function C(){saveCategoryDrafts();try{let e={};B.forEach(t=>{
 n(t)&&(e[t]=n(t).value)}),e.savedFigureRows=Object.fromEntries([...n("personRefs").querySelectorAll("[data-saved-figure-slot]")].map(row=>{let idx=row.querySelector('input[id^="person"]').id.slice(6);return [row.dataset.savedFigureSlot,Object.fromEntries(["notes","avatar","outfit"].map(key=>[key,n(key+idx)?.value||""]))]}));e.guidedMode=document.getElementById("guidedMode")?.checked!==false;e.ideaMode=I();e.remixApproach=document.getElementById("remixApproach")?.value==="principle"?"principle":"similar";for(let t=0;t<5;t++)for(let i of["person","notes","avatar","outfit"]){let r=i+t;n(r)&&(e[r]=n(r).value)}localStorage.setItem(
@@ -296,7 +299,19 @@ e.split(`
 let i=document.createElement("div"),r=document.createElement("label"),a=document.createElement("input");a.id="randomItem"+t,a.maxLength=300,r.htmlFor=a.id,r.textContent=
 "Ding "+t,i.append(r,a),e.append(i)}e.addEventListener("input",t=>{t.target.value=t.target.value.replace(/[,;]/gu," "),n("randomItems").value=Array.from(e.querySelectorAll(
 "input"),i=>i.value.trim()).join(`
-`),ke()})}function z(){n("dynamicOptions").classList.toggle("hidden",n("kind").value!=="dynamic");n("random10Field").classList.toggle("hidden",n("kind").value!=="random10"),n("randomItemsField").classList.toggle("hidden",n("kind").value!==
+`),ke()})}function syncFashion(open=false){
+ const active=n("kind").value==="dynamic"&&n("dynamicContext").value==="fashion";
+ n("fashionOptions").classList.toggle("hidden",!active);
+ if(!active)return;
+ if(open){const section=n("platform").closest("details");if(section)section.open=true;}
+ const duration=n("fashionDuration"),count=n("fashionCount"),input=document.body.dataset.figureImageInput;
+ const p=fashionSettings(n("platform").value,n("model").value,input,duration.value,count.value);
+ for(const opt of duration.options)opt.disabled=opt.hidden=!p.durations.includes(Number(opt.value));
+ for(const opt of count.options)opt.disabled=opt.hidden=Number(opt.value)>p.cap;
+ duration.value=String(p.seconds);count.value=String(p.count);
+ n("fashionHint").textContent=p.frames?"Frames: ein Startbild und optional ein Endbild, falls unterstützt. Für mehr Bilder auf Referenzen bzw. Bildelemente wechseln.":`Empfehlung bei ${p.seconds} Sekunden: ${p.low}–${p.high} Bilder. ${p.limit}`;
+}
+function z(){syncFashion(true);n("dynamicOptions").classList.toggle("hidden",n("kind").value!=="dynamic");n("random10Field").classList.toggle("hidden",n("kind").value!=="random10"),n("randomItemsField").classList.toggle("hidden",n("kind").value!==
 "random10"||n("randomSource").value!=="own"),n("storyHelp").classList.toggle("hidden",n("kind").value!=="storytelling");let e=n("kind").value==="fairytale"||n("\
 kind").value==="random10"&&n("randomWorld").value==="fairy";n("fairyField").classList.toggle("hidden",!e),n("customFairyField").classList.toggle("hidden",!e||n(
 "fairyTale").value!=="custom")}function D(){let e=n("people"),t=n("kind").value==="random10",chosen=selectedFigureProfiles(),picked=chosen.filter(p=>p.slot!==6).length,i=t?"1":e.value;if(picked&&(i==="auto"||Number(i)<picked))i=String(picked);let r=i==="auto"?0:Number(i),a=n("personRefs");e.value=i;e.disabled=t;e.closest(".field").classList.toggle("hidden",t);for(const option of e.options)option.disabled=picked>0&&(option.value==="auto"||Number(option.value)<picked);let o={};a.querySelectorAll("input[type=text],select").forEach(s=>o[s.id]=s.value);const selectedRows=new Map([...a.querySelectorAll('[data-saved-figure-slot]')].map(row=>{const index=row.querySelector('input[id^="person"]').id.slice(6);return [row.dataset.savedFigureSlot,Object.fromEntries(["notes","avatar","outfit"].map(key=>[key,o[key+index]||""]))]}));const manualRows=[...a.querySelectorAll('input[id^="person"]')].filter(el=>!el.closest('[data-saved-figure-slot]')).map(el=>{const idx=el.id.slice(6);return Object.fromEntries(["person","notes","avatar","outfit"].map(key=>[key,o[key+idx]||""]));});for(const key of Object.keys(o))delete o[key];manualRows.forEach((row,index)=>{for(const key of Object.keys(row))o[key+(picked+index)]=row[key];});a.replaceChildren();chosen.filter(profile=>profile.slot!==6).forEach((profile,s)=>{const card=document.createElement('div');card.className='ref-card';card.dataset.savedFigureSlot=String(profile.slot);card.innerHTML='<div class="ref-title"></div><input type="text" hidden id="person'+s+'"><div class="grid"><div><label for="avatar'+s+'">Avatarbild</label><select id="avatar'+s+'"><option value="ready">Originalporträt – im Chat hochladen</option><option value="none">Noch kein Bild</option><option value="create">LIORA soll Bildprompt erstellen</option></select></div><div><label for="outfit'+s+'">Outfit dieser Szene</label><select id="outfit'+s+'"><option value="none">Noch offen</option><option value="ready">Vorhanden – im Chat hochladen</option><option value="create">LIORA soll Outfit vorschlagen</option></select></div><div><label for="notes'+s+'">Ergänzende Merkmale</label><input id="notes'+s+'" type="text" placeholder="z. B. Outfit / Frisur dieser Szene"></div></div>';card.querySelector('.ref-title').textContent='Gespeicherte Figur: '+profile.name;a.append(card);n('person'+s).value=profile.name;const saved=selectedRows.get(String(profile.slot))??window._restoringSavedFigureRows?.[String(profile.slot)]??{};for(const key of ["notes","avatar","outfit"])if(saved[key])n(key+s).value=saved[key];if(window._restoringSavedFigureRows)delete window._restoringSavedFigureRows[String(profile.slot)]});for(let s=picked;s<
@@ -313,7 +328,7 @@ n("prompt").value="",n("outputPanel").style.display="none",n("copy").classList.a
 "Wirklich komplett neu starten? Alle Eingaben und der lokal gespeicherte Entwurf werden gel\xF6scht."))&&(e?(document.querySelector('input[name=ideaMode][value=\
 "own"]').checked=!0,n("idea").value="",n("randomItems").value="",n("scriptText").value="",n("location").value="",n("locationRef").value="\
 none",n("keyframeRef").value="none"):(localStorage.removeItem(P()),resetCategoryDrafts(),document.getElementById("guidedMode")&&(document.getElementById("guidedMode").checked=true),selectedFigureSlots.clear(),renderFigureOptions(),window._restoring=null,window._restoringSavedFigureRows=null,document.querySelector('input[name=ideaMode][value="own"]').checked=!0,
-["kind","platform","ratio","language","music","people","locationRef","keyframeRef","priority","dynamicContext","dynamicVoiceover","photographyStyle","lightingStyle"].forEach(t=>{let i=n(t);i.selectedIndex=0}),["idea","scriptText","\
+["kind","platform","ratio","language","music","people","locationRef","keyframeRef","priority","dynamicContext","dynamicVoiceover","fashionDuration","fashionCount","photographyStyle","lightingStyle"].forEach(t=>{let i=n(t);i.selectedIndex=0}),["idea","scriptText","\
 randomItems","location","extra","ciAudience"].forEach(t=>n(t).value=""),n("ciGoal").value="comments",n("ciTone").value="authentic",T(),D()),D(),F(),j(),A(),z(),
 we(),N(),Ce(),["idea","extra"].forEach(S),activeDraftCategory=n("kind").value,C(),n("status").textContent=e?"\u2713 Neues Video bereit. Deine Avatar- und pers\xF6nlichen Angaben bleiben erhalten. Bitte di\
 e Outfitangaben f\xFCr die neue Szene pr\xFCfen.":"\u2713 Alles zur\xFCckgesetzt. Du kannst ganz neu beginnen.",M(),x(2),y(2),n("idea").focus())}function pe(e){
@@ -328,10 +343,18 @@ eld";let a=document.createElement("label"),o=document.createElement("input");o.t
 ll");let s=document.createElement("p");s.className="hint",s.textContent="F\xFCr 9:16. Startbild seitlich, Endbild aufrecht.",r.append(a,s),n("compat").before(r);
 let d=()=>{r.hidden=o.disabled=n("ratio").value!=="9:16"};n("ratio").addEventListener("change",d);for(let l of["newVideo","fullReset"])n(l).addEventListener("cl\
 ick",()=>{o.checked=!1,queueMicrotask(d)});queueMicrotask(d)}let i=ie();n("newVideo").addEventListener("click",()=>{mainFigureSlot=null;ge(!0);renderFigureOptions()}),n("fullReset").addEventListener("clic\
-k",()=>ge(!1)),n("scriptText").addEventListener("input",be),n("generate").addEventListener("click",async()=>{let r=oe(),a=i();n("cameraRoll")?.checked&&r.ratio===
+k",()=>ge(!1)),n("scriptText").addEventListener("input",be),
+n("dynamicContext").addEventListener("change",()=>{syncFashion(true);Ce()}),
+n("fashionDuration").addEventListener("change",()=>{syncFashion();Ce()}),
+n("fashionCount").addEventListener("change",()=>{syncFashion();Ce()}),
+document.addEventListener("figure-input-change",()=>syncFashion()),
+n("generate").addEventListener("click",async()=>{let r=oe(),a=i();const mode=r.dynamicContext,duration=n("fashionDuration").value,count=n("fashionCount").value;
+const decorate=s=>fashionBrief(applyFlowOmniGuidance(Z(s,r.model,a,r.platform,r.kind),r.platform,r.model,a),{...r,dynamicContext:mode},a,duration,count);
+if(r.kind==="dynamic"&&mode==="fashion"){r.dynamicContext="auto";if(r.mode==="own"&&!r.idea.trim())r.idea="Entwickle eine dynamische Fashion Show aus meinen Modebildern und dem Fashion-Show-Briefing.";}
+n("cameraRoll")?.checked&&r.ratio===
 "9:16"&&(r.cameraRoll=!0);let o=he(r);if(o.error){if(x(2,{focus:!1}),y(2,!0),n("status").textContent=o.error,o.field==="randomItems"){let s=Array.from(n("random\
 ItemInputs").querySelectorAll("input"));(s.find(d=>!d.value.trim())??s[0]).focus()}else n(o.field).focus();return}x(4,{focus:!1}),y(4);try{let s=e(r,o.randomObjects);
-typeof s=="string"?n("prompt").value=applyFlowOmniGuidance(Z(s,r.model,a,r.platform,r.kind),r.platform,r.model,a):(n("generate").disabled=!0,n("status").textContent="Auftrag wird erstellt \u2026",n("prompt").value=applyFlowOmniGuidance(Z(await s,r.model,a,r.platform,r.kind),r.platform,r.model,a))}catch{y(4,!0),n("status").textContent="Auftrag konnte nicht erstellt werden. Bitte erneut versuchen.";return}finally{n("generate").disabled=!1}n("ou\
+typeof s=="string"?n("prompt").value=decorate(s):(n("generate").disabled=!0,n("status").textContent="Auftrag wird erstellt \u2026",n("prompt").value=decorate(await s))}catch{y(4,!0),n("status").textContent="Auftrag konnte nicht erstellt werden. Bitte erneut versuchen.";return}finally{n("generate").disabled=!1}n("ou\
 tputPanel").style.display="block",n("copy").classList.remove("hidden"),n("status").textContent="Auftrag erstellt. Jetzt kopieren und in ChatGPT einf\xFCgen.",C()}),
 n("downloadTxt").addEventListener("click",downloadPromptTxt),n("copy").addEventListener("click",async()=>{if(!n("prompt").value)return;let r=await de(n("prompt").value);y(4),n("status").textContent=r?"\u2713 Auftrag kopiert. D\
 u kannst ihn jetzt in ChatGPT einf\xFCgen.":"Kopieren wurde blockiert. Der Text ist markiert \u2013 bitte manuell kopieren."}),n("fairySearch").addEventListener(
@@ -1420,7 +1443,7 @@ document.querySelector('#customer-access input[name="email"]')?.addEventListener
 });
 syncBillingLinks();
 
-const categoryDraftFields=['remixApproach','remixDialogue','ciAudience','ciGoal','ciTone','fairyLead','fairyTale','customFairy','randomWorld','randomSource','randomItems','idea','scriptText','location','locationRef','keyframeRef','extra','priority','dynamicContext','dynamicVoiceover','photographyStyle','lightingStyle'];
+const categoryDraftFields=['remixApproach','remixDialogue','ciAudience','ciGoal','ciTone','fairyLead','fairyTale','customFairy','randomWorld','randomSource','randomItems','idea','scriptText','location','locationRef','keyframeRef','extra','priority','dynamicContext','dynamicVoiceover','fashionDuration','fashionCount','photographyStyle','lightingStyle'];
 let activeDraftCategory=null, categoryDraftDefaults={}, categoryDrafts={};
 function captureCategoryDraft(){
  const draft={ideaMode:I()};
