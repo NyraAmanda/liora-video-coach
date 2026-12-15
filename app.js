@@ -116,7 +116,7 @@ append(m," "),{value:l,button:m}});function d(){
   if((happy||isFlowVisual(platform.value,e.value))&&!modes.includes(o))o="references";
   s[0].button.textContent=isFlowVisual(platform.value,e.value)?"Bildelemente":"Referenzen";
   explanations[0].querySelector("strong").textContent=isFlowVisual(platform.value,e.value)?"Bildelemente":"Referenzen";
-  r.textContent=happy?"Happy Wan: Ein Profilbild pro Figur reicht. Kleidung und Handlung beschreibst du im Prompt. Ein Outfitfoto ist optional und dient nur der Kleidung. Frames bleiben separat wählbar.":isFlowVisual(platform.value,e.value)?"Google Flow: Bildelemente sind vorausgewählt. Avatar + Szenenbild + Produkt/FOOD als separate Referenzen, wenn passend. Frames für Start-/Endbild separat wählen.":"Wähle die Bildeingabe für deine Szene.";
+  r.textContent=happy?"Happy Wan: Ein Profilbild pro Figur reicht. Kleidung und Handlung beschreibst du im Prompt. Ein Outfitfoto ist optional und dient nur der Kleidung. Frames bleiben separat wählbar.":isFlowVisual(platform.value,e.value)?"Google Flow: Bildelemente sind vorausgewählt. Nur nötige Bildelemente wählen, etwa fürs Gesicht oder ein exaktes Produkt. Frames für Start-/Endbild separat wählen.":"Wähle die Bildeingabe für deine Szene.";
   const kf=n("keyframeRef");if(kf){const flowRefs=isFlowVisual(n("platform").value,e.value)&&o==="references";const card=kf.closest(".ref-card");const title=card?.querySelector(".ref-title"),label=card?.querySelector('label[for="keyframeRef"]');if(title)title.textContent=flowRefs?"Szenenbild / Bildelement":"Startframe / Keyframe";if(label)label.textContent=flowRefs?"Hast du bereits ein Szenenbild als Bildelement?":"Hast du bereits einen Startframe?";const opt=kf.querySelector('option[value="unsure"]');if(opt)opt.textContent=flowRefs?"LIORA soll entscheiden, ob eines nötig ist":"LIORA soll entscheiden, ob einer nötig ist";}
   t.hidden=modes.length!==2;
   document.body.dataset.figureImageInput = modes.length===1 ? modes[0] : modes.includes(o) ? o : "";
@@ -364,7 +364,17 @@ function ve(){let e=pe(n("fairySearch").value),t=n("fairyTale"),i=n("fairySearch
 e.split(/\s+/).every(o=>pe(a.textContent).includes(o)));if(i.replaceChildren(),i.hidden=!e||r.length===0,n("fairySearchStatus").textContent=e?r.length?r.length===
 1?"1 Treffer":r.length+" Treffer":"Kein Treffer. Du kannst unten ein eigenes M\xE4rchen w\xE4hlen.":"",!i.hidden)for(let a of r){let o=document.createElement("l\
 i"),s=document.createElement("button");s.type="button",s.textContent=a.textContent,s.addEventListener("click",()=>{t.value=a.value,N(),t.dispatchEvent(new Event(
-"change",{bubbles:!0})),t.focus()}),o.append(s),i.append(o)}}function Se(e,{enableCameraRoll:t=!1}={}){if(t){let r=document.createElement("div");r.className="fi\
+"change",{bubbles:!0})),t.focus()}),o.append(s),i.append(o)}}function withLeanVisualPlan(prompt) {
+  return `=== VERBINDLICH: NUR DIE NÖTIGEN REFERENZEN UND KEYFRAMES ===
+Diese Regel gilt vor Storyboard, Bildprompts und Videoprompt für alle Videoarten. Sie hat bei der Anzahl Vorrang vor Beispielen und älteren Empfehlungen. Eine Einstellung oder ein Schnitt braucht nicht automatisch ein eigenes Bild.
+• Referenzen / Bildelemente: Nimm 0 bis höchstens 4 unterschiedliche Referenzbilder pro Szene, bei engerem Tool-Limit entsprechend weniger. Ein klares Porträt genügt oft für die Identität. Ergänze nur, was wirklich exakt sein muss: z. B. Ganzkörperfoto nur fürs Outfit oder ein Foto nur für Produkt, Essen oder Fahrzeug. Gib jedem Bild eine klare Rolle. Ort, generische Kleidung, Handlung und Kamerabewegung zuerst im Videoprompt beschreiben. Bei mehr als vier nötigen Bildern priorisiere mit der Nutzerin oder teile begründet in mehrere Szenen; nichts stillschweigend verwerfen.
+• Zeitliche Keyframes: Standard sind 0 bei einem reinen Referenz- oder Textworkflow, sonst zuerst ein Startframe. Ein Endframe nur, wenn der genaue Endzustand wichtig ist und der Modus ihn unterstützt. Zwischenframes nur für konkrete, unverzichtbare Zustandswechsel und nur im passenden Modus. Plane im gesamten Produktionsentwurf höchstens 4 benötigte Keyframes. Bei mehr Bedarf vereinfachen oder weitere Schritte ausdrücklich absprechen; nie künstlich auf vier auffüllen. Zähle vorhandene und neu benötigte Keyframes mit, nicht aber Referenzbilder.
+• Keine Modi vermischen, keine zusätzlichen Bildprompts oder Uploads ohne konkreten Zweck. Vor der Ausgabe kurz prüfen: Was steuert jedes Bild, und geht es auch ohne? Bereits gewählte Bilder nicht löschen. Eine gewünschte Fashion-Show-Bildserie darf über mehrere Einstellungen/Szenen verteilt werden; sie wird nicht automatisch zu Keyframes und nie mit mehr als vier Referenzen gleichzeitig pro Szene geplant.
+=== ENDE BILDPLANUNG ===
+
+` + prompt;
+}
+function Se(e,{enableCameraRoll:t=!1}={}){if(t){let r=document.createElement("div");r.className="fi\
 eld";let a=document.createElement("label"),o=document.createElement("input");o.type="checkbox",o.id="cameraRoll",a.append(o," Dynamischer Einstieg: 90\xB0-Kameraro\
 ll");let s=document.createElement("p");s.className="hint",s.textContent="F\xFCr 9:16. Startbild seitlich, Endbild aufrecht.",r.append(a,s),n("compat").before(r);
 let d=()=>{r.hidden=o.disabled=n("ratio").value!=="9:16"};n("ratio").addEventListener("change",d);for(let l of["newVideo","fullReset"])n(l).addEventListener("cl\
@@ -379,7 +389,7 @@ if(r.kind==="dynamic"&&mode==="fashion"&&!fashionToolChosen(r.platform,r.model))
  x(3,{focus:false});syncFashion(true);n(r.platform==="unsure"?"platform":"model").focus();return;
 }
 const fashionToolLabel=[n("platform"),n("model")].map(el=>el.selectedOptions[0]?.textContent).filter(Boolean).join(" / ");
-const decorate=s=>happyWanBrief(fashionBrief(applyFlowOmniGuidance(Z(s,r.model,a,r.platform,r.kind),r.platform,r.model,a),{...r,dynamicContext:mode,fashionToolLabel,fashionStyle},a,count),r,a);
+const decorate=s=>withLeanVisualPlan(happyWanBrief(fashionBrief(applyFlowOmniGuidance(Z(s,r.model,a,r.platform,r.kind),r.platform,r.model,a),{...r,dynamicContext:mode,fashionToolLabel,fashionStyle},a,count),r,a));
 if(r.kind==="dynamic"&&mode==="fashion"){r.dynamicContext="auto";if(r.mode==="own"&&!r.idea.trim())r.idea="Entwickle eine dynamische Fashion Show aus meinen Modebildern und dem Fashion-Show-Briefing.";}
 n("cameraRoll")?.checked&&r.ratio===
 "9:16"&&(r.cameraRoll=!0);let o=he(r);if(o.error){if(x(2,{focus:!1}),y(2,!0),n("status").textContent=o.error,o.field==="randomItems"){let s=Array.from(n("random\
