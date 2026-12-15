@@ -1,4 +1,5 @@
 const choices = {
+  happywan: {name:"Higgsfield / Happy Wan",limit:"Bis 45 Sekunden pro Clip laut Higgsfield; lange Clips sind noch in Erprobung. Die hier angezeigte Dauer ist eine Empfehlung."},
   magi: {name:"Higgsfield / MAGI-2",limit:"Higgsfield erlaubt in MAGI-2 bis zu 10 Bildreferenzen."},
   seedance: {name:"Higgsfield / Seedance 2.5",limit:"Higgsfield erlaubt in Seedance 2.5 bis zu 30 Bildreferenzen. Für eine lesbare Fashion Show plant der VideoCoach maximal 10."},
   omni: {name:"Google Flow / Omni Flash 1.2",limit:"Die tatsächliche Anzahl der Bildelemente und die Cliplänge im Flow-Konto prüfen. 15 Sekunden nur mit passendem Google-AI-Abo und sofern verfügbar."},
@@ -6,7 +7,7 @@ const choices = {
   unknown: {name:null,limit:"Vorsichtige Planung. Modell, Cliplänge und Bildplätze vor dem Rendern im Tool bestätigen."}
 };
 function profile(platform,model){
-  if(platform==='higgsfield'&&(model==='magi'||model==='seedance')) return choices[model];
+  if(platform==='higgsfield'&&(model==='magi'||model==='seedance'||model==='happywan')) return choices[model];
   if(platform==='flow'&&(model==='omni'||model==='veo')) return choices[model];
   return choices.unknown;
 }
@@ -15,7 +16,7 @@ export function fashionToolChosen(platform,model){
 }
 export function fashionSettings(platform,model,input,requestedCount){
   const p=profile(platform,model);
-  const frames=input==="frames", long=p===choices.magi||p===choices.seedance;
+  const frames=input==="frames", long=p===choices.magi||p===choices.seedance||p===choices.happywan;
   const cap=frames?2:long?10:p===choices.omni?4:3;
   const fallback=frames?1:long?5:3;
   const value=Number(requestedCount);
