@@ -364,7 +364,21 @@ function ve(){let e=pe(n("fairySearch").value),t=n("fairyTale"),i=n("fairySearch
 e.split(/\s+/).every(o=>pe(a.textContent).includes(o)));if(i.replaceChildren(),i.hidden=!e||r.length===0,n("fairySearchStatus").textContent=e?r.length?r.length===
 1?"1 Treffer":r.length+" Treffer":"Kein Treffer. Du kannst unten ein eigenes M\xE4rchen w\xE4hlen.":"",!i.hidden)for(let a of r){let o=document.createElement("l\
 i"),s=document.createElement("button");s.type="button",s.textContent=a.textContent,s.addEventListener("click",()=>{t.value=a.value,N(),t.dispatchEvent(new Event(
-"change",{bubbles:!0})),t.focus()}),o.append(s),i.append(o)}}function withLeanVisualPlan(prompt) {
+"change",{bubbles:!0})),t.focus()}),o.append(s),i.append(o)}}function withOpeningHook(prompt, kind) {
+  const common = `=== VERBINDLICHER EINSTIEG · ERSTE DREI SEKUNDEN ===
+Für alle Videoarten. Plane im ersten sichtbaren Moment einen konkreten Anlass zum Weitersehen; bis spätestens Sekunde 3 muss er für das Publikum erkennbar sein. Bei mehreren Clips betrifft das den Anfang des gesamten Reels, nicht jeden Schnitt. Notiere im Konzept, im Shotplan und im Videoprompt, was im ersten Zeitfenster passiert. Bei kürzeren Clips entsprechend früher. Keine blosse Vorrede, kein beliebiger Landschaftsschwenk; keine Auflösung vorwegnehmen.
+Wähle den Einstieg passend zum Format: bei Handlung eine sichtbare Aktion oder Reaktion; bei Talking Head / Stand-up der erste tatsächlich gesprochene Satz mit einer konkreten Beobachtung oder Frage, bei Bedarf sichtbar unterstützt durch eine Geste oder Mimik; bei ruhigen Mode-/Produktclips ein lesbarer Blickwechsel, Stoffimpuls, auffälliges Detail oder eine Bewegung am Produkt statt erzwungener Hektik. Text, Ton und Musik nur, wenn gewünscht und passend. Bestehende feinere Timingregeln gelten, wenn sie strenger sind. Bestätigte Dialoge, Handlung und Stil nicht ungefragt umschreiben.
+=== ENDE EINSTIEG ===
+
+`;
+  const fairy = kind === "fairytale" ? `=== MÄRCHENSTUNDE · NYRAS KLEINE DETAILS ===
+Beginne mit einer sichtbaren Handlung oder Reaktion, die eine konkrete Frage offenlässt; ein Titel oder gesprochener Text allein genügt nicht. Nimm ein kleines Detail, das zu genau diesem Märchen passt. Zeig es mit einer präzisen Geste, einem Geräusch oder einer Reaktion. Lass es später durch die Handlung eine Konsequenz haben, statt den Witz zu erklären. Beispiel als Prinzip, nicht als Vorlage: Eine achtlos weggeworfene Erbse kommt als leises Knirschen zurück. Figuren spielen die Situation ernst, auch wenn sie absurd ist. Markiere im Shotplan, wann das Detail wiederkehrt. Keine Zusatzreferenz und keinen eigenen Keyframe nur für dieses Detail, wenn der Videoprompt genügt.
+=== ENDE MÄRCHEN-DETAILS ===
+
+` : "";
+  return common + fairy + prompt;
+}
+function withLeanVisualPlan(prompt) {
   return `=== VERBINDLICH: NUR DIE NÖTIGEN REFERENZEN UND KEYFRAMES ===
 Diese Regel gilt vor Storyboard, Bildprompts und Videoprompt für alle Videoarten. Sie hat bei der Anzahl Vorrang vor Beispielen und älteren Empfehlungen. Eine Einstellung oder ein Schnitt braucht nicht automatisch ein eigenes Bild.
 • Referenzen / Bildelemente: Nimm 0 bis höchstens 4 unterschiedliche Referenzbilder pro Szene, bei engerem Tool-Limit entsprechend weniger. Ein klares Porträt genügt oft für die Identität. Ergänze nur, was wirklich exakt sein muss: z. B. Ganzkörperfoto nur fürs Outfit oder ein Foto nur für Produkt, Essen oder Fahrzeug. Gib jedem Bild eine klare Rolle. Ort, generische Kleidung, Handlung und Kamerabewegung zuerst im Videoprompt beschreiben. Bei mehr als vier nötigen Bildern priorisiere mit der Nutzerin oder teile begründet in mehrere Szenen; nichts stillschweigend verwerfen.
@@ -389,7 +403,7 @@ if(r.kind==="dynamic"&&mode==="fashion"&&!fashionToolChosen(r.platform,r.model))
  x(3,{focus:false});syncFashion(true);n(r.platform==="unsure"?"platform":"model").focus();return;
 }
 const fashionToolLabel=[n("platform"),n("model")].map(el=>el.selectedOptions[0]?.textContent).filter(Boolean).join(" / ");
-const decorate=s=>withLeanVisualPlan(happyWanBrief(fashionBrief(applyFlowOmniGuidance(Z(s,r.model,a,r.platform,r.kind),r.platform,r.model,a),{...r,dynamicContext:mode,fashionToolLabel,fashionStyle},a,count),r,a));
+const decorate=s=>withOpeningHook(withLeanVisualPlan(happyWanBrief(fashionBrief(applyFlowOmniGuidance(Z(s,r.model,a,r.platform,r.kind),r.platform,r.model,a),{...r,dynamicContext:mode,fashionToolLabel,fashionStyle},a,count),r,a)),r.kind);
 if(r.kind==="dynamic"&&mode==="fashion"){r.dynamicContext="auto";if(r.mode==="own"&&!r.idea.trim())r.idea="Entwickle eine dynamische Fashion Show aus meinen Modebildern und dem Fashion-Show-Briefing.";}
 n("cameraRoll")?.checked&&r.ratio===
 "9:16"&&(r.cameraRoll=!0);let o=he(r);if(o.error){if(x(2,{focus:!1}),y(2,!0),n("status").textContent=o.error,o.field==="randomItems"){let s=Array.from(n("random\
