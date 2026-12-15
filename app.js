@@ -15,7 +15,7 @@ function downloadPromptTxt(){
  document.getElementById("status").textContent="✓ TXT-Download gestartet.";
 }
 import {memberBillingState,memberLoginState} from './billing-admin.js?v=login-visibility-20261201';
-import {absurdEditGuidance} from './absurd-edit-guidance.js?v=20261127-1';
+import {absurdEditGuidance} from './absurd-edit-guidance.js?v=absurd-motion-20261215';
 import {initDemoAdmin} from './demo-admin.js?v=demo-dropdown-20261127';
 import { initAdminCommunity } from './community.js?v=20261125-1';
 function videoCoachGuidance(){
