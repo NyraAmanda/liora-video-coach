@@ -223,7 +223,7 @@ weniger zuverl\xE4ssig"],["omni","Gemini Omni 1.2 Flash \xB7 Deutsch Praxistest 
  soll pr\xFCfen"]],heygen:[["heygen","HeyGen \xB7 Avatar-Modus pr\xFCfen"]],other:[["magi","MAGI-2 · Testphase"],["recommend","LIORA soll empfehlen"],["seedance","Seedance 2.5 \xB7 Deutsch eing\
 eschr\xE4nkt"],["kling","Kling 4.0 \xB7 bei Deutsch"],["veo","Veo 3.1 \xB7 Deutsch weniger zuverl\xE4ssig"],["omni","Gemini Omni 1.2 Flash \xB7 Deutsch Praxistest \
 positiv"],["heygen","HeyGen \xB7 Modus pr\xFCfen"]]};var B=["ciAudience","ciGoal","ciTone","kind","fairyLead","fairyTale","customFairy","randomWorld","randomSource","randomItems","idea","scriptText","platform","mo\
-del","ratio","language","music","people","location","locationRef","keyframeRef","extra","priority","dynamicContext","dynamicVoiceover","fashionCount","fashionStyle","photographyStyle","lightingStyle"];function I(){return n("kind").value==="trends"?"reference":document.querySelector('input[name=ideaMode]:checked').value}function oe(){let e=Object.fromEntries(B.map(r=>[r,n(r).value]));delete e.fashionCount;delete e.fashionStyle;e.ciAudience="";if(I()==="inspire"){e.idea="";e.scriptText="";if(e.kind==="talk")e.ciAudience="";}e.kind==="trends"&&(e.location=document.getElementById("remixApproach")?.value==="principle"?"Ort passend zur neuen Geschichte aus dem Prinzip entwickeln; ausdrückliche Ortswünsche unter extra beachten.":"Ort aus dem im Chat hochgeladenen Referenzvideo übernehmen; abweichende Wünsche unter extra beachten.",e.locationRef="none",e.idea=e.idea.trim()||"Ich lade mein Referenzvideo im Chat hoch. Entwickle daraus meine eigene Avatar-Version."),e.kind==="random10"&&!selectedFigureProfiles().length&&(e.people="1");let t=e.people==="auto"?0:Number(e.people),
+del","ratio","language","music","people","location","locationRef","keyframeRef","extra","priority","dynamicContext","dynamicVoiceover","dynamicCameraMode","dynamicCameraAngle","dynamicCameraMove","fashionCount","fashionStyle","photographyStyle","lightingStyle"];function I(){return n("kind").value==="trends"?"reference":document.querySelector('input[name=ideaMode]:checked').value}function oe(){let e=Object.fromEntries(B.map(r=>[r,n(r).value]));delete e.fashionCount;delete e.fashionStyle;for(const id of dynamicCameraIds)delete e[id];e.ciAudience="";if(I()==="inspire"){e.idea="";e.scriptText="";if(e.kind==="talk")e.ciAudience="";}e.kind==="trends"&&(e.location=document.getElementById("remixApproach")?.value==="principle"?"Ort passend zur neuen Geschichte aus dem Prinzip entwickeln; ausdrückliche Ortswünsche unter extra beachten.":"Ort aus dem im Chat hochgeladenen Referenzvideo übernehmen; abweichende Wünsche unter extra beachten.",e.locationRef="none",e.idea=e.idea.trim()||"Ich lade mein Referenzvideo im Chat hoch. Entwickle daraus meine eigene Avatar-Version."),e.kind==="random10"&&!selectedFigureProfiles().length&&(e.people="1");let t=e.people==="auto"?0:Number(e.people),
 i=[];for(let r=0;r<t;r++)i.push({name:n("person"+r)?.value,notes:n("notes"+r)?.value,avatar:n("avatar"+r)?.value,outfit:n("outfit"+r)?.value});return{...e,mode:I(),
 personReferences:i}}function P(){let e=document.body.dataset.accessScope;return e?"liora-lab-video-v34-draft:"+e:"liora-lab-video-v34-draft"}function C(){saveCategoryDrafts();try{let e={};B.forEach(t=>{
 n(t)&&(e[t]=n(t).value)}),e.savedFigureRows=Object.fromEntries([...n("personRefs").querySelectorAll("[data-saved-figure-slot]")].map(row=>{let idx=row.querySelector('input[id^="person"]').id.slice(6);return [row.dataset.savedFigureSlot,Object.fromEntries(["notes","avatar","outfit"].map(key=>[key,n(key+idx)?.value||""]))]}));e.guidedMode=document.getElementById("guidedMode")?.checked!==false;e.ideaMode=I();e.remixApproach=document.getElementById("remixApproach")?.value==="principle"?"principle":"similar";for(let t=0;t<5;t++)for(let i of["person","notes","avatar","outfit"]){let r=i+t;n(r)&&(e[r]=n(r).value)}localStorage.setItem(
@@ -339,7 +339,7 @@ let i=document.createElement("div"),r=document.createElement("label"),a=document
  output.textContent=p.seconds+" Sekunden";
  n("fashionHint").textContent=p.frames?"Frames: ein Startbild und optional ein Endbild, falls unterstützt. Für mehr Bilder auf Referenzen bzw. Bildelemente wechseln.":p.needsFlowPlan?"Für vier Bilder schlägt der VideoCoach 15 Sekunden vor. Dafür brauchst du ein passendes Google-AI-Abo und freie Bildplätze im Tool. Sonst wähle höchstens drei Bilder für 8 Sekunden.":p.limit;
 }
-function z(){syncFashion(true);n("dynamicOptions").classList.toggle("hidden",n("kind").value!=="dynamic");n("random10Field").classList.toggle("hidden",n("kind").value!=="random10"),n("randomItemsField").classList.toggle("hidden",n("kind").value!==
+function z(){syncFashion(true);syncDynamicCamera();n("dynamicOptions").classList.toggle("hidden",n("kind").value!=="dynamic");n("random10Field").classList.toggle("hidden",n("kind").value!=="random10"),n("randomItemsField").classList.toggle("hidden",n("kind").value!==
 "random10"||n("randomSource").value!=="own"),n("storyHelp").classList.toggle("hidden",n("kind").value!=="storytelling");let e=n("kind").value==="fairytale"||n("\
 kind").value==="random10"&&n("randomWorld").value==="fairy";n("fairyField").classList.toggle("hidden",!e),n("customFairyField").classList.toggle("hidden",!e||n(
 "fairyTale").value!=="custom")}function D(){let e=n("people"),t=n("kind").value==="random10",chosen=selectedFigureProfiles(),picked=chosen.filter(p=>p.slot!==6).length,i=t?"1":e.value;if(picked&&(i==="auto"||Number(i)<picked))i=String(picked);let r=i==="auto"?0:Number(i),a=n("personRefs");e.value=i;e.disabled=t;e.closest(".field").classList.toggle("hidden",t);for(const option of e.options)option.disabled=picked>0&&(option.value==="auto"||Number(option.value)<picked);let o={};a.querySelectorAll("input[type=text],select").forEach(s=>o[s.id]=s.value);const selectedRows=new Map([...a.querySelectorAll('[data-saved-figure-slot]')].map(row=>{const index=row.querySelector('input[id^="person"]').id.slice(6);return [row.dataset.savedFigureSlot,Object.fromEntries(["notes","avatar","outfit"].map(key=>[key,o[key+index]||""]))]}));const manualRows=[...a.querySelectorAll('input[id^="person"]')].filter(el=>!el.closest('[data-saved-figure-slot]')).map(el=>{const idx=el.id.slice(6);return Object.fromEntries(["person","notes","avatar","outfit"].map(key=>[key,o[key+idx]||""]));});for(const key of Object.keys(o))delete o[key];manualRows.forEach((row,index)=>{for(const key of Object.keys(row))o[key+(picked+index)]=row[key];});a.replaceChildren();chosen.filter(profile=>profile.slot!==6).forEach((profile,s)=>{const card=document.createElement('div');card.className='ref-card';card.dataset.savedFigureSlot=String(profile.slot);card.innerHTML='<div class="ref-title"></div><input type="text" hidden id="person'+s+'"><div class="grid"><div><label for="avatar'+s+'">Avatarbild</label><select id="avatar'+s+'"><option value="ready">Originalporträt – im Chat hochladen</option><option value="none">Noch kein Bild</option><option value="create">LIORA soll Bildprompt erstellen</option></select></div><div><label for="outfit'+s+'">Outfit dieser Szene</label><select id="outfit'+s+'"><option value="none">Noch offen</option><option value="ready">Vorhanden – im Chat hochladen</option><option value="create">LIORA soll Outfit vorschlagen</option></select></div><div><label for="notes'+s+'">Ergänzende Merkmale</label><input id="notes'+s+'" type="text" placeholder="z. B. Outfit / Frisur dieser Szene"></div></div>';card.querySelector('.ref-title').textContent='Gespeicherte Figur: '+profile.name;a.append(card);n('person'+s).value=profile.name;const saved=selectedRows.get(String(profile.slot))??window._restoringSavedFigureRows?.[String(profile.slot)]??{};for(const key of ["notes","avatar","outfit"])if(saved[key])n(key+s).value=saved[key];if(window._restoringSavedFigureRows)delete window._restoringSavedFigureRows[String(profile.slot)]});for(let s=picked;s<
@@ -356,8 +356,8 @@ n("prompt").value="",n("outputPanel").style.display="none",n("copy").classList.a
 "Wirklich komplett neu starten? Alle Eingaben und der lokal gespeicherte Entwurf werden gel\xF6scht."))&&(e?(document.querySelector('input[name=ideaMode][value=\
 "own"]').checked=!0,n("idea").value="",n("randomItems").value="",n("scriptText").value="",n("location").value="",n("locationRef").value="\
 none",n("keyframeRef").value="none"):(localStorage.removeItem(P()),resetCategoryDrafts(),document.getElementById("guidedMode")&&(document.getElementById("guidedMode").checked=true),selectedFigureSlots.clear(),renderFigureOptions(),window._restoring=null,window._restoringSavedFigureRows=null,document.querySelector('input[name=ideaMode][value="own"]').checked=!0,
-["kind","platform","ratio","language","music","people","locationRef","keyframeRef","priority","dynamicContext","dynamicVoiceover","fashionCount","fashionStyle","photographyStyle","lightingStyle"].forEach(t=>{let i=n(t);i.selectedIndex=0}),["idea","scriptText","\
-randomItems","location","extra","ciAudience"].forEach(t=>n(t).value=""),n("ciGoal").value="comments",n("ciTone").value="authentic",T(),D()),D(),F(),j(),A(),z(),
+["kind","platform","ratio","language","music","people","locationRef","keyframeRef","priority","dynamicContext","dynamicVoiceover","dynamicCameraMode","dynamicCameraAngle","dynamicCameraMove","fashionCount","fashionStyle","photographyStyle","lightingStyle"].forEach(t=>{let i=n(t);i.selectedIndex=0}),["idea","scriptText","\
+randomItems","location","extra","ciAudience"].forEach(t=>n(t).value=""),n("ciGoal").value="comments",n("ciTone").value="authentic",T(),D()),resetDynamicCamera(),D(),F(),j(),A(),z(),
 we(),N(),Ce(),["idea","extra"].forEach(S),activeDraftCategory=n("kind").value,C(),n("status").textContent=e?"\u2713 Neues Video bereit. Deine Avatar- und pers\xF6nlichen Angaben bleiben erhalten. Bitte di\
 e Outfitangaben f\xFCr die neue Szene pr\xFCfen.":"\u2713 Alles zur\xFCckgesetzt. Du kannst ganz neu beginnen.",M(),x(2),y(2),n("idea").focus())}function pe(e){
 return e.toLocaleLowerCase("de-CH").replace(/ae/g,"\xE4").replace(/oe/g,"\xF6").replace(/ue/g,"\xFC").normalize("NFD").replace(/\p{M}/gu,"").replace(/ß/g,"ss").
@@ -376,6 +376,38 @@ Diese Regel gilt vor Storyboard, Bildprompts und Videoprompt für alle Videoarte
 
 ` + prompt;
 }
+const dynamicCameraIds=["dynamicCameraMode","dynamicCameraAngle","dynamicCameraMove"];
+const dynamicCameraAngles={"auto": "", "eye": "Kamera auf Augenhöhe; neutraler, direkter Blick auf das Motiv.", "low": "Kamera unterhalb des Motivs, Blick schräg nach oben.", "worm": "Kamera knapp über dem Boden, Blick steil nach oben.", "high": "Kamera oberhalb des Motivs, Blick schräg nach unten.", "top": "Kamera direkt über dem Motiv mit senkrechtem Blick nach unten."};
+const dynamicCameraMoves={"auto": "", "still": "Kamera bleibt fest; Bewegung kommt nur vom Motiv oder vom Schnitt.", "orbit90": "Kamera fährt einen Viertelkreis (90°) um das Motiv, etwa von frontal bis ins Profil. Das Motiv dreht sich dafür nicht.", "orbit180": "Kamera fährt einen Halbkreis (180°) um das Motiv. Halte Abstand und Zielpunkt stabil; das Motiv dreht sich dafür nicht.", "orbit360": "Kamera umrundet das Motiv genau einmal und endet wieder am Ausgangspunkt. Für die volle Runde genügend Zeit und freien Raum einplanen.", "bullet": "Motiv und relevante Objekte verharren am Höhepunkt. Nur die Kamera zieht einen lesbaren Bogen.", "side": "Kamera fährt im Tempo des Motivs seitlich mit; Blick und Abstand bleiben stabil, der Hintergrund zieht vorbei.", "dive": "Beginne hoch mit Blick nach unten, fahre diagonal auf das Motiv zu und bremse auf einem lesbaren Zielbild ab.", "fpv": "Kamera gleitet niedrig auf einer freien Route vorwärts, neigt sich in höchstens einer Kurve und richtet sich am Ziel wieder aus.", "pullback": "Kamera entfernt sich vom Motiv und steigt gleichzeitig auf; Ende mit ruhigem Überblick.", "tilt": "Kamera bleibt am selben Ort und neigt nur den Blick von unten nach oben.", "crane": "Kamera steigt an; die Höhe ändert sich tatsächlich. Zielbild zeigt mehr von der Umgebung.", "whip": "Kamera schwenkt rasant vom Startmotiv auf ein konkretes Ziel und hält danach stabil.", "crash": "Linse zoomt abrupt auf ein Gesicht oder Schlüsseldetail; die Kamera bleibt am Ort.", "dolly": "Kamera fährt zurück, während die Linse hineinzoomt, oder umgekehrt. Das Motiv bleibt annähernd gleich gross, der Hintergrund verändert sich sichtbar."};
+function syncDynamicCamera(){
+ const show=n("kind").value==="dynamic"&&n("dynamicCameraMode").value==="manual";
+ n("dynamicCameraFields").hidden=!show;
+ n("dynamicCameraAngle").disabled=n("dynamicCameraMove").disabled=!show;
+}
+function registerDynamicCamera(){
+ dynamicCameraIds.forEach(id=>n(id).addEventListener("change",()=>{syncDynamicCamera();Ce();}));
+}
+function resetDynamicCamera(){
+ for(const id of dynamicCameraIds)n(id).selectedIndex=0;
+}
+function readDynamicCamera(kind){
+ if(kind!=="dynamic")return null;
+ if(n("dynamicCameraMode").value!=="manual")return {};
+ const angle=n("dynamicCameraAngle").value,move=n("dynamicCameraMove").value;
+ return {angle:Object.hasOwn(dynamicCameraAngles,angle)?dynamicCameraAngles[angle]:"",move:Object.hasOwn(dynamicCameraMoves,move)?dynamicCameraMoves[move]:""};
+}
+function dynamicShotCameraGuidance(camera,mode){
+ if(!camera)return "";
+ const picked=[camera.angle&&"Kamerawinkel: "+camera.angle,camera.move&&"Kamerabewegung: "+camera.move].filter(Boolean);
+ const direction=picked.length
+ ? "MANUELLE VORGABE FÜR DEN SCHLÜSSELMOMENT. Nutze folgende Auswahl zusammen in einer räumlich plausiblen Einstellung, wenn kompatibel:\n• "+picked.join("\n• ")+"\nNicht auf alle Shots übertragen. Für nicht gewählte Aspekte und andere Shots entscheide nach Motiv und Idee. Bei einer bewusst wechselnden Höhe oder Achse verankert der gewählte Winkel das Startbild, sofern die Idee nichts anderes verlangt. Erkläre echte Widersprüche kurz und bevorzuge Handlung und Lesbarkeit über unmögliche Kombinationen."
+ : "AUTOMATIK. Entscheide nach Motiv, Idee und Wirkung pro Einstellung: Reaktion → kurzer Crash Zoom oder Schnitt in die Nahaufnahme; Enthüllung → Whip Pan oder Reaktionsschnitt; Tempo → seitliche Mitfahrt, Overhead Dive oder FPV auf freier Route; Höhepunkt → kurzer Orbit oder bei absichtlichem Freeze Bullet Time; Unbehagen → Dolly Zoom bei klarer Raumtiefe; Überblick → Crane Up oder High Pullback. Ein ruhiger Shot ist oft die beste Lösung für Produkt, Mimik oder Pointe.";
+ return "\n\n=== VIDEOCOACH · DYNAMIC SHOTS · KAMERAREGIE ===\n"+direction+
+ "\nExplizite Kamera- und Handlungswünsche aus der Idee berücksichtigen; keine Effektliste abarbeiten. Pro Shot null oder eine dominante Kamerabewegung, bei kurzen Clips meist nur ein auffälliger Akzent. Beschreibe Startausschnitt, Auslöser, Kamerapfad und stabiles Zielbild; Motivbewegung getrennt beschreiben. Ein Orbit ist eine Kamerafahrt um das Motiv, keine Drehung der Person. Keine zusätzliche Aufnahme oder Bildreferenz nur für einen Effekt. Dauer, Format, Ton und Bildreferenzrollen bleiben unverändert."+
+ (mode==="fashion"?"\nFashion-Show-Regie hat Vorrang für Silhouette, Stoff, Gesicht und ruhiges Finale; Kamerawunsch im passenden Einzelshot anwenden.":"")+
+ "\n=== ENDE KAMERAREGIE ===\n";
+}
+
 function Se(e,{enableCameraRoll:t=!1}={}){if(t){let r=document.createElement("div");r.className="fi\
 eld";let a=document.createElement("label"),o=document.createElement("input");o.type="checkbox",o.id="cameraRoll",a.append(o," Dynamischer Einstieg: 90\xB0-Kameraro\
 ll");let s=document.createElement("p");s.className="hint",s.textContent="F\xFCr 9:16. Startbild seitlich, Endbild aufrecht.",r.append(a,s),n("compat").before(r);
@@ -383,15 +415,16 @@ let d=()=>{r.hidden=o.disabled=n("ratio").value!=="9:16"};n("ratio").addEventLis
 ick",()=>{o.checked=!1,queueMicrotask(d)});queueMicrotask(d)}let i=ie();n("newVideo").addEventListener("click",()=>{mainFigureSlot=null;ge(!0);renderFigureOptions()}),n("fullReset").addEventListener("clic\
 k",()=>ge(!1)),n("scriptText").addEventListener("input",be),
 n("dynamicContext").addEventListener("change",()=>{syncFashion(true);Ce()}),
+registerDynamicCamera(),
 n("fashionCount").addEventListener("change",()=>{syncFashion();Ce()}),
 n("fashionStyle").addEventListener("change",()=>{syncFashion();Ce()}),
 document.addEventListener("figure-input-change",()=>syncFashion()),
-n("generate").addEventListener("click",async()=>{let r=oe(),a=i();const mode=r.dynamicContext,count=n("fashionCount").value,fashionStyle=n("fashionStyle").value;
+n("generate").addEventListener("click",async()=>{let r=oe(),a=i();const mode=r.dynamicContext,camera=readDynamicCamera(r.kind),count=n("fashionCount").value,fashionStyle=n("fashionStyle").value;
 if(r.kind==="dynamic"&&mode==="fashion"&&!fashionToolChosen(r.platform,r.model)){
  x(3,{focus:false});syncFashion(true);n(r.platform==="unsure"?"platform":"model").focus();return;
 }
 const fashionToolLabel=[n("platform"),n("model")].map(el=>el.selectedOptions[0]?.textContent).filter(Boolean).join(" / ");
-const decorate=s=>withLeanVisualPlan(happyWanBrief(fashionBrief(applyFlowOmniGuidance(Z(s,r.model,a,r.platform,r.kind),r.platform,r.model,a),{...r,dynamicContext:mode,fashionToolLabel,fashionStyle},a,count),r,a));
+const decorate=s=>withLeanVisualPlan(happyWanBrief(fashionBrief(applyFlowOmniGuidance(Z(s+dynamicShotCameraGuidance(camera,mode),r.model,a,r.platform,r.kind),r.platform,r.model,a),{...r,dynamicContext:mode,fashionToolLabel,fashionStyle},a,count),r,a));
 if(r.kind==="dynamic"&&mode==="fashion"){r.dynamicContext="auto";if(r.mode==="own"&&!r.idea.trim())r.idea="Entwickle eine dynamische Fashion Show aus meinen Modebildern und dem Fashion-Show-Briefing.";}
 n("cameraRoll")?.checked&&r.ratio===
 "9:16"&&(r.cameraRoll=!0);let o=he(r);if(o.error){if(x(2,{focus:!1}),y(2,!0),n("status").textContent=o.error,o.field==="randomItems"){let s=Array.from(n("random\
@@ -1485,7 +1518,7 @@ document.querySelector('#customer-access input[name="email"]')?.addEventListener
 });
 syncBillingLinks();
 
-const categoryDraftFields=['remixApproach','remixDialogue','ciAudience','ciGoal','ciTone','fairyLead','fairyTale','customFairy','randomWorld','randomSource','randomItems','idea','scriptText','location','locationRef','keyframeRef','extra','priority','dynamicContext','dynamicVoiceover','fashionCount','fashionStyle','photographyStyle','lightingStyle'];
+const categoryDraftFields=['remixApproach','remixDialogue','ciAudience','ciGoal','ciTone','fairyLead','fairyTale','customFairy','randomWorld','randomSource','randomItems','idea','scriptText','location','locationRef','keyframeRef','extra','priority','dynamicContext','dynamicVoiceover','dynamicCameraMode','dynamicCameraAngle','dynamicCameraMove','fashionCount','fashionStyle','photographyStyle','lightingStyle'];
 let activeDraftCategory=null, categoryDraftDefaults={}, categoryDrafts={};
 function captureCategoryDraft(){
  const draft={ideaMode:I()};
