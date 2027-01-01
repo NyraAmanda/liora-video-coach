@@ -1,0 +1,80 @@
+/* Separate Move & Flow studio. Scoped to the card to preserve the other workflows. */
+#moveFlowCard { background:linear-gradient(150deg,#f6f0fb,#edf9f4 57%,#fff); border-color:#dfd1e9; }
+#moveFlowCard .mf-kicker {display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px; font-size:11px; font-weight:800; letter-spacing:.12em; color:var(--purple);}
+#moveFlowCard .mf-title {font-family:Georgia,serif; font-weight:500; font-size:clamp(26px,5vw,36px); letter-spacing:-.035em; margin:0 0 8px;}
+#moveFlowCard .mf-lead {line-height:1.55; margin:0 0 15px; max-width:64ch;}
+#moveFlowCard .mf-steps {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; padding:0; margin:17px 0; list-style:none;}
+#moveFlowCard .mf-steps li {padding:10px; background:#ffffffc4; border:1px solid var(--line); border-radius:12px; font-size:13px; line-height:1.35; min-width:0;}
+#moveFlowCard .mf-steps b {display:block; margin:0 0 3px; color:var(--purple);}
+#moveFlowCard .mf-link {display:inline-flex; align-items:center; justify-content:center; padding:13px 15px; text-decoration:none; border-radius:13px; font-weight:750; font-size:14px; text-align:center;}
+#moveFlowCard .mf-main-link {color:#254e41; background:linear-gradient(110deg,#a9ead3,#8ddac0); border:1px solid #8ddac0;}
+#moveFlowCard .mf-other-link {background:#fff; color:var(--purple); border:1px solid var(--line);}
+#moveFlowCard .mf-link:hover {filter:brightness(.97);}
+#moveFlowCard .mf-link:focus-visible,#moveFlowCard button:focus-visible,#moveFlowCard summary:focus-visible {outline:3px solid #704b93; outline-offset:3px;}
+#moveFlowCard details {background:#fff; margin-bottom:10px;}
+#moveFlowCard summary {font-size:15px;}
+#moveFlowCard .mf-fieldset {border:1px solid var(--line); border-radius:14px; margin:0 0 15px; padding:15px; min-width:0;}
+#moveFlowCard .mf-fieldset legend {font-size:14px;font-weight:750;color:var(--purple);padding:0 5px;}
+#moveFlowCard .mf-fieldset label {margin:0 0 6px;}
+#moveFlowCard .mf-fieldset textarea {min-height:80px;}
+#moveFlowCard .mf-grid {display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:13px; align-items:start;}
+#moveFlowCard .mf-grid > div {min-width:0;}
+#moveFlowCard .mf-wide {grid-column:1/-1;}
+#moveFlowCard .mf-checkbox {display:flex; align-items:flex-start; gap:9px; line-height:1.4; font-weight:650; margin:0 0 8px;}
+#moveFlowCard .mf-checkbox input {width:19px; height:19px; flex:0 0 auto; margin:2px 0 0;}
+#moveFlowCard .mf-model-guide {display:grid; gap:10px;}
+#moveFlowCard .mf-model-guide p {margin:8px 0 2px;}
+#moveFlowCard .mf-output {margin-top:14px; padding:15px; background:#f7f3fb; border:1px solid var(--line); border-radius:14px;}
+#moveFlowCard .mf-output textarea {min-height:200px; font-size:13px;}
+#moveFlowCard .mf-output h3 {margin-top:0;}
+#moveFlowCard [hidden]{display:none!important;}
+#moveFlowCard .mf-links-note {overflow-wrap:anywhere;}
+@media(max-width:620px){
+ #moveFlowCard .mf-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #moveFlowCard .mf-grid{grid-template-columns:1fr}
+ #moveFlowCard .mf-link{width:100%}
+ #moveFlowCard .mf-fieldset {padding:11px;}
+}
+
+/* Production cards and the independent, initially closed specialist workspace. */
+#moveFlowFormatCard .mf-open-icon {
+  display:grid;
+  font-size:15px;
+}
+#moveFlowFormatCard .mf-image-label {
+  position:absolute;z-index:1;bottom:5px;right:6px;
+  font-size:10px;font-weight:600;line-height:1.2;color:#fff;
+  background:#25172c99;border-radius:4px;padding:3px 5px;
+}
+#moveFlowCard.mf-dialog {
+  border:1px solid var(--line); border-radius:16px;
+  color:var(--ink); max-width:min(760px,calc(100vw - 24px));
+  width:100%; max-height:calc(100dvh - 30px);
+  margin:auto; padding:20px; overflow:auto;
+  background:var(--surface);box-shadow:0 22px 64px #21142a55;
+}
+#moveFlowCard.mf-dialog:not([open]) {display:none!important;}
+#moveFlowCard.mf-dialog::backdrop {background:rgba(33,20,40,.6)}
+#moveFlowCard .mf-dialog-head {
+  display:flex;gap:12px;align-items:center;justify-content:space-between;
+  padding:0 0 10px;margin:0 0 8px;border-bottom:1px solid var(--line);
+}
+#moveFlowCard .mf-dialog-head .mf-kicker {letter-spacing:.09em;margin:0 0 7px;}
+#moveFlowCard .mf-dialog-head .mf-title {
+  font:400 clamp(31px,5vw,40px)/1 var(--serif);
+  letter-spacing:-.015em;margin:0;
+}
+#moveFlowCard .mf-close{flex:none;}
+#moveFlowCard .mf-sound-link {
+  background:#ede2f4;color:#49315a;border:1px solid #dfd1e9;
+}
+#moveFlowCard .mf-checkbox input {min-height:0;}
+#moveFlowCard .mf-special-links {gap:8px;}
+#moveFlowCard .mf-link {border-radius:8px;font-size:13px;}
+#moveFlowCard .mf-output h3 {font:700 17px/1.3 'DM Sans',sans-serif;}
+#moveFlowCard .mf-dialog-head h2:focus {outline:none;}
+@media(max-width:620px){
+ #moveFlowCard.mf-dialog {padding:12px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);}
+ #moveFlowCard .mf-dialog-head {gap:8px;}
+ #moveFlowCard .mf-close {padding:8px;font-size:12px;}
+}
