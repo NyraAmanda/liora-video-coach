@@ -40,6 +40,44 @@
     if(!positive(bpm))return 'BPM bleiben offen. Track im Tool analysieren oder manuell zählen; nicht raten.';
     return fmt(bpm)+' BPM · '+fmt(60/Number(bpm),3)+' s pro Beat · '+fmt(480/Number(bpm),3)+' s pro acht Counts (bei konstantem Tempo). Beat-Anfang, Phrasen und Halb-/Doppeltempo am Track prüfen.';
   }
+  // Planning grid only: the entered tempo is not a measurement of the actual track.
+  function rhythmGrid(bpm,duration) {
+    if(!positive(bpm)||!positive(duration))return null;
+    const seconds=Number(duration),beat=60/Number(bpm),phrase=8*beat;
+    const countSpan=seconds/beat;
+    if(!Number.isFinite(beat)||!Number.isFinite(phrase)||!Number.isSafeInteger(Math.floor(countSpan))||beat<=0||phrase<=0)return null;
+    // Avoid rounding an exact phrase boundary down through floating-point noise.
+    const wholePhrases=Math.floor(countSpan/8+1e-10);
+    const wholeCounts=Math.floor(countSpan+1e-10);
+    const remaining=Math.max(0,seconds-wholePhrases*phrase);
+    return {beat,phrase,wholePhrases,wholeCounts,remainderCounts:Math.max(0,wholeCounts-wholePhrases*8),remaining,seconds};
+  }
+  function rhythmPlan(d) {
+    if(!positive(d.bpm))return 'Kein bestätigtes BPM eingetragen: Frage nur nach BPM bzw. nach dem eigenen/lizenzierten Track, sofern die Angabe nicht anderweitig vorliegt. Erstelle bei fehlender Analyse höchstens einen ausdrücklich vorläufigen, NICHT beatsynchronen 8-Count-Move-Plan; keine erfundenen Sekunden-Zuordnungen zu Beats, kein geschätztes Tempo als Messwert. Vor der endgültigen Version Beatbeginn und Takt/Tempo prüfen.';
+    const g=rhythmGrid(d.bpm,d.duration);
+    if(!g)return 'Die eingetragenen Werte erlauben kein belastbares Zeitraster; kläre die fehlende plausible Dauer bzw. das Tempo gezielt, bevor sekundengenaue Beats geplant werden.';
+    const {beat,phrase,wholePhrases,wholeCounts,remainderCounts,remaining,seconds}=g;
+    const boundaries=Array.from({length:Math.min(wholePhrases,6)+1},(_,i)=>fmt(i*phrase,3));
+    if(wholePhrases>6)boundaries.push('…',fmt(wholePhrases*phrase,3));
+    let grid='Planungsraster bei '+fmt(d.bpm,3)+' BPM, konstantem Tempo, vorläufig angenommenen 4/4 und erstem Downbeat bei 0 s: 1 Count = '+fmt(beat,3)+' s; 8 Counts = '+fmt(phrase,3)+' s; '+fmt(seconds,3)+' s enthalten rechnerisch '+fmt(seconds/beat,3)+' Counts ('+wholeCounts+' volle Counts), davon '+wholePhrases+' vollständige 8-Count-Phrase(n).';
+    if(wholePhrases>0)grid+=' Phrasengrenzen ab Clipbeginn: '+boundaries.join(' – ')+' s.';
+    if(remaining>0.00001)grid+=' Rest '+fmt(remaining,3)+' s ('+remainderCounts+(remainderCounts===1?' voller Rest-Count':' volle Rest-Counts')+' plus ggf. Teilcount): gezielter Abschluss, Teilphrase oder ruhiger Hold statt zufälliger Füllbewegungen.';
+    else grid+=' Abschluss auf der letzten geplanten Phrase.';
+    return grid+' Bestätige zuerst das Tempo am tatsächlichen Track (wenn verfügbar), ersten Downbeat, Taktart, Tempoänderungen, Akzente und Halb-/Doppeltempo; berechne bei Abweichungen das Raster neu. 8-Counts sind choreografische Zähleinheiten, keine ungeprüfte Behauptung über die Taktart. Ein Textprompt garantiert keine exakte Beat-Synchronisation.';
+  }
+  function testPlan(d) {
+    const g=rhythmGrid(d.bpm,d.duration);
+    if(!g)return 'Plane eine kurze wiederholbare Testphrase, aber lege ihre Beat-Zeitcodes erst mit bestätigtem Tracktempo fest.';
+    const model=MODEL_RULES[d.model];
+    const verifiedChoice=model&&d.provider===(model.provider||'Higgsfield');
+    // Conservative Omni test: at most 10 s until the account confirms a longer clip.
+    const min=verifiedChoice?model.min:1;
+    const max=verifiedChoice?(d.model==='Gemini Omni Flash 1.2'?10:model.max):10;
+    const target=Math.max(min,Math.min(max,Math.ceil(g.phrase-1e-10)));
+    if(g.phrase>max)return 'Eine volle 8-Count-Phrase dauert '+fmt(g.phrase,3)+' s. Plane einen kürzeren Test mit Teilphrase/Anschluss nach bestätigter Clipgrenze; keine unzulässige Länge verlangen.';
+    const hold=Math.max(0,target-g.phrase);
+    return 'Vorschlag für den kurzen Test bei diesem Planungsraster: eine 8-Count-Phrase ('+fmt(g.phrase,3)+' s) in etwa '+fmt(target,3)+' s'+(hold>0.00001?' mit '+fmt(hold,3)+' s Schluss-Hold':'')+'; bestätige die tatsächlich verfügbare Dauer im Konto. Falls die Gesamtdauer kürzer ist, passende Teilphrase wählen oder bewusst länger testen und im Editor kürzen.';
+  }
   function modelHint(d) {
     const model=MODEL_RULES[d.model];
     if(!model||d.provider!==(model.provider||'Higgsfield')) {
@@ -101,7 +139,8 @@
         'Vibe: '+clean(d.vibe),
         'Energie: '+safeText(d.energy,'Mittel'),
         'Komplexität: '+safeText(d.complexity,'Medium'),
-        'Rhythmus: '+beatHint(d.bpm)
+        'Rhythmus: '+beatHint(d.bpm),
+        'Zählraster: '+rhythmPlan(d)
       ].join('\n'),
       [
         'CAST UND AUSGANGSBILD',
@@ -112,7 +151,7 @@
         'Format: '+safeText(d.aspect,'9:16'),
         'Look/Ort/Licht: '+safeText(d.look),
         'Avatare/Outfits/Schuhe: '+safeText(d.visuals),
-        'Ein klares Identitätsporträt oder gespeichertes Element je Person nur, wenn das Tool diesen Eingabetyp tatsächlich unterstützt. Rollen und Outfitreferenzen trennen. Das Startbild zeigt alle Figuren vollständig, besonders Füsse, Boden und Bewegungsraum.'
+        'Ein klares Identitätsporträt oder gespeichertes Element je Person nur, wenn das Tool diesen Eingabetyp tatsächlich unterstützt. Identitätselement/-porträt ausschliesslich für Gesicht, Haare und Körperidentität, Outfit-Screenshot ausschliesslich für Kleidung, Materialien, Farben, Schuhe und Accessoires; nicht dessen Identität oder Pose übernehmen. Bei mehreren Clips mit unverändertem Look dasselbe Outfitbild als Anker verwenden, soweit der gewählte Modus dies unterstützt. In Ingredients getrennte Rollen verwenden; keinen exakten Startframe versprechen. Das Startbild zeigt alle Figuren vollständig, besonders Füsse, Boden und Bewegungsraum.'
       ].join('\n'),
       [
         'VIDEOREGIE UND MODELL',
@@ -120,11 +159,13 @@
         'Modell: '+model,
         'Gewünschte Gesamtdauer: '+fmt(d.duration)+' s',
         'Moves, Kameraführung, Hero-Moment: '+safeText(d.notes,'passend zur Musik und zum Tanzstil vorschlagen'),
-        'Klaren Bewegungsablauf mit Gewichtsverlagerung, sichtbarem Fusskontakt und verständlichen Counts planen. Tanz und Kamerabewegung getrennt beschreiben. Details/Orbit auf sinnvolle Akzente setzen, wichtige Schritte lesbar halten.',
+        'VERBINDLICHE AUSGABESTRUKTUR: Erstelle erst einen konkreten Choreografieplan; danach je unterstütztem Clip einen kopierfertigen, modellgerechten Videoprompt. Unterteile in fortlaufende 8-Count-Phrasen (bzw. passende Teilphrase/Schluss-Hold); für jede Phrase Count-Bereich und, bei bestätigtem Tempo/Beat-Anfang, relative Start- und Endzeit in Sekunden angeben. Bei mehreren Clips wieder lokale Zeiten ab 0 s und fortlaufende Gesamt-Counts nennen; an Phrasengrenzen anschliessen, Mindest-/Maximaldauer einhalten, nicht blind in unpassend kurze Clips teilen. Falls nötig bewusst länger generieren und im Editor kürzen. Keine Beat-Zeitcodes erfinden, wenn BPM/Downbeat offen sind.',
+        'Pro Phrase einen zum gewählten Tanzstil passenden, wiederholbaren Grundgroove mit konkreter Fussfolge, Standbein und Gewichtsverlagerung, sichtbarem Fusskontakt, passenden Arm-/Oberkörperakzenten und musikalisch motivierter Variation planen. Energie, Komplexität und Vibe bestimmen Schrittgrösse, Tempo der Körperbewegungen und Variationen. Eindeutige Übergänge und ein finaler Akzent/Hold statt beliebiger Sprünge, Spins oder Füllmoves. Bei Duo/Gruppe Rollen, Formation und Synchronität je Phrase festlegen; keine spontanen Positionswechsel.',
+        'TANZ UND KAMERA SEPARAT: Vollständigen Körper, beide Füsse, Boden und Bewegungsraum lesbar halten. Kamerafahrt erst nach stabiler Fussarbeit; Details/Orbit nur auf sinnvolle Akzente, nicht als Ersatz für Choreografie. Besonders bei Omni Flash eine ruhige Ganzkörperkamera und kurze klare, wiederholbare Moves bevorzugen; keine unnötigen Sprünge, Drehungen, Haarwürfe, Kamerafahrten oder zufällige Änderungen. Eigene/lizenzierte kurze Bewegungsreferenzen nur bei nachweislich unterstütztem Modus nutzen.',
         modelHint(d),
         'Nur notwendige Referenzen und Keyframes: höchstens 4 Referenzen pro Szene und höchstens 4 notwendige Keyframes im gesamten VideoCoach-Workflow. Eingabemodus, Identität und Raumkontinuität prüfen; keine Frame- und Referenzkombination ohne bestätigte Unterstützung.'
       ].join('\n'),
-      'TEST UND FREIGABE\nBei komplexer Choreografie zuerst einen kurzen prüfbaren Test planen. Bewerte Identität, Positionen, Hände/Füsse, Outfits, Körperkontakt, Rhythmus und natürliche Bewegung. Keine automatische Generierung. Vor jedem Render konkrete Credits prüfen.',
+      'TEST UND FREIGABE\nBei komplexer Choreografie und bei Omni Flash auch im Solo zuerst eine einfache, kurze Ganzkörper-Testphrase planen. '+testPlan(d)+' Bewerte Identität, Positionen, Hände/Füsse, Fusskontakt, Gewichtswechsel, Outfits, Rhythmus und natürliche Bewegung gegen den tatsächlichen Track. Erst nach bestandenem Test längere Clips/Variationen planen. Exakte Beat-Synchronität ist nie garantiert; nur mit realem Clip und eigenem/lizenziertem Track prüfen und ggf. im Creator Editor korrigieren. Keine automatische Generierung. Vor jedem Render konkrete Credits prüfen.',
       enabled(d.creatorEditor)?
         'POSTPRODUKTION\nNach der Videoproduktion Creator Editor verwenden. Mein eigenes/lizenziertes Audio und das fertige Video tatsächlich hochladen. '+syncHint(d.bpm,d.videoBpm)+' KI-Kennzeichnung im fertigen Video, vorhandene Originale erhalten.':
         'POSTPRODUKTION\nKeine Musik automatisch hinzufügen. Falls gewünscht, später Creator Editor mit eigenem/lizenziertem Track zur Synchronisation nutzen. KI-Kennzeichnung im fertigen Video, Originale erhalten.'
@@ -142,7 +183,7 @@
       '4. Prüfe den fertigen Schnitt an den tatsächlichen Beatmarkern, auf Kontinuität und verständliche Bewegung. Setze bei KI-generiertem Material eine dezente separate KI-Kennzeichnung im sicheren Bildbereich. Gib bei verfügbarer, autorisierter Videobearbeitung eine fertige MP4 aus; sonst einen ehrlichen konkreten Schnittplan mit Timecodes und Tempo-/Audio-Einstellungen. Keine Veröffentlichung ohne Freigabe.'
     ].join('\n\n');
   }
-  const API=Object.freeze({MODEL_RULES,beatHint,modelHint,syncHint,validate,buildBrief,buildEditorTask});
+  const API=Object.freeze({MODEL_RULES,beatHint,rhythmGrid,rhythmPlan,testPlan,modelHint,syncHint,validate,buildBrief,buildEditorTask});
   if(typeof module==='object'&&module.exports)module.exports=API;
 
   function init() {
